@@ -317,7 +317,7 @@ public class InstanceService
             {
                 if (File.Exists(dataPath))
                 {
-                    pack = JsonSerializer.Deserialize<PackData>(await File.ReadAllTextAsync(dataPath),
+                    pack = FileFormatHelper.PackData.Deserialize(await File.ReadAllTextAsync(dataPath),
                                                                 FileHelper.SerializerOptions);
                 }
             }
@@ -327,6 +327,7 @@ public class InstanceService
                                                 LanguageManager.Instance.MainWindow_ReadPackConfigDangerNotificationTitle.Current(),
                                                 GrowlLevel.Warning,
                                                 ThumbnailHelper.ForInstance(key));
+                return;
             }
 
             pack ??= new();

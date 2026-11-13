@@ -9,6 +9,7 @@ namespace Polymerium.Avalonia.Services;
 public sealed class ConfigurationService : IDisposable
 {
     private readonly string _filePath = PathDef.Default.FileOfConfiguration();
+    private readonly bool _isReadOnly;
 
     #region Injected
 
@@ -21,21 +22,25 @@ public sealed class ConfigurationService : IDisposable
         WriteIndented = true
     };
 
-    public ConfigurationService(ILogger<ConfigurationService> logger)
+    public ConfigurationService(ILogger<ConfigurationService> logger, MigrationService migrationService)
     {
         _logger = logger;
 
         Configuration? read = null;
-        if (File.Exists(_filePath))
+        try
         {
-            try
-            {
-                read = JsonSerializer.Deserialize<Configuration>(File.ReadAllText(_filePath), _serializerOptions);
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Failed to read configuration from disk, using default configuration");
-            }
+            read = migrationService.DeserializeConfiguration(File.ReadAllText(_filePath), _serializerOptions);
+        }
+        catch (FileNotFoundException)
+        {
+        }
+        catch (DirectoryNotFoundException)
+        {
+        }
+        catch (Exception ex)
+        {
+            _isReadOnly = true;
+            _logger.LogError(ex, "Failed to read configuration from disk, using default configuration");
         }
 
         Value = read ?? new Configuration();
@@ -47,6 +52,12 @@ public sealed class ConfigurationService : IDisposable
 
     public void Dispose()
     {
+        // WARNING: Defaults after a failed load must not overwrite settings this version cannot read.
+        if (_isReadOnly)
+        {
+            return;
+        }
+
         try
         {
             var dir = Path.GetDirectoryName(_filePath);

@@ -8,6 +8,10 @@ namespace Polymerium.Avalonia;
 
 public class Configuration
 {
+    public const int FORMAT = 1;
+
+    public int Format { get; set; } = FORMAT;
+
     public const string APPLICATION_SUPERPOWER_ACTIVATED = "Application.SuperpowerActivated";
     public const string APPLICATION_TITLEBAR_VISIBILITY = "Application.TitleBar.Visibility";
     public const string APPLICATION_LEFT_PANEL_MODE = "Application.LeftPanelMode";

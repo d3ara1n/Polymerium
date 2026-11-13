@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using FreeSql;
 using Microsoft.Extensions.DependencyInjection;
+using Polymerium.Avalonia.Services;
 using TridentCore.Abstractions;
 using TridentCore.Abstractions.Snapshots;
 
@@ -22,6 +23,15 @@ public class SnapshotStoreFactory(IServiceProvider provider) : ISnapshotStoreFac
                      .UseConnectionString(DataType.Sqlite, $"Data Source=\"{path}\";Cache=Private")
                      .UseAutoSyncStructure(true)
                      .Build();
-        return ActivatorUtilities.CreateInstance<SnapshotStore>(provider, freeSql);
+        try
+        {
+            provider.GetRequiredService<MigrationService>().EnsureSnapshotDatabase(freeSql);
+            return ActivatorUtilities.CreateInstance<SnapshotStore>(provider, freeSql);
+        }
+        catch
+        {
+            freeSql.Dispose();
+            throw;
+        }
     }
 }

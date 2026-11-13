@@ -20,7 +20,7 @@ public static class ServiceCollectionExtensions
     {
         public IServiceCollection AddFreeSql()
         {
-            services.AddSingleton<IFreeSql>(_ =>
+            services.AddSingleton<IFreeSql>(sp =>
             {
                 var dir = PathDef.Default.PrivateDataDirectory();
                 var path = Path.Combine(dir, "persistence.sqlite.db");
@@ -29,10 +29,20 @@ public static class ServiceCollectionExtensions
                     Directory.CreateDirectory(dir);
                 }
 
-                return new FreeSqlBuilder()
-                      .UseConnectionString(DataType.Sqlite, $"Data Source=\"{path}\";Cache=Private")
-                      .UseAutoSyncStructure(true)
-                      .Build();
+                var freeSql = new FreeSqlBuilder()
+                             .UseConnectionString(DataType.Sqlite, $"Data Source=\"{path}\";Cache=Private")
+                             .UseAutoSyncStructure(true)
+                             .Build();
+                try
+                {
+                    sp.GetRequiredService<MigrationService>().EnsureDatabase(freeSql);
+                    return freeSql;
+                }
+                catch
+                {
+                    freeSql.Dispose();
+                    throw;
+                }
             });
             return services;
         }

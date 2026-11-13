@@ -163,6 +163,7 @@ public static class Startup
            .AddVelopack()
            .AddTransient<IRepositoryProviderAccessor, BuiltinRepositoryProviderAccessor>()
            .AddTransient<IRepositoryProviderAccessor, UserRepositoryProviderAccessor>()
+           .AddSingleton<MigrationService>()
            .AddSingleton<ConfigurationService>()
            .AddSingleton<ThemeService>()
            .AddSingleton<FontService>()
