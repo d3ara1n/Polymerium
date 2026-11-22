@@ -25,6 +25,13 @@
 
 ---
 
+> [!WARNING]
+> **Hold on — are you sure you want *hand-crafted* software?**
+>
+> It's the cyber era. AI builds everything now, and nobody uses artisanal, human-made software anymore. Polymerium is about ready to retire too — a relic from the pre-industrial age, packed with 100% organic bugs, weird quirks, and questionable human decisions.
+>
+> Do yourself a favor: go have an AI whip one up for you, or grab someone else's AI-built launcher instead.
+
 ## In action
 
 <div align="center">
