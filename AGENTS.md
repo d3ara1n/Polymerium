@@ -285,6 +285,13 @@ Ignored; that status change is API/UI only.
 - When linking a Jira issue, put the issue key at the start of the first line: `POLY-XX: type(scope): description`.
 - When linking a GitHub issue, put the issue key in parentheses at the end of the first line: `type(scope): description (#nnn)`.
 - Write the change summary in the body, separated from the first line by a blank line.
-- AI-assisted commits carry a `Co-Authored-By: <model name> <email>` trailer after the body. Read the model identity from the `PI_*` environment variables before each commit rather than reusing an earlier trailer. Keep only the provider's model ID: drop channel markers such as `[Kiro]` and variant suffixes such as `-thinking`, so `[Kiro]claude-opus-5-5-thinking` becomes `claude-opus-5-5`. Use `noreply@pi.dev` when no matching address exists, and never invent a provider domain.
+- AI-assisted commits include both a `Co-Authored-By` trailer for the model and an `Agent-Harness` trailer for the agent software in one contiguous trailer block after the body:
+  ```text
+  Co-Authored-By: <model-id> <provider-noreply>
+  Agent-Harness: <harness-name> (<harness-url>)
+  ```
+  - **Model ID**: Obtain the actual model name from available environment information before each commit rather than reusing an earlier trailer, and extract the vendor's model ID; ask the user only when it cannot be determined. Drop relay prefixes (such as `provider/`), channel markers (such as `[Kiro]`), and variant suffixes (such as `-thinking` or `-high`), so `[Kiro]claude-opus-5-5-thinking` becomes `claude-opus-5-5`.
+  - **Provider email**: Always use the model vendor's noreply address regardless of relay or channel: `noreply@anthropic.com` (`claude-*`), `noreply@openai.com` (`gpt-*`, `o1*`, `o3*`, `o4*`, `codex-*`), `noreply@google.com` (`gemini-*`), `noreply@x.ai` (`grok-*`), `noreply@deepseek.com` (`deepseek-*`), `noreply@qwenlm.ai` (`qwen*`), `noreply@zhipuai.cn` (`glm-*`), `noreply@moonshot.cn` (`kimi-*`), or the known vendor's noreply address for other vendors. Only when the model vendor is genuinely unknown, use `noreply@unknown.invalid`; never invent a vendor domain or reuse an unrelated tool domain.
+  - **Agent harness**: Identify the agent software from available environment information and include its canonical homepage URL in parentheses when known (for example, `Agent-Harness: Asterism (https://asterism.dearain.dev)`). If the harness URL is unknown, omit the parenthesized URL and write only `<harness-name>` rather than guessing.
 
 @ROLLING.md
