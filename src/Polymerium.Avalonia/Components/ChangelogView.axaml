@@ -9,10 +9,6 @@
         <Style Selector="Expander.Primary">
             <Setter Property="BorderBrush" Value="{DynamicResource ControlAccentBorderBrush}" />
         </Style>
-        <Style Selector="Border.Primary">
-            <Setter Property="Background" Value="{DynamicResource ControlAccentTranslucentHalfBackgroundBrush}" />
-            <Setter Property="BorderBrush" Value="{DynamicResource ControlAccentBorderBrush}" />
-        </Style>
     </UserControl.Styles>
     <husk:PlaceholderContainer Source="{Binding $parent[app:ChangelogView].Document}">
         <husk:PlaceholderContainer.Placeholder>
@@ -41,22 +37,25 @@
                             <ItemsControl ItemsSource="{Binding Highlights}">
                                 <ItemsControl.ItemsPanel>
                                     <ItemsPanelTemplate>
-                                        <StackPanel Spacing="10" />
+                                        <StackPanel Spacing="12" />
                                     </ItemsPanelTemplate>
                                 </ItemsControl.ItemsPanel>
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate x:DataType="app:ChangelogEntryModel">
-                                        <Border
-                                            Padding="16"
-                                            Classes="Primary"
-                                            BorderThickness="1"
-                                            CornerRadius="{StaticResource SmallCornerRadius}">
+                                        <DockPanel HorizontalSpacing="10">
+                                            <fi:SymbolIcon
+                                                DockPanel.Dock="Left"
+                                                VerticalAlignment="Top"
+                                                FontSize="{StaticResource MediumFontSize}"
+                                                Foreground="{DynamicResource ControlAccentForegroundBrush}"
+                                                IconVariant="Filled"
+                                                Symbol="Star" />
                                             <husk:MarkdownViewer
                                                 FontWeight="{StaticResource ControlStrongFontWeight}"
                                                 Markdown="{Binding Markdown}"
                                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                                                 ScrollViewer.VerticalScrollBarVisibility="Disabled" />
-                                        </Border>
+                                        </DockPanel>
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>

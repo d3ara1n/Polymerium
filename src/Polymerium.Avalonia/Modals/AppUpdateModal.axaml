@@ -120,33 +120,28 @@
         </Grid>
 
         <!--  Release Notes Content  -->
-        <Border
-            Padding="12"
-            Background="{StaticResource ControlTranslucentFullBackgroundBrush}"
-            CornerRadius="{StaticResource MediumCornerRadius}">
-            <husk:SwitchContainer
-                TargetType="x:Boolean"
-                Value="{Binding $parent[app:AppUpdateModal].Model.ReleaseNotes, Converter={x:Static ObjectConverters.IsNotNull}, FallbackValue={x:False}}">
-                <husk:SwitchCase Value="{x:True}">
-                    <app:ChangelogView Markdown="{Binding $parent[app:AppUpdateModal].Model.ReleaseNotes}" />
-                </husk:SwitchCase>
-                <husk:SwitchCase Value="{x:False}">
-                    <StackPanel
+        <husk:SwitchContainer
+            TargetType="x:Boolean"
+            Value="{Binding $parent[app:AppUpdateModal].Model.ReleaseNotes, Converter={x:Static ObjectConverters.IsNotNull}, FallbackValue={x:False}}">
+            <husk:SwitchCase Value="{x:True}">
+                <app:ChangelogView Markdown="{Binding $parent[app:AppUpdateModal].Model.ReleaseNotes}" />
+            </husk:SwitchCase>
+            <husk:SwitchCase Value="{x:False}">
+                <StackPanel
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Spacing="8">
+                    <fi:SymbolIcon
                         HorizontalAlignment="Center"
-                        VerticalAlignment="Center"
-                        Spacing="8">
-                        <fi:SymbolIcon
-                            HorizontalAlignment="Center"
-                            FontSize="{StaticResource ExtraLargeFontSize}"
-                            Foreground="{StaticResource ControlSecondaryForegroundBrush}"
-                            Symbol="DocumentText" />
-                        <TextBlock
-                            HorizontalAlignment="Center"
-                            Foreground="{StaticResource ControlSecondaryForegroundBrush}"
-                            Text="{Translate {x:Static app:LanguageManager+Keys.AppUpdateModal_NoReleaseNotesLabelText}}" />
-                    </StackPanel>
-                </husk:SwitchCase>
-            </husk:SwitchContainer>
-        </Border>
+                        FontSize="{StaticResource ExtraLargeFontSize}"
+                        Foreground="{StaticResource ControlSecondaryForegroundBrush}"
+                        Symbol="DocumentText" />
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        Foreground="{StaticResource ControlSecondaryForegroundBrush}"
+                        Text="{Translate {x:Static app:LanguageManager+Keys.AppUpdateModal_NoReleaseNotesLabelText}}" />
+                </StackPanel>
+            </husk:SwitchCase>
+        </husk:SwitchContainer>
     </DockPanel>
 </husk:Modal>
