@@ -50,8 +50,10 @@ public partial class InstanceDashboardPage : Subpage
 
     private void OnItemsChanged(object? sender, NotifyCollectionChangedEventArgs e)
     {
-        // Reset 覆盖过滤/搜索变化导致的视图重建，跟随开启时仍保持钉底。
-        if (e.Action is not (NotifyCollectionChangedAction.Add or NotifyCollectionChangedAction.Reset))
+        // Replace 覆盖末尾日志块因续行增高，Reset 覆盖筛选变化。
+        if (e.Action is not (NotifyCollectionChangedAction.Add
+            or NotifyCollectionChangedAction.Replace
+            or NotifyCollectionChangedAction.Reset))
         {
             return;
         }

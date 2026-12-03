@@ -5,10 +5,12 @@
     xmlns:app="https://github.com/d3ara1n/Polymerium"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:fi="clr-namespace:FluentIcons.Avalonia;assembly=FluentIcons.Avalonia"
+    xmlns:fie="clr-namespace:FluentIcons.Avalonia.Markup;assembly=FluentIcons.Avalonia"
     xmlns:husk="https://github.com/d3ara1n/Huskui.Avalonia"
     xmlns:launching="clr-namespace:TridentCore.Core.Engines.Launching;assembly=TridentCore.Core"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:trident="using:TridentCore.Abstractions"
+    xmlns:util="using:Polymerium.Avalonia.Utilities"
     d:DesignHeight="600"
     d:DesignWidth="800"
     x:DataType="app:InstanceDashboardPageModel"
@@ -56,43 +58,32 @@
         <DataTemplate
             x:Key="ScrapTemplate"
             DataType="app:ScrapModel">
-            <TextBlock
+            <SelectableTextBlock
                 FontFamily="{DynamicResource LogFontFamily}"
-                TextTrimming="CharacterEllipsis">
+                SelectionBrush="{DynamicResource ControlAccentTranslucentHalfBackgroundBrush}"
+                TextWrapping="Wrap">
+                <SelectableTextBlock.ContextFlyout>
+                    <MenuFlyout>
+                        <MenuItem
+                            Command="{Binding $parent[SelectableTextBlock].SelectAll}"
+                            Header="{Translate {x:Static app:LanguageManager+Keys.Shared_SelectAll}}"
+                            Icon="{fie:SymbolIcon Symbol=SelectAllOn,
+                                                  FontSize={StaticResource MediumFontSize}}"
+                            InputGesture="{x:Static util:TextEditingHelper.SelectAllGesture}" />
+                        <MenuItem
+                            IsEnabled="{Binding $parent[SelectableTextBlock].CanCopy}"
+                            Command="{Binding $parent[SelectableTextBlock].Copy}"
+                            Header="{Translate {x:Static app:LanguageManager+Keys.Shared_Copy}}"
+                            Icon="{fie:SymbolIcon Symbol=Copy,
+                                                  FontSize={StaticResource MediumFontSize}}"
+                            InputGesture="{x:Static TextBox.CopyGesture}" />
+                    </MenuFlyout>
+                </SelectableTextBlock.ContextFlyout>
                 <Run
                     Foreground="{StaticResource ControlSecondaryForegroundBrush}"
-                    Text="{Binding Date}" />
-                <Run
-                    Foreground="{StaticResource ControlSecondaryForegroundBrush}"
-                    Text="{Binding Time}" />
-                <InlineUIContainer BaselineAlignment="Center">
-                    <Border
-                        Padding="4,2"
-                        Background="{StaticResource ControlTranslucentHalfBackgroundBrush}"
-                        CornerRadius="2">
-                        <Border.IsVisible>
-                            <MultiBinding Converter="{x:Static BoolConverters.Or}">
-                                <Binding
-                                    Converter="{x:Static StringConverters.IsNotNullOrEmpty}"
-                                    Path="Thread" />
-                                <Binding
-                                    Converter="{x:Static StringConverters.IsNotNullOrEmpty}"
-                                    Path="Sender" />
-                            </MultiBinding>
-                        </Border.IsVisible>
-                        <TextBlock
-                            FontSize="{StaticResource ExtraSmallFontSize}"
-                            Foreground="{StaticResource ControlSecondaryForegroundBrush}">
-                            <Run Text="[" />
-                            <Run Text="{Binding Thread, FallbackValue=?}" />
-                            <Run Text="/" />
-                            <Run Text="{Binding Sender, FallbackValue=?}" />
-                            <Run Text="]" />
-                        </TextBlock>
-                    </Border>
-                </InlineUIContainer>
+                    Text="{Binding Converter={x:Static app:InternalConverters.LogHeader}}" />
                 <Run Text="{Binding Message}" />
-            </TextBlock>
+            </SelectableTextBlock>
         </DataTemplate>
     </app:Subpage.Resources>
 
@@ -592,7 +583,7 @@
                         <!--  日志列表  -->
                         <ScrollViewer
                             x:Name="LogScroller"
-                            HorizontalScrollBarVisibility="Auto">
+                            HorizontalScrollBarVisibility="Disabled">
                             <ItemsControl
                                 x:Name="LogList"
                                 ItemsSource="{Binding FilteredLogCollection}">
@@ -603,7 +594,9 @@
                                 </ItemsControl.ItemsPanel>
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate DataType="app:ScrapModel">
-                                        <husk:SwitchContainer TargetType="launching:ScrapLevel">
+                                        <husk:SwitchContainer
+                                            TargetType="launching:ScrapLevel"
+                                            Value="{Binding Level}">
                                             <!--  Information 级别  -->
                                             <husk:SwitchCase Value="Information">
                                                 <Border

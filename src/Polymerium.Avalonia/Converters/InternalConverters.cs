@@ -12,6 +12,18 @@ namespace Polymerium.Avalonia.Converters;
 
 public static class InternalConverters
 {
+    public static IValueConverter LogHeader { get; } = new RelayConverter(value =>
+    {
+        if (value is not ScrapModel { Time: { } time, Thread: { } thread } log)
+        {
+            return string.Empty;
+        }
+
+        var timestamp = string.IsNullOrEmpty(log.Date) ? time : $"{log.Date} {time}";
+        var source = string.IsNullOrEmpty(log.Sender) ? thread : $"{thread}/{log.Sender}";
+        return $"[{timestamp}] [{source}] ";
+    });
+
     public static IMultiValueConverter ZeroOr { get; } = new RelayMultiConverter((v, _, _) =>
     {
         if (v is [bool b, double d])

@@ -2679,6 +2679,9 @@
     <data name="Shared_Paste" xml:space="preserve">
         <value>Paste</value>
     </data>
+    <data name="Shared_SelectAll" xml:space="preserve">
+        <value>Select All</value>
+    </data>
     <data name="SettingsPage_UpdateSourceLabelText" xml:space="preserve">
         <value>Update Source</value>
     </data>

@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 using Avalonia.Threading;
 using ObservableCollections;
 using Polymerium.Avalonia.Models;
+using Polymerium.Avalonia.Utilities;
 using TridentCore.Abstractions.Lifetimes;
 using TridentCore.Core.Engines.Launching;
 using TridentCore.Core.Services;
@@ -19,7 +20,38 @@ public class ScrapService : ILifetimeService
 {
     public const int CAPACITY = 9527;
     public const int FLUSH_INTERVAL = 100;
-    private readonly Dictionary<string, (Guid ActivityId, ObservableFixedSizeRingBuffer<ScrapModel> Buffer)> _buffers = [];
+    private readonly Dictionary<string, LiveBuffer> _buffers = [];
+
+    private sealed class LiveBuffer(Guid activityId)
+    {
+        public Guid ActivityId { get; } = activityId;
+        public ObservableFixedSizeRingBuffer<ScrapModel> Blocks { get; } = new(CAPACITY);
+
+        private int _lineCount;
+
+        public void Append(IEnumerable<Scrap> scraps)
+        {
+            var tail = Blocks.LastOrDefault();
+            foreach (var (block, extendsTail) in ScrapBlockHelper.Assemble(scraps, CAPACITY, tail))
+            {
+                // 按原始行数限制实时缓存，从头淘汰完整日志块，避免留下半段堆栈。
+                _lineCount += block.LineCount - (extendsTail ? tail!.LineCount : 0);
+                while (_lineCount > CAPACITY)
+                {
+                    _lineCount -= Blocks.RemoveFirst().LineCount;
+                }
+
+                if (extendsTail)
+                {
+                    Blocks[^1] = block;
+                }
+                else
+                {
+                    Blocks.AddLast(block);
+                }
+            }
+        }
+    }
 
     #region Injected
 
@@ -49,13 +81,7 @@ public class ScrapService : ILifetimeService
                                        continue;
                                    }
 
-                                   var buffer = entry.Buffer;
-                                   var last = buffer.LastOrDefault();
-                                   foreach (var item in group)
-                                   {
-                                       last = AppendToModel(item.Scrap, last);
-                                       buffer.AddLast(last);
-                                   }
+                                   entry.Append(group.Select(x => x.Scrap));
                                }
                            })));
 
@@ -78,17 +104,17 @@ public class ScrapService : ILifetimeService
 
     private void Track(InstanceActivity.Running activity)
     {
-        var exists = _buffers.TryGetValue(activity.Key, out var entry);
+        _buffers.TryGetValue(activity.Key, out var entry);
         if (activity.IsCompleted)
         {
-            if (exists && entry.ActivityId == activity.Id)
+            if (entry?.ActivityId == activity.Id)
             {
                 _buffers.Remove(activity.Key);
             }
         }
-        else if (!exists || entry.ActivityId != activity.Id)
+        else if (entry is null || entry.ActivityId != activity.Id)
         {
-            _buffers[activity.Key] = (activity.Id, [with(CAPACITY)]);
+            _buffers[activity.Key] = new(activity.Id);
         }
     }
 
@@ -96,21 +122,11 @@ public class ScrapService : ILifetimeService
     {
         if (_buffers.TryGetValue(key, out var entry))
         {
-            buffer = entry.Buffer;
+            buffer = entry.Blocks;
             return true;
         }
 
         buffer = null;
         return false;
-    }
-
-    public static ScrapModel AppendToModel(Scrap item, ScrapModel? last)
-    {
-        if (item is { Level: { } level, Thread: { } thread, Sender: { } sender })
-        {
-            return new(item.Message, level, item.Date, item.Time, thread, sender);
-        }
-
-        return new(item.Message, last?.Level ?? ScrapLevel.Information, null, null, null, null);
     }
 }

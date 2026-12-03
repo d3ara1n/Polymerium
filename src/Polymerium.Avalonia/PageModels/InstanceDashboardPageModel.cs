@@ -181,10 +181,7 @@ public partial class InstanceDashboardPageModel(
     {
         _isDisposed = true;
         StopMonitoring();
-        FilteredLogCollection?.Dispose();
-        FilteredLogCollection = null;
-        _collectionView?.Dispose();
-        _collectionView = null;
+        ClearLogView();
         return Task.CompletedTask;
     }
 
@@ -216,14 +213,7 @@ public partial class InstanceDashboardPageModel(
         {
             return;
         }
-        if (!IsOnAir)
-        {
-            // WARNING: 运行时不清空——LogCollection 是外部共享集合。
-            LogCollection?.Clear();
-        }
-
-        _collectionView?.Dispose();
-        FilteredLogCollection?.Dispose();
+        ClearLogView();
 
         switch (source)
         {
@@ -247,17 +237,9 @@ public partial class InstanceDashboardPageModel(
                     {
                         try
                         {
-                            var lines = File.ReadAllLines(file.Path);
-                            var container = new ObservableList<ScrapModel>(lines.Length);
-                            ScrapModel? last = null;
-                            foreach (var line in lines)
-                            {
-                                var item = ScrapHelper.Parse(line);
-                                var appended = ScrapService.AppendToModel(item, last);
-                                container.Add(appended);
-                                last = appended;
-                            }
-
+                            var scraps = File.ReadLines(file.Path).Select(ScrapHelper.Parse);
+                            var blocks = ScrapBlockHelper.Assemble(scraps, ScrapService.CAPACITY).Select(x => x.Block);
+                            var container = new ObservableList<ScrapModel>(blocks);
                             _collectionView = container.CreateView(x => x);
                             SetupView(_collectionView);
                             LogCollection = container;
@@ -273,6 +255,15 @@ public partial class InstanceDashboardPageModel(
 
                 break;
         }
+    }
+
+    private void ClearLogView()
+    {
+        FilteredLogCollection?.Dispose();
+        FilteredLogCollection = null;
+        _collectionView?.Dispose();
+        _collectionView = null;
+        LogCollection = null;
     }
 
     private void SetupView()

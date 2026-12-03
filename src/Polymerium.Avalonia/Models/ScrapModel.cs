@@ -10,7 +10,8 @@ public partial class ScrapModel(
     string? date,
     string? time,
     string? thread,
-    string? sender) : ModelBase
+    string? sender,
+    int lineCount) : ModelBase
 {
     #region Reactive
 
@@ -26,6 +27,7 @@ public partial class ScrapModel(
     public string? Time => time;
     public string? Thread => thread;
     public string? Sender => sender;
+    public int LineCount => lineCount;
 
     #endregion
 }

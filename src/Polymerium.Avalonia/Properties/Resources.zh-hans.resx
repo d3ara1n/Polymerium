@@ -2667,6 +2667,9 @@
     <data name="Shared_Paste" xml:space="preserve">
         <value>粘贴</value>
     </data>
+    <data name="Shared_SelectAll" xml:space="preserve">
+        <value>全选</value>
+    </data>
     <data name="SettingsPage_UpdateSourceLabelText" xml:space="preserve">
         <value>更新源</value>
     </data>
