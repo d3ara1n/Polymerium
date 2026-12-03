@@ -16,6 +16,7 @@
 ### Changed
 
 - Improve compatibility with older instance data without overwriting unsupported newer formats
+- Improve modpack updates to preserve local edits when the files supplied by the modpack have not changed (#POLY-131)
 
 ### Removed
 
