@@ -7,10 +7,12 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using AvaloniaEdit.Document;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Huskui.Avalonia.Mvvm.Activation;
 using ObservableCollections;
+using Polymerium.Avalonia.Facilities;
 using Polymerium.Avalonia.Models;
 using Polymerium.Avalonia.Services;
 using Polymerium.Avalonia.Utilities;
@@ -29,7 +31,8 @@ public partial class InstanceDashboardPageModel(
     ProfileManager profileManager,
     ScrapService scrapService,
     NotificationService notificationService,
-    PersistenceService persistenceService) : InstancePageModelBase(context, aggregator, instanceManager, profileManager)
+    PersistenceService persistenceService,
+    ConfigurationService configurationService) : InstancePageModelBase(context, aggregator, instanceManager, profileManager)
 {
     #region Instance State
 
@@ -93,6 +96,13 @@ public partial class InstanceDashboardPageModel(
     #region Reactive
 
     public ObservableCollection<LogSourceModelBase> Sources { get; } = [];
+
+    public LogViewMode LogViewMode => configurationService.Value.ApplicationLogViewMode == LogViewMode.PlainText
+        ? LogViewMode.PlainText
+        : LogViewMode.Structured;
+
+    [ObservableProperty]
+    public partial TextDocument? PlainLogDocument { get; set; }
 
     [ObservableProperty]
     public partial LogSourceModelBase? SelectedSource { get; set; }
@@ -158,6 +168,7 @@ public partial class InstanceDashboardPageModel(
     #region Fields
 
     private ISynchronizedView<ScrapModel, ScrapModel>? _collectionView;
+    private LiveLogDocument? _liveLogDocument;
     private bool _isDisposed;
 
     private CancellationTokenSource? _monitoringTokenSource;
@@ -168,6 +179,7 @@ public partial class InstanceDashboardPageModel(
 
     protected override Task OnInitializeAsync(CancellationToken token)
     {
+        configurationService.Value.PropertyChanged += OnConfigurationChanged;
         InitializeLogSources();
         SelectedSource = Sources?.FirstOrDefault();
 
@@ -180,6 +192,7 @@ public partial class InstanceDashboardPageModel(
     protected override Task OnDeinitializeAsync()
     {
         _isDisposed = true;
+        configurationService.Value.PropertyChanged -= OnConfigurationChanged;
         StopMonitoring();
         ClearLogView();
         return Task.CompletedTask;
@@ -188,6 +201,15 @@ public partial class InstanceDashboardPageModel(
     #endregion
 
     #region Other: Logs
+
+    private void OnConfigurationChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(Configuration.ApplicationLogViewMode))
+        {
+            UpdateLogSource(SelectedSource);
+            OnPropertyChanged(nameof(LogViewMode));
+        }
+    }
 
     private void InitializeLogSources()
     {
@@ -214,6 +236,12 @@ public partial class InstanceDashboardPageModel(
             return;
         }
         ClearLogView();
+
+        if (LogViewMode == LogViewMode.PlainText)
+        {
+            OpenPlainLog(source);
+            return;
+        }
 
         switch (source)
         {
@@ -257,8 +285,34 @@ public partial class InstanceDashboardPageModel(
         }
     }
 
+    private void OpenPlainLog(LogSourceModelBase? source)
+    {
+        try
+        {
+            if (source is LiveLogSourceModel && IsOnAir && scrapService.TryGetBuffer(Basic.Key, out var buffer))
+            {
+                _liveLogDocument = new LiveLogDocument(buffer);
+                PlainLogDocument = _liveLogDocument.Document;
+                return;
+            }
+
+            PlainLogDocument = source is FileLogSourceModel file && !IsOnAir && File.Exists(file.Path)
+                ? new TextDocument(File.ReadAllText(file.Path))
+                : new TextDocument();
+        }
+        catch (Exception ex)
+        {
+            PlainLogDocument = new TextDocument();
+            notificationService.PopMessage(ex,
+                                           LanguageManager.Instance.InstanceDashboardPage_ReadLogDangerNotificationTitle.Current());
+        }
+    }
+
     private void ClearLogView()
     {
+        _liveLogDocument?.Dispose();
+        _liveLogDocument = null;
+        PlainLogDocument = null;
         FilteredLogCollection?.Dispose();
         FilteredLogCollection = null;
         _collectionView?.Dispose();

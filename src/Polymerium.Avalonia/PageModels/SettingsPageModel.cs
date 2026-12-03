@@ -104,6 +104,8 @@ public partial class SettingsPageModel : ViewModelBase
 
     public OverlayService OverlayService { get; }
     public UpdateService UpdateService { get; }
+    public Configuration Configuration => _configurationService.Value;
+    public LogViewMode[] LogViewModes { get; } = Enum.GetValues<LogViewMode>();
 
     #endregion
 

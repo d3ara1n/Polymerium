@@ -1,12 +1,13 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using CommunityToolkit.Mvvm.ComponentModel;
 using Huskui.Avalonia;
 using Polymerium.Avalonia.Models;
 
 namespace Polymerium.Avalonia;
 
-public class Configuration
+public partial class Configuration : ObservableObject
 {
     public const int FORMAT = 1;
 
@@ -108,6 +109,10 @@ public class Configuration
     public string ApplicationFontGlobal { get; set; } = AccessDefault<string>(APPLICATION_FONT_GLOBAL);
     public string ApplicationFontCode { get; set; } = AccessDefault<string>(APPLICATION_FONT_CODE);
     public string ApplicationFontLog { get; set; } = AccessDefault<string>(APPLICATION_FONT_LOG);
+
+    [ObservableProperty]
+    public partial LogViewMode ApplicationLogViewMode { get; set; }
+
     public string RuntimeJavaHome8 { get; set; } = AccessDefault<string>(RUNTIME_JAVA_HOME_8);
     public string RuntimeJavaHome11 { get; set; } = AccessDefault<string>(RUNTIME_JAVA_HOME_11);
     public string RuntimeJavaHome17 { get; set; } = AccessDefault<string>(RUNTIME_JAVA_HOME_17);

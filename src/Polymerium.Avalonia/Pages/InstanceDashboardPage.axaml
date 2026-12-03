@@ -85,6 +85,28 @@
                 <Run Text="{Binding Message}" />
             </SelectableTextBlock>
         </DataTemplate>
+        <DataTemplate x:Key="PlainLogTemplate" DataType="app:InstanceDashboardPageModel">
+            <app:PlainLogEditor
+                AttachedToVisualTree="OnPlainEditorAttached"
+                DetachedFromVisualTree="OnPlainEditorDetached"
+                Document="{Binding PlainLogDocument}">
+                <app:PlainLogEditor.ContextFlyout>
+                    <MenuFlyout>
+                        <MenuItem
+                            Command="{Binding $parent[app:PlainLogEditor].SelectAll}"
+                            Header="{Translate {x:Static app:LanguageManager+Keys.Shared_SelectAll}}"
+                            Icon="{fie:SymbolIcon Symbol=SelectAllOn, FontSize={StaticResource MediumFontSize}}"
+                            InputGesture="{x:Static util:TextEditingHelper.SelectAllGesture}" />
+                        <MenuItem
+                            IsEnabled="{Binding $parent[app:PlainLogEditor].HasSelection}"
+                            Command="{Binding $parent[app:PlainLogEditor].Copy}"
+                            Header="{Translate {x:Static app:LanguageManager+Keys.Shared_Copy}}"
+                            Icon="{fie:SymbolIcon Symbol=Copy, FontSize={StaticResource MediumFontSize}}"
+                            InputGesture="{x:Static TextBox.CopyGesture}" />
+                    </MenuFlyout>
+                </app:PlainLogEditor.ContextFlyout>
+            </app:PlainLogEditor>
+        </DataTemplate>
     </app:Subpage.Resources>
 
     <Grid
@@ -451,111 +473,172 @@
                         SelectedIndex="0"
                         SelectedItem="{Binding SelectedSource, Mode=TwoWay}" />
 
-                    <!--  搜索框  -->
-                    <TextBox
-                        Grid.Column="1"
-                        PlaceholderText="{Translate {x:Static app:LanguageManager+Keys.InstanceDashboardPage_SearchPlaceholder}}"
-                        Text="{Binding FilterText, Mode=TwoWay}">
-                        <TextBox.InnerLeftContent>
-                            <StackPanel Orientation="Horizontal">
-                                <fi:SymbolIcon
-                                    Margin="12,0"
-                                    VerticalAlignment="Center"
-                                    FontSize="{StaticResource MediumFontSize}"
-                                    Foreground="{StaticResource ControlSecondaryForegroundBrush}"
-                                    Symbol="Search" />
-                                <husk:Divider Orientation="Vertical" />
-                            </StackPanel>
-                        </TextBox.InnerLeftContent>
-                        <TextBox.InnerRightContent>
-                            <StackPanel Orientation="Horizontal">
-                                <Button
-                                    IsVisible="{Binding $parent[TextBox].Text, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
-                                    Command="{Binding $parent[TextBox].Clear}">
-                                    <fi:SymbolIcon
-                                        FontSize="{StaticResource SmallFontSize}"
-                                        Symbol="Dismiss" />
-                                </Button>
-                                <TextBlock
-                                    Margin="0,0,8,0"
-                                    VerticalAlignment="Center"
-                                    Foreground="{StaticResource ControlSecondaryForegroundBrush}">
-                                    <Run Text="{Binding FilteredLogCollection?.Count, FallbackValue=0}" />
-                                    <Run Text="/" />
-                                    <Run Text="{Binding LogCollection?.Count, FallbackValue=0}" />
-                                </TextBlock>
-                            </StackPanel>
-                        </TextBox.InnerRightContent>
-                    </TextBox>
+                    <husk:SwitchContainer Grid.Column="1" TargetType="app:LogViewMode" Value="{Binding LogViewMode}">
+                        <husk:SwitchCase Value="Structured">
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                <!--  搜索框  -->
+                                <TextBox
+                                    Grid.Column="0"
+                                    PlaceholderText="{Translate {x:Static app:LanguageManager+Keys.InstanceDashboardPage_SearchPlaceholder}}"
+                                    Text="{Binding FilterText, Mode=TwoWay}">
+                                    <TextBox.InnerLeftContent>
+                                        <StackPanel Orientation="Horizontal">
+                                            <fi:SymbolIcon
+                                                Margin="12,0"
+                                                VerticalAlignment="Center"
+                                                FontSize="{StaticResource MediumFontSize}"
+                                                Foreground="{StaticResource ControlSecondaryForegroundBrush}"
+                                                Symbol="Search" />
+                                            <husk:Divider Orientation="Vertical" />
+                                        </StackPanel>
+                                    </TextBox.InnerLeftContent>
+                                    <TextBox.InnerRightContent>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Button
+                                                IsVisible="{Binding $parent[TextBox].Text, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                                                Command="{Binding $parent[TextBox].Clear}">
+                                                <fi:SymbolIcon
+                                                    FontSize="{StaticResource SmallFontSize}"
+                                                    Symbol="Dismiss" />
+                                            </Button>
+                                            <TextBlock
+                                                Margin="0,0,8,0"
+                                                VerticalAlignment="Center"
+                                                Foreground="{StaticResource ControlSecondaryForegroundBrush}">
+                                                <Run Text="{Binding FilteredLogCollection?.Count, FallbackValue=0}" />
+                                                <Run Text="/" />
+                                                <Run Text="{Binding LogCollection?.Count, FallbackValue=0}" />
+                                            </TextBlock>
+                                        </StackPanel>
+                                    </TextBox.InnerRightContent>
+                                </TextBox>
 
-                    <!--  日志级别过滤器  -->
-                    <StackPanel
-                        Grid.Column="2"
-                        Orientation="Horizontal"
-                        Spacing="4">
-                        <!--  Information 过滤  -->
-                        <ToggleButton
-                            Classes="Small"
-                            IsChecked="{Binding IsFilterInformation, Mode=TwoWay}">
-                            <ToggleButton.Styles>
-                                <Style Selector="ToggleButton:checked">
-                                    <Setter Property="Background" Value="{StaticResource ControlAccentTranslucentHalfBackgroundBrush}" />
-                                    <Setter Property="Foreground" Value="{StaticResource ControlAccentForegroundBrush}" />
-                                </Style>
-                            </ToggleButton.Styles>
-                            <StackPanel
-                                Orientation="Horizontal"
-                                Spacing="4">
-                                <Border
-                                    Width="{StaticResource MediumFontSize}"
-                                    Height="{StaticResource MediumFontSize}"
-                                    Background="{StaticResource ControlBackgroundBrush}"
-                                    CornerRadius="{StaticResource FullCornerRadius}" />
-                                <TextBlock Text="{Translate {x:Static app:LanguageManager+Keys.InstanceDashboardPage_FilterInformationText}}" />
-                            </StackPanel>
-                        </ToggleButton>
-                        <!--  Warning 过滤  -->
-                        <ToggleButton
-                            Classes="Small"
-                            IsChecked="{Binding IsFilterWarning, Mode=TwoWay}">
-                            <ToggleButton.Styles>
-                                <Style Selector="ToggleButton:checked">
-                                    <Setter Property="Background" Value="{StaticResource ControlWarningTranslucentHalfBackgroundBrush}" />
-                                    <Setter Property="Foreground" Value="{StaticResource ControlWarningForegroundBrush}" />
-                                </Style>
-                            </ToggleButton.Styles>
-                            <StackPanel
-                                Orientation="Horizontal"
-                                Spacing="4">
-                                <Border
-                                    Width="{StaticResource MediumFontSize}"
-                                    Height="{StaticResource MediumFontSize}"
-                                    Background="{StaticResource ControlWarningBackgroundBrush}"
-                                    CornerRadius="{StaticResource FullCornerRadius}" />
-                                <TextBlock Text="{Translate {x:Static app:LanguageManager+Keys.InstanceDashboardPage_FilterWarningText}}" />
-                            </StackPanel>
-                        </ToggleButton>
-                        <!--  Error 过滤  -->
-                        <ToggleButton
-                            Classes="Small"
-                            IsChecked="{Binding IsFilterError, Mode=TwoWay}">
-                            <ToggleButton.Styles>
-                                <Style Selector="ToggleButton:checked">
-                                    <Setter Property="Background" Value="{StaticResource ControlDangerTranslucentHalfBackgroundBrush}" />
-                                    <Setter Property="Foreground" Value="{StaticResource ControlDangerForegroundBrush}" />
-                                </Style>
-                            </ToggleButton.Styles>
-                            <StackPanel
-                                Orientation="Horizontal"
-                                Spacing="4">
-                                <Border
-                                    Width="{StaticResource MediumFontSize}"
-                                    Height="{StaticResource MediumFontSize}"
-                                    Background="{StaticResource ControlDangerBackgroundBrush}"
-                                    CornerRadius="{StaticResource FullCornerRadius}" />
-                                <TextBlock Text="{Translate {x:Static app:LanguageManager+Keys.InstanceDashboardPage_FilterErrorText}}" />
-                            </StackPanel>
-                        </ToggleButton>
+                                <!--  日志级别过滤器  -->
+                                <StackPanel
+                                    Grid.Column="1"
+                                    Orientation="Horizontal"
+                                    Spacing="4">
+                                    <!--  Information 过滤  -->
+                                    <ToggleButton
+                                        Classes="Small"
+                                        IsChecked="{Binding IsFilterInformation, Mode=TwoWay}">
+                                        <ToggleButton.Styles>
+                                            <Style Selector="ToggleButton:checked">
+                                                <Setter Property="Background" Value="{StaticResource ControlAccentTranslucentHalfBackgroundBrush}" />
+                                                <Setter Property="Foreground" Value="{StaticResource ControlAccentForegroundBrush}" />
+                                            </Style>
+                                        </ToggleButton.Styles>
+                                        <StackPanel
+                                            Orientation="Horizontal"
+                                            Spacing="4">
+                                            <Border
+                                                Width="{StaticResource MediumFontSize}"
+                                                Height="{StaticResource MediumFontSize}"
+                                                Background="{StaticResource ControlBackgroundBrush}"
+                                                CornerRadius="{StaticResource FullCornerRadius}" />
+                                            <TextBlock Text="{Translate {x:Static app:LanguageManager+Keys.InstanceDashboardPage_FilterInformationText}}" />
+                                        </StackPanel>
+                                    </ToggleButton>
+                                    <!--  Warning 过滤  -->
+                                    <ToggleButton
+                                        Classes="Small"
+                                        IsChecked="{Binding IsFilterWarning, Mode=TwoWay}">
+                                        <ToggleButton.Styles>
+                                            <Style Selector="ToggleButton:checked">
+                                                <Setter Property="Background" Value="{StaticResource ControlWarningTranslucentHalfBackgroundBrush}" />
+                                                <Setter Property="Foreground" Value="{StaticResource ControlWarningForegroundBrush}" />
+                                            </Style>
+                                        </ToggleButton.Styles>
+                                        <StackPanel
+                                            Orientation="Horizontal"
+                                            Spacing="4">
+                                            <Border
+                                                Width="{StaticResource MediumFontSize}"
+                                                Height="{StaticResource MediumFontSize}"
+                                                Background="{StaticResource ControlWarningBackgroundBrush}"
+                                                CornerRadius="{StaticResource FullCornerRadius}" />
+                                            <TextBlock Text="{Translate {x:Static app:LanguageManager+Keys.InstanceDashboardPage_FilterWarningText}}" />
+                                        </StackPanel>
+                                    </ToggleButton>
+                                    <!--  Error 过滤  -->
+                                    <ToggleButton
+                                        Classes="Small"
+                                        IsChecked="{Binding IsFilterError, Mode=TwoWay}">
+                                        <ToggleButton.Styles>
+                                            <Style Selector="ToggleButton:checked">
+                                                <Setter Property="Background" Value="{StaticResource ControlDangerTranslucentHalfBackgroundBrush}" />
+                                                <Setter Property="Foreground" Value="{StaticResource ControlDangerForegroundBrush}" />
+                                            </Style>
+                                        </ToggleButton.Styles>
+                                        <StackPanel
+                                            Orientation="Horizontal"
+                                            Spacing="4">
+                                            <Border
+                                                Width="{StaticResource MediumFontSize}"
+                                                Height="{StaticResource MediumFontSize}"
+                                                Background="{StaticResource ControlDangerBackgroundBrush}"
+                                                CornerRadius="{StaticResource FullCornerRadius}" />
+                                            <TextBlock Text="{Translate {x:Static app:LanguageManager+Keys.InstanceDashboardPage_FilterErrorText}}" />
+                                        </StackPanel>
+                                    </ToggleButton>
+                                </StackPanel>
+                            </Grid>
+                        </husk:SwitchCase>
+                        <husk:SwitchCase Value="PlainText">
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                <TextBox
+                                    x:Name="PlainLogSearchBox"
+                                    Grid.Column="0"
+                                    PlaceholderText="{Translate {x:Static app:LanguageManager+Keys.InstanceDashboardPage_FindInLogPlaceholder}}"
+                                    Text="{Binding $parent[app:InstanceDashboardPage].PlainEditor.Query, Mode=TwoWay}">
+                                    <TextBox.InnerLeftContent>
+                                        <StackPanel Orientation="Horizontal">
+                                            <fi:SymbolIcon
+                                                Margin="12,0"
+                                                VerticalAlignment="Center"
+                                                FontSize="{StaticResource MediumFontSize}"
+                                                Foreground="{StaticResource ControlSecondaryForegroundBrush}"
+                                                Symbol="Search" />
+                                            <husk:Divider Orientation="Vertical" />
+                                        </StackPanel>
+                                    </TextBox.InnerLeftContent>
+                                    <TextBox.InnerRightContent>
+                                        <Button
+                                            IsVisible="{Binding $parent[TextBox].Text, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                                            Command="{Binding $parent[TextBox].Clear}">
+                                            <fi:SymbolIcon
+                                                FontSize="{StaticResource SmallFontSize}"
+                                                Symbol="Dismiss" />
+                                        </Button>
+                                    </TextBox.InnerRightContent>
+                                </TextBox>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4">
+                                    <TextBlock VerticalAlignment="Center" Foreground="{StaticResource ControlSecondaryForegroundBrush}">
+                                        <Run Text="{Binding $parent[app:InstanceDashboardPage].PlainEditor.MatchNumber, FallbackValue=0}" />
+                                        <Run Text="/" />
+                                        <Run Text="{Binding $parent[app:InstanceDashboardPage].PlainEditor.MatchCount, FallbackValue=0}" />
+                                    </TextBlock>
+                                    <Button
+                                        Classes="Small"
+                                        Command="{Binding $parent[app:InstanceDashboardPage].PlainEditor.PreviousMatch}"
+                                        IsEnabled="{Binding $parent[app:InstanceDashboardPage].PlainEditor.HasMatches, FallbackValue=False}"
+                                        AutomationProperties.Name="{Translate {x:Static app:LanguageManager+Keys.InstanceDashboardPage_PreviousMatch}}"
+                                        ToolTip.Tip="{Translate {x:Static app:LanguageManager+Keys.InstanceDashboardPage_PreviousMatch}}">
+                                        <fi:SymbolIcon Symbol="ChevronUp" />
+                                    </Button>
+                                    <Button
+                                        Classes="Small"
+                                        Command="{Binding $parent[app:InstanceDashboardPage].PlainEditor.NextMatch}"
+                                        IsEnabled="{Binding $parent[app:InstanceDashboardPage].PlainEditor.HasMatches, FallbackValue=False}"
+                                        AutomationProperties.Name="{Translate {x:Static app:LanguageManager+Keys.InstanceDashboardPage_NextMatch}}"
+                                        ToolTip.Tip="{Translate {x:Static app:LanguageManager+Keys.InstanceDashboardPage_NextMatch}}">
+                                        <fi:SymbolIcon Symbol="ChevronDown" />
+                                    </Button>
+                                </StackPanel>
+                            </Grid>
+                        </husk:SwitchCase>
+                    </husk:SwitchContainer>
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="4">
                         <husk:Divider Orientation="Vertical" />
                         <!--  自动跟随开关：向上滚动离开底部时由 code-behind 自动取消勾选  -->
                         <ToggleButton
@@ -578,68 +661,73 @@
                 <husk:Divider Grid.Row="1" />
 
                 <!--  日志内容区域  -->
-                <Panel Grid.Row="2">
-                    <app:EmptyContainer IsEmpty="{Binding FilteredLogCollection.Count, Converter={x:Static husk:NumberConverters.IsZero}, FallbackValue={x:True}}">
-                        <!--  日志列表  -->
-                        <ScrollViewer
-                            x:Name="LogScroller"
-                            HorizontalScrollBarVisibility="Disabled">
-                            <ItemsControl
-                                x:Name="LogList"
-                                ItemsSource="{Binding FilteredLogCollection}">
-                                <ItemsControl.ItemsPanel>
-                                    <ItemsPanelTemplate>
-                                        <VirtualizingStackPanel />
-                                    </ItemsPanelTemplate>
-                                </ItemsControl.ItemsPanel>
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate DataType="app:ScrapModel">
-                                        <husk:SwitchContainer
-                                            TargetType="launching:ScrapLevel"
-                                            Value="{Binding Level}">
-                                            <!--  Information 级别  -->
-                                            <husk:SwitchCase Value="Information">
-                                                <Border
-                                                    Padding="8,0"
-                                                    Background="{StaticResource ControlTranslucentHalfBackgroundBrush}"
-                                                    BorderBrush="{StaticResource ControlBorderBrush}"
-                                                    BorderThickness="3,0,0,0">
-                                                    <ContentControl
-                                                        Content="{Binding}"
-                                                        ContentTemplate="{StaticResource ScrapTemplate}" />
-                                                </Border>
-                                            </husk:SwitchCase>
-                                            <!--  Warning 级别  -->
-                                            <husk:SwitchCase Value="Warning">
-                                                <Border
-                                                    Padding="8,0"
-                                                    Background="{StaticResource ControlWarningTranslucentHalfBackgroundBrush}"
-                                                    BorderBrush="{StaticResource ControlWarningBorderBrush}"
-                                                    BorderThickness="3,0,0,0">
-                                                    <ContentControl
-                                                        Content="{Binding}"
-                                                        ContentTemplate="{StaticResource ScrapTemplate}" />
-                                                </Border>
-                                            </husk:SwitchCase>
-                                            <!--  Error 级别  -->
-                                            <husk:SwitchCase Value="Error">
-                                                <Border
-                                                    Padding="8,0"
-                                                    Background="{StaticResource ControlDangerTranslucentHalfBackgroundBrush}"
-                                                    BorderBrush="{StaticResource ControlDangerBorderBrush}"
-                                                    BorderThickness="3,0,0,0">
-                                                    <ContentControl
-                                                        Content="{Binding}"
-                                                        ContentTemplate="{StaticResource ScrapTemplate}" />
-                                                </Border>
-                                            </husk:SwitchCase>
-                                        </husk:SwitchContainer>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-                        </ScrollViewer>
-                    </app:EmptyContainer>
-                </Panel>
+                <husk:SwitchContainer Grid.Row="2" TargetType="app:LogViewMode" Value="{Binding LogViewMode}">
+                    <husk:SwitchCase Value="Structured">
+                        <app:EmptyContainer IsEmpty="{Binding FilteredLogCollection.Count, Converter={x:Static husk:NumberConverters.IsZero}, FallbackValue={x:True}}">
+                            <!--  日志列表  -->
+                            <ScrollViewer
+                                x:Name="LogScroller"
+                                HorizontalScrollBarVisibility="Disabled">
+                                <ItemsControl
+                                    x:Name="LogList"
+                                    ItemsSource="{Binding FilteredLogCollection}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <VirtualizingStackPanel />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate DataType="app:ScrapModel">
+                                            <husk:SwitchContainer
+                                                TargetType="launching:ScrapLevel"
+                                                Value="{Binding Level}">
+                                                <!--  Information 级别  -->
+                                                <husk:SwitchCase Value="Information">
+                                                    <Border
+                                                        Padding="8,0"
+                                                        Background="{StaticResource ControlTranslucentHalfBackgroundBrush}"
+                                                        BorderBrush="{StaticResource ControlBorderBrush}"
+                                                        BorderThickness="3,0,0,0">
+                                                        <ContentControl
+                                                            Content="{Binding}"
+                                                            ContentTemplate="{StaticResource ScrapTemplate}" />
+                                                    </Border>
+                                                </husk:SwitchCase>
+                                                <!--  Warning 级别  -->
+                                                <husk:SwitchCase Value="Warning">
+                                                    <Border
+                                                        Padding="8,0"
+                                                        Background="{StaticResource ControlWarningTranslucentHalfBackgroundBrush}"
+                                                        BorderBrush="{StaticResource ControlWarningBorderBrush}"
+                                                        BorderThickness="3,0,0,0">
+                                                        <ContentControl
+                                                            Content="{Binding}"
+                                                            ContentTemplate="{StaticResource ScrapTemplate}" />
+                                                    </Border>
+                                                </husk:SwitchCase>
+                                                <!--  Error 级别  -->
+                                                <husk:SwitchCase Value="Error">
+                                                    <Border
+                                                        Padding="8,0"
+                                                        Background="{StaticResource ControlDangerTranslucentHalfBackgroundBrush}"
+                                                        BorderBrush="{StaticResource ControlDangerBorderBrush}"
+                                                        BorderThickness="3,0,0,0">
+                                                        <ContentControl
+                                                            Content="{Binding}"
+                                                            ContentTemplate="{StaticResource ScrapTemplate}" />
+                                                    </Border>
+                                                </husk:SwitchCase>
+                                            </husk:SwitchContainer>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </ScrollViewer>
+                        </app:EmptyContainer>
+                    </husk:SwitchCase>
+                    <husk:SwitchCase Value="PlainText">
+                        <ContentControl Content="{Binding}" ContentTemplate="{StaticResource PlainLogTemplate}" />
+                    </husk:SwitchCase>
+                </husk:SwitchContainer>
             </Grid>
         </husk:Card>
     </Grid>

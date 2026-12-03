@@ -630,6 +630,15 @@
     <data name="SettingsPage_CodeFontLabelText" xml:space="preserve">
         <value>代码字体</value>
     </data>
+    <data name="SettingsPage_LogViewModeLabelText" xml:space="preserve">
+        <value>游戏日志视图</value>
+    </data>
+    <data name="LogViewMode_Structured" xml:space="preserve">
+        <value>结构化日志</value>
+    </data>
+    <data name="LogViewMode_PlainText" xml:space="preserve">
+        <value>纯文本日志</value>
+    </data>
     <data name="SettingsPage_LogFontLabelText" xml:space="preserve">
         <value>日志字体</value>
     </data>
@@ -3237,6 +3246,15 @@
     </data>
     <data name="InstanceDashboardPage_StartedAtLabelText" xml:space="preserve">
         <value>启动于</value>
+    </data>
+    <data name="InstanceDashboardPage_FindInLogPlaceholder" xml:space="preserve">
+        <value>在日志中查找</value>
+    </data>
+    <data name="InstanceDashboardPage_PreviousMatch" xml:space="preserve">
+        <value>上一个匹配</value>
+    </data>
+    <data name="InstanceDashboardPage_NextMatch" xml:space="preserve">
+        <value>下一个匹配</value>
     </data>
     <data name="InstanceDashboardPage_SearchPlaceholder" xml:space="preserve">
         <value>搜索日志内容...</value>

@@ -28,6 +28,7 @@
     <ItemGroup>
         <!-- NOTE: Keep 12.1.2 until AvaloniaUI/Avalonia#22380 fixes render-time measurement of inline controls. -->
         <PackageReference Include="Avalonia" Version="12.1.2" />
+        <PackageReference Include="Avalonia.AvaloniaEdit" Version="12.0.0" />
         <PackageReference Include="Avalonia.Desktop" Version="12.1.2" />
         <PackageReference Include="AvaloniaGraphControl" Version="0.7.0"/>
         <PackageReference Include="AvaloniaUI.DiagnosticsSupport" Version="2.2.3" Condition="'$(Configuration)' == 'Debug'"/>

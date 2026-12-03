@@ -639,6 +639,15 @@
     <data name="SettingsPage_CodeFontLabelText" xml:space="preserve">
         <value>Code font</value>
     </data>
+    <data name="SettingsPage_LogViewModeLabelText" xml:space="preserve">
+        <value>Game log view</value>
+    </data>
+    <data name="LogViewMode_Structured" xml:space="preserve">
+        <value>Structured</value>
+    </data>
+    <data name="LogViewMode_PlainText" xml:space="preserve">
+        <value>Plain text</value>
+    </data>
     <data name="SettingsPage_LogFontLabelText" xml:space="preserve">
         <value>Log font</value>
     </data>
@@ -3246,6 +3255,15 @@
     </data>
     <data name="InstanceDashboardPage_StartedAtLabelText" xml:space="preserve">
         <value>Started at</value>
+    </data>
+    <data name="InstanceDashboardPage_FindInLogPlaceholder" xml:space="preserve">
+        <value>Find in log</value>
+    </data>
+    <data name="InstanceDashboardPage_PreviousMatch" xml:space="preserve">
+        <value>Previous match</value>
+    </data>
+    <data name="InstanceDashboardPage_NextMatch" xml:space="preserve">
+        <value>Next match</value>
     </data>
     <data name="InstanceDashboardPage_SearchPlaceholder" xml:space="preserve">
         <value>Search logs...</value>

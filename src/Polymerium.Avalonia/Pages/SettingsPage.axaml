@@ -295,6 +295,17 @@
                             </ComboBox.ItemTemplate>
                         </ComboBox>
                     </app:SettingsEntryItem>
+                    <app:SettingsEntryItem Header="{Translate {x:Static app:LanguageManager+Keys.SettingsPage_LogViewModeLabelText}}">
+                        <ComboBox
+                            ItemsSource="{Binding LogViewModes}"
+                            SelectedItem="{Binding Configuration.ApplicationLogViewMode, Mode=TwoWay}">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate DataType="app:LogViewMode">
+                                    <TextBlock Text="{app:LocalizedEnum {Binding}}" />
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </app:SettingsEntryItem>
                 </app:SettingsEntry>
                 <!--  Font  -->
                 <app:SettingsEntry

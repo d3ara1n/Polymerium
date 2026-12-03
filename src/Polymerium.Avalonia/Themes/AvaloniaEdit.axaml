@@ -1,0 +1,14 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="avares://AvaloniaEdit/Themes/Base.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <!--  NOTE: TextEditor creates its built-in SearchPanel even when the host supplies a separate search toolbar.  -->
+    <StaticResource x:Key="SearchPanelFontSize" ResourceKey="MediumFontSize" />
+    <StaticResource x:Key="SearchPanelFontFamily" ResourceKey="MainFontFamily" />
+    <StaticResource x:Key="SearchPanelBackgroundBrush" ResourceKey="FlyoutBackgroundBrush" />
+    <StaticResource x:Key="SearchPanelBorderBrush" ResourceKey="ControlBorderBrush" />
+    <StaticResource x:Key="TextAreaSelectionBrush" ResourceKey="ControlAccentTranslucentHalfBackgroundBrush" />
+</ResourceDictionary>
