@@ -2133,6 +2133,24 @@
     <data name="AssetKind_Server" xml:space="preserve">
         <value>服务器</value>
     </data>
+    <data name="InstanceDuplicate_MenuText" xml:space="preserve">
+        <value>复制实例</value>
+    </data>
+    <data name="InstanceDuplicate_NameFormat" xml:space="preserve">
+        <value>{0}（副本）</value>
+    </data>
+    <data name="InstanceState_Duplicating" xml:space="preserve">
+        <value>正在复制实例</value>
+    </data>
+    <data name="InstanceDuplicate_SuccessTitle" xml:space="preserve">
+        <value>实例已复制</value>
+    </data>
+    <data name="InstanceDuplicate_FailureTitle" xml:space="preserve">
+        <value>无法复制实例</value>
+    </data>
+    <data name="InstanceDuplicate_InUseMessage" xml:space="preserve">
+        <value>请退出游戏或等待当前实例操作完成后再复制。</value>
+    </data>
     <data name="MainWindow_ExportModpackMenuText" xml:space="preserve">
         <value>导出整合包</value>
     </data>

@@ -127,6 +127,12 @@
                                         </StackPanel>
                                     </husk:Tag>
                                     <husk:Tag
+                                        Name="DuplicatingTag"
+                                        Classes="Status Warning"
+                                        IsVisible="False">
+                                        <TextBlock Text="{Translate {x:Static app:LanguageManager+Keys.InstanceState_Duplicating}}" />
+                                    </husk:Tag>
+                                    <husk:Tag
                                         Name="PreparingTag"
                                         Classes="Status Warning">
                                         <StackPanel
@@ -287,6 +293,19 @@
 
             <Style Selector="^ /template/ Border#Border">
                 <Setter Property="BorderBrush" Value="{StaticResource ControlBorderBrush}" />
+            </Style>
+        </Style>
+
+        <Style Selector="^[State=Duplicating]">
+            <Setter Property="Background" Value="{StaticResource OverlayHalfBackgroundBrush}" />
+            <Style Selector="^ /template/ husk|Tag#DuplicatingTag">
+                <Setter Property="IsVisible" Value="True" />
+            </Style>
+            <Style Selector="^ /template/ husk|Tag#InstallingTag, ^ /template/ husk|Tag#UpdatingTag, ^ /template/ husk|Tag#PreparingTag, ^ /template/ husk|Tag#RunningTag, ^ /template/ StackPanel#InfoTags">
+                <Setter Property="IsVisible" Value="False" />
+            </Style>
+            <Style Selector="^ /template/ ProgressBar#Progress">
+                <Setter Property="IsVisible" Value="True" />
             </Style>
         </Style>
 

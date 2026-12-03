@@ -12,6 +12,7 @@ using Polymerium.Avalonia.DialogModels;
 using Polymerium.Avalonia.Dialogs;
 using Polymerium.Avalonia.Exceptions;
 using Polymerium.Avalonia.Models;
+using Polymerium.Avalonia.Modals;
 using Polymerium.Avalonia.PageModels;
 using Polymerium.Avalonia.Pages;
 using Polymerium.Avalonia.Utilities;
@@ -287,6 +288,44 @@ public class InstanceService
         {
             _navigationService.Navigate<InstancePage>(new InstancePageModel.CompositeParameter(key,
                                                           typeof(InstanceSetupPage)));
+        }
+    }
+
+    public async Task DuplicateInstanceAsync(string? key)
+    {
+        if (key is null || !_profileManager.TryGetImmutable(key, out var profile)) return;
+
+        var language = LanguageManager.Instance;
+        if (_instanceManager.IsInUse(key))
+        {
+            _notificationService.PopMessage(language.InstanceDuplicate_InUseMessage.Current(),
+                                            language.InstanceDuplicate_FailureTitle.Current(), GrowlLevel.Warning);
+            return;
+        }
+
+        var name = string.Format(language.InstanceDuplicate_NameFormat.Current(), profile.Name);
+        var progress = new ProgressModal { Title = language.InstanceState_Duplicating.Current() };
+        _overlayService.PopModal(progress);
+        try
+        {
+            var activity = await _instanceManager.DuplicateAsync(key, name);
+            if (activity.FailureReason is { } failure)
+            {
+                _notificationService.PopMessage(failure, language.InstanceDuplicate_FailureTitle.Current());
+            }
+            else if (activity.TargetKey is { } target)
+            {
+                _notificationService.PopMessage(name, language.InstanceDuplicate_SuccessTitle.Current(), GrowlLevel.Success,
+                                                thumbnail: ThumbnailHelper.ForInstance(target));
+            }
+        }
+        catch (Exception ex)
+        {
+            _notificationService.PopMessage(ex, language.InstanceDuplicate_FailureTitle.Current());
+        }
+        finally
+        {
+            progress.Dismiss();
         }
     }
 

@@ -35,6 +35,10 @@ Packages associated with an online or locally imported modpack form a **modpack 
 
 You can keep the modpack's package entries while adding overlapping projects through other groups or as loose packages. See [Package Groups & Override Order](/docs/managing/package-groups) for which entry is deployed. Configuration files supplied in Pack Source (`import/`) follow the separate [directory layering rules](/docs/concepts/directory-model).
 
+## Duplicating an Instance
+
+Right-click an idle instance and select **Duplicate Instance** to create a separate instance for testing. The copy includes the instance files and regular files in the Run Directory (`build/`), such as local saves and edited configs. It does not include snapshot history, the deployment lock, temporary files created by Polymerium, or symbolic links. Deploy the copy before launching it so it gets its own links to Local Data (`persist/`).
+
 ## Exporting an Instance
 
 1. Select an instance.

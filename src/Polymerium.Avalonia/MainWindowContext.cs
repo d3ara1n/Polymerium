@@ -161,6 +161,9 @@ public partial class MainWindowContext : ObservableObject
     private Task ExportInstanceAsync(string? key) => _instanceService.ExportInstanceAsync(key);
 
     [RelayCommand]
+    private Task DuplicateInstanceAsync(string? key) => _instanceService.DuplicateInstanceAsync(key);
+
+    [RelayCommand]
     private void Navigate(Type? page)
     {
         if (page != null)

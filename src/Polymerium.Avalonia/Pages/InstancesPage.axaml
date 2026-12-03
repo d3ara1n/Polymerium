@@ -304,6 +304,12 @@
                                                                               FontSize={StaticResource MediumFontSize}}" />
                                                             <MenuItem Header="-" />
                                                             <MenuItem
+                                                                Command="{Binding $parent[app:InstancesPage].((app:InstancesPageModel)DataContext).DuplicateInstanceCommand, FallbackValue={x:Null}}"
+                                                                CommandParameter="{Binding Basic.Key}"
+                                                                Header="{Translate {x:Static app:LanguageManager+Keys.InstanceDuplicate_MenuText}}"
+                                                                Icon="{fie:SymbolIcon Symbol=Copy,
+                                                                              FontSize={StaticResource MediumFontSize}}" />
+                                                            <MenuItem
                                                                 Command="{Binding $parent[app:InstancesPage].((app:InstancesPageModel)DataContext).ExportInstanceCommand, FallbackValue={x:Null}}"
                                                                 CommandParameter="{Binding Basic.Key}"
                                                                 Header="{Translate {x:Static app:LanguageManager+Keys.MainWindow_ExportModpackMenuText}}"

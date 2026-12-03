@@ -2142,6 +2142,24 @@
     <data name="AssetKind_Server" xml:space="preserve">
         <value>Servers</value>
     </data>
+    <data name="InstanceDuplicate_MenuText" xml:space="preserve">
+        <value>Duplicate Instance</value>
+    </data>
+    <data name="InstanceDuplicate_NameFormat" xml:space="preserve">
+        <value>{0} (Copy)</value>
+    </data>
+    <data name="InstanceState_Duplicating" xml:space="preserve">
+        <value>Duplicating Instance</value>
+    </data>
+    <data name="InstanceDuplicate_SuccessTitle" xml:space="preserve">
+        <value>Instance Duplicated</value>
+    </data>
+    <data name="InstanceDuplicate_FailureTitle" xml:space="preserve">
+        <value>Could Not Duplicate the Instance</value>
+    </data>
+    <data name="InstanceDuplicate_InUseMessage" xml:space="preserve">
+        <value>Stop the game or wait for the current instance operation to finish before duplicating it.</value>
+    </data>
     <data name="MainWindow_ExportModpackMenuText" xml:space="preserve">
         <value>Export Modpack</value>
     </data>

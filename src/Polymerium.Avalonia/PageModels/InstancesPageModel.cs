@@ -406,6 +406,9 @@ public partial class InstancesPageModel(
     private Task ExportInstance(string? key) => instanceService.ExportInstanceAsync(key);
 
     [RelayCommand]
+    private Task DuplicateInstanceAsync(string? key) => instanceService.DuplicateInstanceAsync(key);
+
+    [RelayCommand]
     private Task OpenFolder(string? key) => instanceService.OpenFolder(key);
 
     [RelayCommand]
