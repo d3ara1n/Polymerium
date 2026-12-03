@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Text.Json;
 using System.Threading.Tasks;
 using Avalonia.Platform.Storage;
 using CommunityToolkit.Mvvm.Input;
@@ -350,15 +349,10 @@ public class InstanceService
                 user = AccountHelper.ToCooked(account).Username;
             }
 
-            var dataPath = PathDef.Default.FileOfPackData(key);
-            PackData? pack = null;
+            PackExportSettings settings;
             try
             {
-                if (File.Exists(dataPath))
-                {
-                    pack = FileFormatHelper.PackData.Deserialize(await File.ReadAllTextAsync(dataPath),
-                                                                FileHelper.SerializerOptions);
-                }
+                settings = await _exporterAgent.ReadSettingsAsync(key);
             }
             catch (Exception ex)
             {
@@ -369,17 +363,15 @@ public class InstanceService
                 return;
             }
 
-            pack ??= new();
-
             var availableTags = profile.Setup.Packages.SelectMany(x => x.Tags).Distinct().OrderBy(x => x).ToList();
 
             var patchIndex = await PatchStorageHelper.ReadIndexAtAsync(PathDef.Default.DirectoryOfPatches(key));
             var dialog = _overlayService.CreateDialog<ModpackExporterDialog>(
                 new ModpackExporterDialogModel.Parameter(key,
                     profile.Name,
-                    pack,
+                    settings,
                     availableTags,
-                    profile.Setup.Packages.Count,
+                    [.. profile.Setup.Packages],
                     loaderLabel,
                     patchIndex.Import.Count > 0,
                     !string.IsNullOrEmpty(overrideName) ? overrideName : profile.Name,
@@ -422,7 +414,7 @@ public class InstanceService
                         try
                         {
                             var label = model.SelectedExporterLabel;
-                            using var container = await Task.Run(async () => await _exporterAgent.ExportAsync(pack,
+                            using var container = await Task.Run(async () => await _exporterAgent.ExportAsync(model.Options,
                                                                                  label,
                                                                                  key,
                                                                                  name,
@@ -456,22 +448,6 @@ public class InstanceService
                 }
             }
 
-            var dir = Path.GetDirectoryName(dataPath);
-            if (dir != null && !Directory.Exists(dir))
-            {
-                Directory.CreateDirectory(dir);
-            }
-
-            try
-            {
-                await File.WriteAllTextAsync(dataPath, JsonSerializer.Serialize(pack, FileHelper.SerializerOptions));
-            }
-            catch (Exception ex)
-            {
-                _notificationService.PopMessage(ex,
-                                                LanguageManager.Instance.MainWindow_SavePackConfigDangerNotificationTitle.Current(),
-                                                thumbnail: ThumbnailHelper.ForInstance(key));
-            }
         }
     }
 

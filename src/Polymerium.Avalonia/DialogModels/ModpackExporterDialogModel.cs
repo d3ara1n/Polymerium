@@ -1,7 +1,10 @@
+using System;
 using System.Collections.Generic;
+using System.Collections.Specialized;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Windows.Input;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using FluentIcons.Common;
@@ -13,6 +16,7 @@ using Polymerium.Avalonia.Services;
 using Polymerium.Avalonia.Utilities;
 using TridentCore.Abstractions;
 using TridentCore.Abstractions.FileModels;
+using TridentCore.Core.Services;
 using TridentCore.Core.Utilities;
 
 namespace Polymerium.Avalonia.DialogModels;
@@ -20,12 +24,19 @@ namespace Polymerium.Avalonia.DialogModels;
 public partial class ModpackExporterDialogModel : ViewModelBase
 {
     private readonly OverlayService _overlayService;
+    private readonly ExporterAgent _exporterAgent;
+    private readonly NotificationService _notificationService;
+    private IReadOnlyList<PackExportSettings.Preset> _presets;
 
-    public ModpackExporterDialogModel(IViewContext<Parameter> context, OverlayService overlayService)
+    public ModpackExporterDialogModel(IViewContext<Parameter> context, OverlayService overlayService,
+        ExporterAgent exporterAgent, NotificationService notificationService)
     {
         _overlayService = overlayService;
+        _exporterAgent = exporterAgent;
+        _notificationService = notificationService;
         Source = context.Parameter!;
-        PackData = new(Source.Pack);
+        _presets = Source.Settings.Presets;
+        PackData = new(Source.Settings.Defaults.Clone());
         Formats =
         [
             new()
@@ -83,12 +94,161 @@ public partial class ModpackExporterDialogModel : ViewModelBase
         ];
         SelectedFormat = Formats[0];
         SelectedOption = Options[0];
+        RefreshPresetMenu();
     }
 
     public Parameter Source { get; }
-    public PackDataModel PackData { get; }
     public IReadOnlyList<ExportOptionModel> Options { get; }
     public IReadOnlyList<ModpackExporterFormatModel> Formats { get; }
+    public int PackageCount => Source.Packages.Count;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Result))]
+    public partial PackDataModel PackData { get; set; }
+
+    [ObservableProperty]
+    public partial IReadOnlyList<PresetMenuItem> PresetMenu { get; private set; } = [];
+
+    [ObservableProperty]
+    public partial IReadOnlyList<string> ExcludedPackages { get; set; } = [];
+
+    [ObservableProperty]
+    public partial bool IsManagingPresets { get; set; }
+
+    partial void OnPackDataChanged(PackDataModel oldValue, PackDataModel newValue)
+    {
+        if (oldValue is not null) oldValue.ExcludedTags.CollectionChanged -= OnExcludedTagsChanged;
+        newValue.ExcludedTags.CollectionChanged += OnExcludedTagsChanged;
+        RefreshExcludedPackages();
+    }
+
+    private void OnExcludedTagsChanged(object? sender, NotifyCollectionChangedEventArgs args) => RefreshExcludedPackages();
+
+    private void RefreshExcludedPackages() =>
+        ExcludedPackages = [.. Source.Packages.Where(PackData.Options.Excludes).Select(x => x.Pref).Distinct()];
+
+    private void RefreshPresetMenu()
+    {
+        var items = new List<PresetMenuItem>();
+        foreach (var preset in _presets)
+        {
+            items.Add(new(new PresetMenuLabel(preset.Name), Children:
+            [
+                new(new PresetMenuLabel(TextKey: nameof(LanguageManager.Keys.ModpackExporterDialog_LoadPresetText)),
+                    LoadPresetCommand, preset, Icon: Symbol.FolderOpen),
+                new(new PresetMenuLabel(TextKey: nameof(LanguageManager.Keys.ModpackExporterDialog_ReplacePresetText)),
+                    ReplacePresetCommand, preset, Icon: Symbol.ArrowSwap),
+                new(new PresetMenuLabel(TextKey: nameof(LanguageManager.Keys.ModpackExporterDialog_DeletePresetText)),
+                    DeletePresetCommand, preset, Icon: Symbol.Delete, IsDestructive: true)
+            ]));
+        }
+        if (items.Count > 0) items.Add(new("-"));
+        items.Add(new(new PresetMenuLabel(TextKey: nameof(LanguageManager.Keys.ModpackExporterDialog_SavePresetText)),
+            SavePresetAsCommand, Icon: Symbol.Save));
+        PresetMenu = items;
+    }
+
+    [RelayCommand]
+    private void LoadPreset(PackExportSettings.Preset? value)
+    {
+        if (value is null) return;
+        if (value.Exporter == "trident")
+        {
+            SelectedOption = Options[0];
+        }
+        else if (Formats.FirstOrDefault(x => x.Label == value.Exporter) is { } format)
+        {
+            SelectedFormat = format;
+            SelectedOption = Options[1];
+        }
+        else
+        {
+            _notificationService.PopMessage(value.Exporter,
+                LanguageManager.Instance.ModpackExporterDialog_PresetUnavailableTitle.Current());
+            return;
+        }
+        PackData = new(value.Options.Clone());
+    }
+
+    [RelayCommand]
+    private Task SavePresetAsAsync() => EditPresetsAsync(async () =>
+    {
+        if (Result is not { } current) return;
+        var options = current.Options.Clone();
+        var language = LanguageManager.Instance;
+        var name = (await _overlayService.RequestInputAsync(title: language.ModpackExporterDialog_SavePresetText.Current()))?.Trim();
+        if (string.IsNullOrEmpty(name)) return;
+        if (_presets.Any(x => string.Equals(x.Name, name, StringComparison.OrdinalIgnoreCase)))
+        {
+            _notificationService.PopMessage(name, language.ModpackExporterDialog_PresetNameTakenTitle.Current());
+            return;
+        }
+
+        await SavePresetsAsync([.. _presets, new(name, current.SelectedExporterLabel, options)]);
+    });
+
+    [RelayCommand]
+    private Task ReplacePresetAsync(PackExportSettings.Preset? preset) => EditPresetsAsync(async () =>
+    {
+        if (preset is null || Result is not { } current) return;
+        var options = current.Options.Clone();
+        var language = LanguageManager.Instance;
+        if (await _overlayService.RequestConfirmationAsync(
+                string.Format(language.ModpackExporterDialog_ReplacePresetMessage.Current(), preset.Name),
+                language.ModpackExporterDialog_ReplacePresetText.Current()))
+        {
+            var replacement = preset with { Exporter = current.SelectedExporterLabel, Options = options };
+            await SavePresetsAsync([.. _presets.Select(x => x == preset ? replacement : x)]);
+        }
+    });
+
+    [RelayCommand]
+    private Task DeletePresetAsync(PackExportSettings.Preset? preset) => EditPresetsAsync(async () =>
+    {
+        if (preset is null) return;
+        var language = LanguageManager.Instance;
+        if (await _overlayService.RequestConfirmationAsync(
+                string.Format(language.ModpackExporterDialog_DeletePresetMessage.Current(), preset.Name),
+                language.ModpackExporterDialog_DeletePresetText.Current()))
+        {
+            await SavePresetsAsync([.. _presets.Where(x => x != preset)]);
+        }
+    });
+
+    private async Task EditPresetsAsync(Func<Task> edit)
+    {
+        if (IsManagingPresets) return;
+        IsManagingPresets = true;
+        try
+        {
+            await edit();
+        }
+        catch (Exception ex)
+        {
+            _notificationService.PopMessage(ex, LanguageManager.Instance.ModpackExporterDialog_PresetWriteFailedTitle.Current());
+        }
+        finally
+        {
+            IsManagingPresets = false;
+        }
+    }
+
+    private async Task SavePresetsAsync(IReadOnlyList<PackExportSettings.Preset> presets)
+    {
+        await _exporterAgent.SaveSettingsAsync(Source.Key, Source.Settings with { Presets = presets });
+        _presets = presets;
+        RefreshPresetMenu();
+    }
+
+    public sealed record PresetMenuItem(
+        object Header,
+        ICommand? Command = null,
+        PackExportSettings.Preset? Preset = null,
+        IReadOnlyList<PresetMenuItem>? Children = null,
+        Symbol? Icon = null,
+        bool IsDestructive = false);
+
+    public sealed record PresetMenuLabel(string? Name = null, string? TextKey = null);
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsAuthorVisible), nameof(IsVersionVisible), nameof(IsOfflineModeVisible),
@@ -133,7 +293,8 @@ public partial class ModpackExporterDialogModel : ViewModelBase
                              label,
                              string.IsNullOrWhiteSpace(NameOverride) ? Source.Name : NameOverride,
                              string.IsNullOrWhiteSpace(AuthorOverride) ? Source.Author : AuthorOverride,
-                             string.IsNullOrWhiteSpace(VersionOverride) ? Source.Version : VersionOverride);
+                             string.IsNullOrWhiteSpace(VersionOverride) ? Source.Version : VersionOverride,
+                             PackData.Options);
         }
     }
 
@@ -166,9 +327,9 @@ public partial class ModpackExporterDialogModel : ViewModelBase
     public sealed record Parameter(
         string Key,
         string InstanceName,
-        PackData Pack,
+        PackExportSettings Settings,
         IReadOnlyList<string> AvailableTags,
-        int PackageCount,
+        IReadOnlyList<Profile.Rice.Entry> Packages,
         string LoaderLabel,
         bool HasPatches,
         string Name,

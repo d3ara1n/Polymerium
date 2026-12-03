@@ -1003,7 +1003,8 @@ public partial class InstanceSetupPageModel(
                     }
 
                     await semaphore.WaitAsync(handle.Token);
-                    if (entry.CanUpdate && PackageHelper.TryParse(entry.Entry.Pref, out var result))
+                    var oldPref = entry.Entry.Pref;
+                    if (entry.CanUpdate && PackageHelper.TryParse(oldPref, out var result))
                     {
                         if (result.Version is not null)
                         {
@@ -1043,6 +1044,7 @@ public partial class InstanceSetupPageModel(
                                             var model = new PackageBulkUpdateCandidateModel(entry,
                                                 package,
                                                 package.Thumbnail ?? AssetUriIndex.DirtImage,
+                                                oldPref,
                                                 package.VersionId,
                                                 package.VersionName,
                                                 package.PublishedAt,

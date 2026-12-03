@@ -58,24 +58,30 @@
                                     ContentTemplate="{TemplateBinding ContentTemplate}"
                                     Foreground="{TemplateBinding Foreground}" />
                             </ScrollViewer>
-                            <husk:ModalActionPanel
-                                Grid.Row="3"
-                                Margin="18"
-                                Layout="Stretch"
-                                Spacing="8">
-                                <Button
-                                    Classes="Primary"
-                                    IsVisible="{TemplateBinding IsPrimaryButtonVisible}"
-                                    Command="{Binding PrimaryCommand, RelativeSource={RelativeSource Mode=TemplatedParent}}"
-                                    IsDefault="True">
-                                    <TextBlock Text="{TemplateBinding PrimaryText}" />
-                                </Button>
-                                <Button
-                                    Command="{Binding SecondaryCommand, RelativeSource={RelativeSource Mode=TemplatedParent}}"
-                                    IsCancel="True">
-                                    <TextBlock Text="{TemplateBinding SecondaryText}" />
-                                </Button>
-                            </husk:ModalActionPanel>
+                            <Grid Grid.Row="3" Margin="18" ColumnDefinitions="Auto,*">
+                                <ContentPresenter
+                                    Margin="0,0,8,0"
+                                    VerticalAlignment="Center"
+                                    Content="{Binding (app:DialogFooter.Content), RelativeSource={RelativeSource TemplatedParent}}"
+                                    IsVisible="{Binding (app:DialogFooter.Content), RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                                <husk:ModalActionPanel
+                                    Grid.Column="1"
+                                    Layout="Stretch"
+                                    Spacing="8">
+                                    <Button
+                                        Classes="Primary"
+                                        IsVisible="{TemplateBinding IsPrimaryButtonVisible}"
+                                        Command="{Binding PrimaryCommand, RelativeSource={RelativeSource Mode=TemplatedParent}}"
+                                        IsDefault="True">
+                                        <TextBlock Text="{TemplateBinding PrimaryText}" />
+                                    </Button>
+                                    <Button
+                                        Command="{Binding SecondaryCommand, RelativeSource={RelativeSource Mode=TemplatedParent}}"
+                                        IsCancel="True">
+                                        <TextBlock Text="{TemplateBinding SecondaryText}" />
+                                    </Button>
+                                </husk:ModalActionPanel>
+                            </Grid>
                         </Grid>
                     </Grid>
                 </Border>

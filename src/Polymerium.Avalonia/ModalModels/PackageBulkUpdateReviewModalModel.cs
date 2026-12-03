@@ -24,7 +24,7 @@ public partial class PackageBulkUpdateReviewModalModel(
     IViewContext<PackageBulkUpdateReviewModalModel.Parameter> context,
     DataService dataService,
     PersistenceService persistenceService,
-    ProfileManager profileManager,
+    InstanceManager instanceManager,
     NotificationService notificationService) : ViewModelBase
 {
     private readonly Parameter _parameter = context.GetRequiredParameter();
@@ -56,6 +56,9 @@ public partial class PackageBulkUpdateReviewModalModel(
 
     [ObservableProperty]
     public partial int UpdateCount { get; set; }
+
+    [ObservableProperty]
+    public partial bool CreateSnapshot { get; set; } = true;
 
     partial void OnSelectedCandidateChanged(PackageBulkUpdateCandidateModel? value) => LazyChangelog = ConstructChangelog();
 
@@ -112,71 +115,65 @@ public partial class PackageBulkUpdateReviewModalModel(
     [RelayCommand]
     private async Task ApplyAsync()
     {
-        foreach (var candidate in Candidates.Where(x =>
-                     x.Decision is PackageBulkUpdateDecision.SkipVersion or PackageBulkUpdateDecision.Hold))
-        {
-            var package = candidate.Package;
-            persistenceService.SetUpdateBlacklist(Key,
-                                                  package.Label,
-                                                  package.Namespace,
-                                                  package.ProjectId,
-                                                  candidate.Decision == PackageBulkUpdateDecision.SkipVersion
-                                                      ? candidate.NewVersionId
-                                                      : null);
-            candidate.Model.IsUpdateHeld = candidate.Decision == PackageBulkUpdateDecision.Hold;
-        }
+        var language = LanguageManager.Instance;
+        var decisions = Candidates.Select(x => (Candidate: x, x.Decision)).ToArray();
+        var updates = decisions.Where(x => x.Decision == PackageBulkUpdateDecision.Update).Select(x => x.Candidate).ToArray();
+        var changes = updates.Select(x => new InstanceManager.PackageVersionChange(x.Model.Entry, x.OldPref,
+            PackageHelper.ToPref(x.Package.Label, x.Package.Namespace, x.Package.ProjectId, x.NewVersionId))).ToArray();
+        (string Label, string Remark)? checkpoint = CreateSnapshot && changes.Length > 0
+            ? (language.PackageBulkUpdateReviewModal_SnapshotName.Current(),
+               string.Format(language.PackageBulkUpdateReviewModal_SnapshotRemark.Current(),
+                   string.Join(Environment.NewLine, updates.Select(x =>
+                       $"{x.Package.ProjectName}: {x.OldVersionName} → {x.NewVersionName}"))))
+            : null;
 
-        var updates = Candidates.Where(x => x.Decision == PackageBulkUpdateDecision.Update).ToList();
-        if (updates.Count > 0)
+        try
         {
-            if (!profileManager.TryGetMutable(Key, out var guard))
+            if (changes.Length > 0)
             {
-                notificationService.PopMessage(LanguageManager.Instance.PackageBulkUpdateReviewModal_ApplyFailedText.Current(),
-                                                LanguageManager.Instance.PackageBulkUpdateReviewModal_ApplyFailedTitle.Current(),
-                                                GrowlLevel.Danger);
-                return;
-            }
-
-            await using (guard)
-            {
-                foreach (var candidate in updates)
+                var activity = await instanceManager.UpdatePackagesAsync(Key, changes, checkpoint);
+                if (activity.FailureReason is { } failure)
                 {
-                    var old = candidate.Model.Entry.Pref;
-                    if (candidate.Model.Info is { } info)
-                    {
-                        info.Version = ToVersionModel(candidate);
-                    }
-                    else
-                    {
-                        candidate.Model.Entry.Pref = PackageHelper.ToPref(candidate.Package.Label,
-                                                                          candidate.Package.Namespace,
-                                                                          candidate.Package.ProjectId,
-                                                                          candidate.NewVersionId);
-                    }
+                    notificationService.PopMessage(failure, language.PackageBulkUpdateReviewModal_ApplyFailedTitle.Current());
+                    return;
+                }
+                if (!activity.Applied) return;
 
+                foreach (var change in changes)
+                {
                     persistenceService.AppendAction(new()
                     {
                         Key = Key,
                         Kind = PersistenceService.ActionKind.EditPackage,
-                        Old = old,
-                        New = candidate.Model.Entry.Pref
+                        Old = change.OldPref,
+                        New = change.NewPref
                     });
                 }
             }
+
+            foreach (var (candidate, decision) in decisions)
+            {
+                if (decision is not (PackageBulkUpdateDecision.SkipVersion or PackageBulkUpdateDecision.Hold)) continue;
+                var package = candidate.Package;
+                persistenceService.SetUpdateBlacklist(Key, package.Label, package.Namespace, package.ProjectId,
+                    decision == PackageBulkUpdateDecision.SkipVersion ? candidate.NewVersionId : null);
+                candidate.Model.IsUpdateHeld = decision == PackageBulkUpdateDecision.Hold;
+            }
+
+            if (checkpoint is { } created)
+            {
+                notificationService.PopMessage(
+                    string.Format(language.PackageBulkUpdateReviewModal_SnapshotCreatedMessage.Current(), created.Label),
+                    language.PackageBulkUpdateReviewModal_SnapshotCreatedTitle.Current(), GrowlLevel.Success);
+            }
+
+            DismissHandler?.Invoke();
         }
-
-        DismissHandler?.Invoke();
+        catch (Exception ex)
+        {
+            notificationService.PopMessage(ex, language.PackageBulkUpdateReviewModal_ApplyFailedTitle.Current());
+        }
     }
-
-    private static InstancePackageVersionModel ToVersionModel(PackageBulkUpdateCandidateModel candidate) =>
-        new(candidate.NewVersionId,
-            candidate.NewVersionName,
-            string.Join(",",
-                        candidate.Package.Requirements.AnyOfLoaders.Select(LoaderHelper.ToDisplayName)),
-            string.Join(",", candidate.Package.Requirements.AnyOfVersions),
-            candidate.NewVersionTime,
-            candidate.Package.ReleaseType,
-            candidate.Package.Dependencies);
 
     #endregion
 }

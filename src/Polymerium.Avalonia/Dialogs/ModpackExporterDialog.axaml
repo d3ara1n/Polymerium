@@ -17,6 +17,59 @@
     ScrollViewer.VerticalScrollBarVisibility="Auto"
     mc:Ignorable="d"
     x:DataType="app:ModpackExporterDialogModel">
+    <husk:Dialog.Resources>
+        <DataTemplate x:Key="PresetMenuLabelTemplate" DataType="x:Object">
+            <ContentControl Content="{Binding}">
+                <ContentControl.DataTemplates>
+                    <DataTemplate DataType="app:ModpackExporterDialogModel+PresetMenuLabel">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock MaxWidth="240" Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                            <TextBlock Text="{app:LocalizedKey {Binding TextKey}, TargetNullValue=''}" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ContentControl.DataTemplates>
+            </ContentControl>
+        </DataTemplate>
+        <ControlTheme
+            x:Key="PresetCommandMenuItemTheme"
+            x:DataType="app:ModpackExporterDialogModel+PresetMenuItem"
+            BasedOn="{StaticResource {x:Type MenuItem}}"
+            TargetType="MenuItem">
+            <Setter Property="Header" Value="{Binding Header}" />
+            <Setter Property="HeaderTemplate" Value="{StaticResource PresetMenuLabelTemplate}" />
+            <Setter
+                Property="Icon"
+                Value="{Binding Icon, Converter={x:Static app:InternalConverters.SymbolToIcon}, ConverterParameter={StaticResource MediumFontSize}}" />
+            <Setter Property="Classes.Danger" Value="{Binding IsDestructive}" />
+            <Setter Property="Command" Value="{Binding Command}" />
+            <Setter Property="CommandParameter" Value="{Binding Preset}" />
+            <Style Selector="^.Danger">
+                <Setter Property="Foreground" Value="{DynamicResource ControlDangerForegroundBrush}" />
+            </Style>
+        </ControlTheme>
+        <ControlTheme
+            x:Key="PresetMenuItemTheme"
+            x:DataType="app:ModpackExporterDialogModel+PresetMenuItem"
+            BasedOn="{StaticResource PresetCommandMenuItemTheme}"
+            TargetType="MenuItem">
+            <Setter Property="ItemsSource" Value="{Binding Children}" />
+            <Setter Property="ItemContainerTheme" Value="{StaticResource PresetCommandMenuItemTheme}" />
+        </ControlTheme>
+    </husk:Dialog.Resources>
+    <app:DialogFooter.Content>
+        <Button IsEnabled="{Binding !IsManagingPresets}">
+            <Button.Flyout>
+                <MenuFlyout
+                    ItemContainerTheme="{StaticResource PresetMenuItemTheme}"
+                    ItemsSource="{Binding PresetMenu}"
+                    Placement="TopEdgeAlignedLeft" />
+            </Button.Flyout>
+            <StackPanel Orientation="Horizontal" Spacing="6">
+                <TextBlock Text="{Translate {x:Static app:LanguageManager+Keys.ModpackExporterDialog_PresetMenuText}}" />
+                <fi:SymbolIcon FontSize="{StaticResource MediumFontSize}" Symbol="ChevronDown" />
+            </StackPanel>
+        </Button>
+    </app:DialogFooter.Content>
     <StackPanel Spacing="24">
         <Border
             Padding="12"
@@ -42,7 +95,7 @@
                                 Text="{Translate {x:Static app:LanguageManager+Keys.ModpackExporterDialog_PackagesLabelText}}" />
                             <TextBlock
                                 FontSize="{StaticResource MediumFontSize}"
-                                Text="{Binding Source.PackageCount}" />
+                                Text="{Binding PackageCount}" />
                         </StackPanel>
                     </Grid>
                     <husk:Divider Grid.Column="1" Orientation="Vertical" />
@@ -417,6 +470,17 @@
                     Foreground="{StaticResource ControlSecondaryForegroundBrush}"
                     Text="{Translate {x:Static app:LanguageManager+Keys.ModpackExporterDialog_ExcludedTagsDescriptionText}}"
                     TextWrapping="Wrap" />
+                <Expander
+                    Header="{Translate {x:Static app:LanguageManager+Keys.ModpackExporterDialog_ExcludedPackagesText}}"
+                    IsVisible="{Binding ExcludedPackages.Count, Converter={x:Static husk:NumberConverters.IsNonZero}}">
+                    <ItemsControl ItemsSource="{Binding ExcludedPackages}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="x:String">
+                                <TextBlock Text="{Binding}" TextWrapping="Wrap" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </Expander>
             </StackPanel>
         </StackPanel>
     </StackPanel>

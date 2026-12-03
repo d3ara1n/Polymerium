@@ -7,13 +7,13 @@ namespace Polymerium.Avalonia.Models;
 
 public partial class PackDataModel : ModelBase
 {
-    private readonly PackData _pack;
+    public PackData Options { get; }
 
     /// <inheritdoc />
     public PackDataModel(PackData pack)
     {
-        _pack = pack;
-        ExcludedTags = [with(_pack.ExcludedTags, x => x, x => x)];
+        Options = pack;
+        ExcludedTags = [with(Options.ExcludedTags, x => x, x => x)];
         OfflineMode = pack.OfflineMode;
         IncludingSource = pack.IncludingSource;
         IncludingTags = pack.IncludingTags;
@@ -27,17 +27,17 @@ public partial class PackDataModel : ModelBase
     [ObservableProperty]
     public partial bool OfflineMode { get; set; }
 
-    partial void OnOfflineModeChanged(bool value) => _pack.OfflineMode = value;
+    partial void OnOfflineModeChanged(bool value) => Options.OfflineMode = value;
 
     [ObservableProperty]
     public partial bool IncludingSource { get; set; }
 
-    partial void OnIncludingSourceChanged(bool value) => _pack.IncludingSource = value;
+    partial void OnIncludingSourceChanged(bool value) => Options.IncludingSource = value;
 
     [ObservableProperty]
     public partial bool IncludingTags { get; set; }
 
-    partial void OnIncludingTagsChanged(bool value) => _pack.IncludingTags = value;
+    partial void OnIncludingTagsChanged(bool value) => Options.IncludingTags = value;
 
     [ObservableProperty]
     public partial bool JavaMaxMemory { get; set; }
@@ -61,18 +61,18 @@ public partial class PackDataModel : ModelBase
 
     #region Other
 
-    private bool GetEntry(string key) => _pack.IncludedOverrides.Any(x => x.Key == key && x.Enabled);
+    private bool GetEntry(string key) => Options.IncludedOverrides.Any(x => x.Key == key && x.Enabled);
 
     private void SetEntry(string key, bool value)
     {
-        var found = _pack.IncludedOverrides.FirstOrDefault(x => x.Key == key);
+        var found = Options.IncludedOverrides.FirstOrDefault(x => x.Key == key);
         if (found != null)
         {
             found.Enabled = value;
         }
         else if (value)
         {
-            _pack.IncludedOverrides.Add(new() { Key = key, Enabled = value });
+            Options.IncludedOverrides.Add(new() { Key = key, Enabled = value });
         }
     }
 

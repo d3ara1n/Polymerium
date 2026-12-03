@@ -21,7 +21,7 @@
     <Grid
         RowDefinitions="*,Auto"
         RowSpacing="12">
-        <Grid Grid.Row="0" ColumnDefinitions="*,360" ColumnSpacing="12">
+        <Grid Grid.Row="0" ColumnDefinitions="*,360" ColumnSpacing="12" IsEnabled="{Binding !ApplyCommand.IsRunning}">
             <Border
                 Grid.Column="0"
                 Padding="8"
@@ -174,31 +174,45 @@
                 </Grid>
             </Border>
         </Grid>
-        <husk:ModalActionPanel
-            Grid.Row="1"
-            Layout="Right"
-            Spacing="8">
-            <Button
-                Classes="Primary"
-                Command="{Binding ApplyCommand}"
-                IsDefault="True">
-                <StackPanel
-                    Orientation="Horizontal"
-                    Spacing="6">
-                    <fi:SymbolIcon
-                        FontSize="{StaticResource MediumFontSize}"
-                        Symbol="Checkmark" />
-                    <TextBlock>
-                        <Run Text="{Translate {x:Static app:LanguageManager+Keys.PackageBulkUpdateReviewModal_ApplyButtonText}}" />
-                        <Run Text="{Binding UpdateCount, StringFormat=' ({0})'}" Foreground="{StaticResource ControlSecondaryForegroundBrush}"/>
-                    </TextBlock>
-                </StackPanel>
-            </Button>
-            <Button
-                Command="{Binding $parent[app:PackageBulkUpdateReviewModal].Dismiss}"
-                IsCancel="True">
-                <TextBlock Text="{Translate {x:Static app:LanguageManager+Keys.Dialog_CancelButtonText}}" />
-            </Button>
-        </husk:ModalActionPanel>
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto" ColumnSpacing="12">
+            <CheckBox
+                VerticalAlignment="Center"
+                IsChecked="{Binding CreateSnapshot, Mode=TwoWay}"
+                Content="{Translate {x:Static app:LanguageManager+Keys.PackageBulkUpdateReviewModal_CreateSnapshotText}}">
+                <CheckBox.IsEnabled>
+                    <MultiBinding Converter="{x:Static BoolConverters.And}">
+                        <Binding Path="!ApplyCommand.IsRunning" />
+                        <Binding Path="UpdateCount" Converter="{x:Static husk:NumberConverters.IsNonZero}" />
+                    </MultiBinding>
+                </CheckBox.IsEnabled>
+            </CheckBox>
+            <husk:ModalActionPanel
+                Grid.Column="1"
+                Layout="Right"
+                Spacing="8">
+                <Button
+                    Classes="Primary"
+                    Command="{Binding ApplyCommand}"
+                    IsDefault="True">
+                    <StackPanel
+                        Orientation="Horizontal"
+                        Spacing="6">
+                        <fi:SymbolIcon
+                            FontSize="{StaticResource MediumFontSize}"
+                            Symbol="Checkmark" />
+                        <TextBlock>
+                            <Run Text="{Translate {x:Static app:LanguageManager+Keys.PackageBulkUpdateReviewModal_ApplyButtonText}}" />
+                            <Run Text="{Binding UpdateCount, StringFormat=' ({0})'}" Foreground="{StaticResource ControlSecondaryForegroundBrush}"/>
+                        </TextBlock>
+                    </StackPanel>
+                </Button>
+                <Button
+                    Command="{Binding $parent[app:PackageBulkUpdateReviewModal].Dismiss}"
+                    IsEnabled="{Binding !ApplyCommand.IsRunning}"
+                    IsCancel="True">
+                    <TextBlock Text="{Translate {x:Static app:LanguageManager+Keys.Dialog_CancelButtonText}}" />
+                </Button>
+            </husk:ModalActionPanel>
+        </Grid>
     </Grid>
 </husk:Modal>

@@ -1548,6 +1548,22 @@
     <data name="InstancePropertiesPage_RequestNamePrompt" xml:space="preserve">
         <value>为实例设置一个新名称</value>
     </data>
+    <data name="PackageBulkUpdateReviewModal_CreateSnapshotText" xml:space="preserve">
+        <value>为这次更新创建快照</value>
+    </data>
+    <data name="PackageBulkUpdateReviewModal_SnapshotName" xml:space="preserve">
+        <value>批量更新包之前</value>
+    </data>
+    <data name="PackageBulkUpdateReviewModal_SnapshotRemark" xml:space="preserve">
+        <value>计划更新的包：
+{0}</value>
+    </data>
+    <data name="PackageBulkUpdateReviewModal_SnapshotCreatedTitle" xml:space="preserve">
+        <value>包已更新，快照已保存</value>
+    </data>
+    <data name="PackageBulkUpdateReviewModal_SnapshotCreatedMessage" xml:space="preserve">
+        <value>可在快照中找到「{0}」，用它还原到更新前的状态。</value>
+    </data>
     <data name="PackageBulkUpdateReviewModal_ApplyButtonText" xml:space="preserve">
         <value>应用</value>
     </data>
@@ -2273,6 +2289,39 @@
     </data>
     <data name="ModpackExporterDialog_VersionLabelText" xml:space="preserve">
         <value>版本</value>
+    </data>
+    <data name="ModpackExporterDialog_PresetMenuText" xml:space="preserve">
+        <value>导出预设</value>
+    </data>
+    <data name="ModpackExporterDialog_SavePresetText" xml:space="preserve">
+        <value>另存为…</value>
+    </data>
+    <data name="ModpackExporterDialog_LoadPresetText" xml:space="preserve">
+        <value>加载</value>
+    </data>
+    <data name="ModpackExporterDialog_ReplacePresetText" xml:space="preserve">
+        <value>用当前设置替换</value>
+    </data>
+    <data name="ModpackExporterDialog_PresetNameTakenTitle" xml:space="preserve">
+        <value>已存在同名预设</value>
+    </data>
+    <data name="ModpackExporterDialog_DeletePresetText" xml:space="preserve">
+        <value>删除</value>
+    </data>
+    <data name="ModpackExporterDialog_ReplacePresetMessage" xml:space="preserve">
+        <value>用当前导出选项替换「{0}」吗？</value>
+    </data>
+    <data name="ModpackExporterDialog_DeletePresetMessage" xml:space="preserve">
+        <value>删除导出预设「{0}」吗？</value>
+    </data>
+    <data name="ModpackExporterDialog_PresetWriteFailedTitle" xml:space="preserve">
+        <value>无法保存导出预设的变更</value>
+    </data>
+    <data name="ModpackExporterDialog_PresetUnavailableTitle" xml:space="preserve">
+        <value>此预设使用的导出格式不可用</value>
+    </data>
+    <data name="ModpackExporterDialog_ExcludedPackagesText" xml:space="preserve">
+        <value>按标签排除的包</value>
     </data>
     <data name="ModpackExporterDialog_Title" xml:space="preserve">
         <value>打包实例</value>

@@ -3,6 +3,8 @@ using System.Globalization;
 using Avalonia;
 using Avalonia.Data.Converters;
 using Avalonia.Media;
+using FluentIcons.Avalonia;
+using FluentIcons.Common;
 using Huskui.Avalonia;
 using Huskui.Avalonia.Converters;
 using Polymerium.Avalonia.Models;
@@ -12,6 +14,12 @@ namespace Polymerium.Avalonia.Converters;
 
 public static class InternalConverters
 {
+    public static IValueConverter SymbolToIcon { get; } =
+        new RelayConverter((value, parameter) =>
+            value is Symbol symbol && parameter is double fontSize
+                ? new SymbolIcon { Symbol = symbol, FontSize = fontSize }
+                : null);
+
     public static IValueConverter LogHeader { get; } = new RelayConverter(value =>
     {
         if (value is not ScrapModel { Time: { } time, Thread: { } thread } log)

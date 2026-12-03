@@ -1,3 +1,5 @@
+using TridentCore.Abstractions.FileModels;
+
 namespace Polymerium.Avalonia.Models;
 
 public sealed record ModpackExporterModel(
@@ -5,4 +7,5 @@ public sealed record ModpackExporterModel(
     string SelectedExporterLabel,
     string Name,
     string Author,
-    string Version);
+    string Version,
+    PackData Options);

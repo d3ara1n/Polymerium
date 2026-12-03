@@ -9,6 +9,7 @@ public partial class PackageBulkUpdateCandidateModel(
     InstancePackageModel model,
     Package package,
     Uri thumbnail,
+    string oldPref,
     string oldVersionId,
     string oldVersionName,
     DateTimeOffset oldVersionTime,
@@ -28,6 +29,7 @@ public partial class PackageBulkUpdateCandidateModel(
     public InstancePackageModel Model => model;
     public Package Package => package;
     public Uri Thumbnail => thumbnail;
+    public string OldPref => oldPref;
     public string OldVersionId => oldVersionId;
     public string OldVersionName => oldVersionName;
     public DateTimeOffset OldVersionTime => oldVersionTime;

@@ -19,7 +19,9 @@ public partial class ModpackExporterDialog : Dialog
     private void OnConfirmRequested(object? sender, ConfirmRequestedEventArgs e)
     {
         // NOTE: 关闭时选择控件可能清空绑定，必须在卸载前保存本次确认的结果。
-        ConfirmedResult = e.Result as ModpackExporterModel;
+        ConfirmedResult = e.Result is ModpackExporterModel result
+            ? result with { Options = result.Options.Clone() }
+            : null;
         e.Rejected = ConfirmedResult is null;
     }
 }

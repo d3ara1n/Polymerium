@@ -1557,6 +1557,22 @@
     <data name="InstancePropertiesPage_RequestNamePrompt" xml:space="preserve">
         <value>Give the instance a new name</value>
     </data>
+    <data name="PackageBulkUpdateReviewModal_CreateSnapshotText" xml:space="preserve">
+        <value>Create a snapshot before updating</value>
+    </data>
+    <data name="PackageBulkUpdateReviewModal_SnapshotName" xml:space="preserve">
+        <value>Before batch package update</value>
+    </data>
+    <data name="PackageBulkUpdateReviewModal_SnapshotRemark" xml:space="preserve">
+        <value>Planned package updates:
+{0}</value>
+    </data>
+    <data name="PackageBulkUpdateReviewModal_SnapshotCreatedTitle" xml:space="preserve">
+        <value>Packages updated and snapshot saved</value>
+    </data>
+    <data name="PackageBulkUpdateReviewModal_SnapshotCreatedMessage" xml:space="preserve">
+        <value>Find “{0}” in Snapshots to restore the state before the update.</value>
+    </data>
     <data name="PackageBulkUpdateReviewModal_ApplyButtonText" xml:space="preserve">
         <value>Apply</value>
     </data>
@@ -2276,6 +2292,39 @@
     </data>
     <data name="ModpackExporterDialog_AuthorLabelText" xml:space="preserve">
         <value>Author</value>
+    </data>
+    <data name="ModpackExporterDialog_PresetMenuText" xml:space="preserve">
+        <value>Presets</value>
+    </data>
+    <data name="ModpackExporterDialog_SavePresetText" xml:space="preserve">
+        <value>Save As…</value>
+    </data>
+    <data name="ModpackExporterDialog_LoadPresetText" xml:space="preserve">
+        <value>Load</value>
+    </data>
+    <data name="ModpackExporterDialog_ReplacePresetText" xml:space="preserve">
+        <value>Replace with Current Settings</value>
+    </data>
+    <data name="ModpackExporterDialog_PresetNameTakenTitle" xml:space="preserve">
+        <value>A preset with this name already exists</value>
+    </data>
+    <data name="ModpackExporterDialog_DeletePresetText" xml:space="preserve">
+        <value>Delete</value>
+    </data>
+    <data name="ModpackExporterDialog_ReplacePresetMessage" xml:space="preserve">
+        <value>Replace “{0}” with the current export options?</value>
+    </data>
+    <data name="ModpackExporterDialog_DeletePresetMessage" xml:space="preserve">
+        <value>Delete the export preset “{0}”?</value>
+    </data>
+    <data name="ModpackExporterDialog_PresetWriteFailedTitle" xml:space="preserve">
+        <value>Could not save changes to export presets</value>
+    </data>
+    <data name="ModpackExporterDialog_PresetUnavailableTitle" xml:space="preserve">
+        <value>This preset uses an unavailable export format</value>
+    </data>
+    <data name="ModpackExporterDialog_ExcludedPackagesText" xml:space="preserve">
+        <value>Packages excluded by tags</value>
     </data>
     <data name="ModpackExporterDialog_Title" xml:space="preserve">
         <value>Packing instance</value>
