@@ -79,6 +79,7 @@
                 <husk:DropContainer.Overlay>
                     <Border
                         Margin="12"
+                        Padding="24"
                         Background="{StaticResource ControlAccentTranslucentHalfBackgroundBrush}"
                         BorderBrush="{StaticResource ControlAccentInteractiveBorderBrush}"
                         BorderThickness="2"
@@ -96,11 +97,15 @@
                                 HorizontalAlignment="Center"
                                 FontSize="{StaticResource LargeFontSize}"
                                 FontWeight="{StaticResource ControlStrongFontWeight}"
-                                Text="{Translate {x:Static app:LanguageManager+Keys.InstanceWorkspacePage_DropExternalTitle}}" />
+                                Text="{Translate {x:Static app:LanguageManager+Keys.InstanceWorkspacePage_DropExternalTitle}}"
+                                TextAlignment="Center"
+                                TextWrapping="Wrap" />
                             <TextBlock
                                 HorizontalAlignment="Center"
                                 Foreground="{StaticResource ControlSecondaryForegroundBrush}"
-                                Text="{Translate {x:Static app:LanguageManager+Keys.InstanceWorkspacePage_DropExternalSubtitle}}" />
+                                Text="{Translate {x:Static app:LanguageManager+Keys.InstanceWorkspacePage_DropExternalSubtitle}}"
+                                TextAlignment="Center"
+                                TextWrapping="Wrap" />
                         </StackPanel>
                     </Border>
                 </husk:DropContainer.Overlay>
@@ -123,7 +128,7 @@
                         Background="{StaticResource LayerBackgroundBrush}"
                         CornerRadius="{StaticResource MediumCornerRadius}">
                         <DockPanel VerticalSpacing="8">
-                            <!--  Navigation & Breadcrumb Bar  -->
+                            <!--  Navigation & Action Toolbar  -->
                             <Grid
                                 DockPanel.Dock="Top"
                                 ColumnDefinitions="Auto,*,Auto"
@@ -151,75 +156,6 @@
                                             Symbol="ChevronUp" />
                                     </Button>
                                 </StackPanel>
-
-                                <Border
-                                    Grid.Column="1"
-                                    Padding="8,4"
-                                    Background="{StaticResource ControlTranslucentFullBackgroundBrush}"
-                                    CornerRadius="{StaticResource SmallCornerRadius}">
-                                    <ScrollViewer
-                                        HorizontalScrollBarVisibility="Auto"
-                                        VerticalScrollBarVisibility="Disabled">
-                                        <StackPanel
-                                            VerticalAlignment="Center"
-                                            Orientation="Horizontal"
-                                            Spacing="2">
-                                            <husk:SwitchContainer
-                                                TargetType="trident:WorkspaceService+LayerKind"
-                                                Value="{Binding CurrentLayerKind}">
-                                                <husk:SwitchCase Value="Import">
-                                                    <TextBlock
-                                                        VerticalAlignment="Center"
-                                                        FontSize="{StaticResource SmallFontSize}"
-                                                        FontWeight="{StaticResource ControlStrongFontWeight}"
-                                                        Foreground="{StaticResource ControlAccentForegroundBrush}"
-                                                        Text="import" />
-                                                </husk:SwitchCase>
-                                                <husk:SwitchCase Value="Persist">
-                                                    <TextBlock
-                                                        VerticalAlignment="Center"
-                                                        FontSize="{StaticResource SmallFontSize}"
-                                                        FontWeight="{StaticResource ControlStrongFontWeight}"
-                                                        Foreground="{StaticResource ControlSuccessForegroundBrush}"
-                                                        Text="persist" />
-                                                </husk:SwitchCase>
-                                            </husk:SwitchContainer>
-                                            <ItemsControl ItemsSource="{Binding LayerBreadcrumbs}">
-                                                <ItemsControl.ItemsPanel>
-                                                    <ItemsPanelTemplate>
-                                                        <StackPanel
-                                                            Orientation="Horizontal"
-                                                            Spacing="2" />
-                                                    </ItemsPanelTemplate>
-                                                </ItemsControl.ItemsPanel>
-                                                <ItemsControl.ItemTemplate>
-                                                    <DataTemplate x:DataType="app:ImportPathSegmentModel">
-                                                        <StackPanel
-                                                            Orientation="Horizontal"
-                                                            Spacing="2">
-                                                            <TextBlock
-                                                                VerticalAlignment="Center"
-                                                                FontSize="{StaticResource SmallFontSize}"
-                                                                Foreground="{StaticResource ControlSecondaryForegroundBrush}"
-                                                                Text="/" />
-                                                            <Button
-                                                                Classes="Small"
-                                                                Padding="4,2"
-                                                                IsEnabled="{Binding !IsCurrent}"
-                                                                Command="{Binding $parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).OpenLayerBreadcrumbCommand, FallbackValue={x:Null}}"
-                                                                CommandParameter="{Binding}"
-                                                                Theme="{StaticResource GhostButtonTheme}">
-                                                                <TextBlock
-                                                                    FontSize="{StaticResource SmallFontSize}"
-                                                                    Text="{Binding Label}" />
-                                                            </Button>
-                                                        </StackPanel>
-                                                    </DataTemplate>
-                                                </ItemsControl.ItemTemplate>
-                                            </ItemsControl>
-                                        </StackPanel>
-                                    </ScrollViewer>
-                                </Border>
 
                                 <StackPanel
                                     Grid.Column="2"
@@ -258,28 +194,139 @@
                                 </StackPanel>
                             </Grid>
 
+                            <!--  Full-Width Collapsible Breadcrumb Bar  -->
+                            <Border
+                                DockPanel.Dock="Top"
+                                Padding="8,4"
+                                Background="{StaticResource ControlTranslucentFullBackgroundBrush}"
+                                CornerRadius="{StaticResource SmallCornerRadius}"
+                                ToolTip.Tip="{Binding CurrentLayerDisplayPath}">
+                                <ScrollViewer
+                                    HorizontalScrollBarVisibility="Auto"
+                                    VerticalScrollBarVisibility="Disabled">
+                                    <StackPanel
+                                        VerticalAlignment="Center"
+                                        Orientation="Horizontal"
+                                        Spacing="2">
+                                        <husk:SwitchContainer
+                                            TargetType="trident:WorkspaceService+LayerKind"
+                                            Value="{Binding CurrentLayerKind}">
+                                            <husk:SwitchCase Value="Import">
+                                                <TextBlock
+                                                    VerticalAlignment="Center"
+                                                    FontSize="{StaticResource SmallFontSize}"
+                                                    FontWeight="{StaticResource ControlStrongFontWeight}"
+                                                    Foreground="{StaticResource ControlAccentForegroundBrush}"
+                                                    Text="import" />
+                                            </husk:SwitchCase>
+                                            <husk:SwitchCase Value="Persist">
+                                                <TextBlock
+                                                    VerticalAlignment="Center"
+                                                    FontSize="{StaticResource SmallFontSize}"
+                                                    FontWeight="{StaticResource ControlStrongFontWeight}"
+                                                    Foreground="{StaticResource ControlSuccessForegroundBrush}"
+                                                    Text="persist" />
+                                            </husk:SwitchCase>
+                                        </husk:SwitchContainer>
+
+                                        <StackPanel
+                                            IsVisible="{Binding HasCollapsedLayerBreadcrumbs}"
+                                            Orientation="Horizontal"
+                                            Spacing="2">
+                                            <TextBlock
+                                                VerticalAlignment="Center"
+                                                FontSize="{StaticResource SmallFontSize}"
+                                                Foreground="{StaticResource ControlSecondaryForegroundBrush}"
+                                                Text="/" />
+                                            <Button
+                                                Classes="Small"
+                                                Padding="4,2"
+                                                Theme="{StaticResource GhostButtonTheme}">
+                                                <TextBlock
+                                                    FontSize="{StaticResource SmallFontSize}"
+                                                    Text="…" />
+                                                <Button.Flyout>
+                                                    <MenuFlyout ItemsSource="{Binding CollapsedLayerBreadcrumbs}">
+                                                        <MenuFlyout.ItemContainerTheme>
+                                                            <ControlTheme
+                                                                x:DataType="app:ImportPathSegmentModel"
+                                                                BasedOn="{StaticResource {x:Type MenuItem}}"
+                                                                TargetType="MenuItem">
+                                                                <Setter Property="Header" Value="{Binding Label}" />
+                                                                <Setter Property="Command" Value="{Binding $parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).OpenLayerBreadcrumbCommand, FallbackValue={x:Null}}" />
+                                                                <Setter Property="CommandParameter" Value="{Binding}" />
+                                                            </ControlTheme>
+                                                        </MenuFlyout.ItemContainerTheme>
+                                                    </MenuFlyout>
+                                                </Button.Flyout>
+                                            </Button>
+                                        </StackPanel>
+
+                                        <ItemsControl ItemsSource="{Binding LayerBreadcrumbs}">
+                                            <ItemsControl.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <StackPanel
+                                                        Orientation="Horizontal"
+                                                        Spacing="2" />
+                                                </ItemsPanelTemplate>
+                                            </ItemsControl.ItemsPanel>
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate x:DataType="app:ImportPathSegmentModel">
+                                                    <StackPanel
+                                                        Orientation="Horizontal"
+                                                        Spacing="2">
+                                                        <TextBlock
+                                                            VerticalAlignment="Center"
+                                                            FontSize="{StaticResource SmallFontSize}"
+                                                            Foreground="{StaticResource ControlSecondaryForegroundBrush}"
+                                                            Text="/" />
+                                                        <Button
+                                                            Classes="Small"
+                                                            Padding="4,2"
+                                                            IsEnabled="{Binding !IsCurrent}"
+                                                            Command="{Binding $parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).OpenLayerBreadcrumbCommand, FallbackValue={x:Null}}"
+                                                            CommandParameter="{Binding}"
+                                                            Theme="{StaticResource GhostButtonTheme}"
+                                                            ToolTip.Tip="{Binding RelativePath}">
+                                                            <TextBlock
+                                                                MaxWidth="140"
+                                                                FontSize="{StaticResource SmallFontSize}"
+                                                                Text="{Binding Label}"
+                                                                TextTrimming="CharacterEllipsis" />
+                                                        </Button>
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
+                                </ScrollViewer>
+                            </Border>
+
                             <!--  Subtle Drag Hint  -->
                             <Border
                                 DockPanel.Dock="Top"
-                                Padding="8,5"
+                                Padding="8,6"
                                 IsVisible="{Binding CanModifyCurrentLayer}"
                                 Background="{StaticResource ControlTranslucentHalfBackgroundBrush}"
                                 CornerRadius="{StaticResource ExtraSmallCornerRadius}">
-                                <StackPanel
-                                    Orientation="Horizontal"
-                                    Spacing="6">
+                                <Grid
+                                    ColumnDefinitions="Auto,*"
+                                    ColumnSpacing="6">
                                     <fi:SymbolIcon
-                                        VerticalAlignment="Center"
+                                        Grid.Column="0"
+                                        Margin="0,1,0,0"
+                                        VerticalAlignment="Top"
                                         FontSize="{StaticResource SmallFontSize}"
                                         Foreground="{StaticResource ControlSecondaryForegroundBrush}"
                                         Symbol="ArrowMove" />
                                     <TextBlock
+                                        Grid.Column="1"
                                         VerticalAlignment="Center"
                                         FontSize="{StaticResource SmallFontSize}"
                                         Foreground="{StaticResource ControlSecondaryForegroundBrush}"
                                         Text="{Translate {x:Static app:LanguageManager+Keys.InstanceWorkspacePage_LayerDragHintText}}"
-                                        TextTrimming="CharacterEllipsis" />
-                                </StackPanel>
+                                        TextWrapping="Wrap" />
+                                </Grid>
                             </Border>
 
                             <!--  Layer Entry List  -->
@@ -390,20 +437,22 @@
                                                     Grid.Column="1"
                                                     VerticalAlignment="Center"
                                                     Spacing="2">
-                                                    <StackPanel
-                                                        Orientation="Horizontal"
-                                                        Spacing="6">
+                                                    <Grid
+                                                        ColumnDefinitions="*,Auto"
+                                                        ColumnSpacing="6">
                                                         <TextBlock
+                                                            Grid.Column="0"
                                                             VerticalAlignment="Center"
                                                             FontWeight="{StaticResource ControlStrongFontWeight}"
                                                             Text="{Binding Name}"
                                                             TextTrimming="CharacterEllipsis" />
                                                         <husk:Tag
+                                                            Grid.Column="1"
                                                             Classes="Small Primary"
                                                             IsVisible="{Binding HasKeepMarker}"
                                                             Content=".keep"
                                                             ToolTip.Tip="{Translate {x:Static app:LanguageManager+Keys.InstanceWorkspacePage_KeepBadgeToolTip}}" />
-                                                    </StackPanel>
+                                                    </Grid>
                                                     <StackPanel
                                                         Orientation="Horizontal"
                                                         Spacing="8">
@@ -501,23 +550,25 @@
                                                 <StackPanel
                                                     Grid.Column="0"
                                                     Spacing="4">
-                                                    <StackPanel
-                                                        Orientation="Horizontal"
-                                                        Spacing="8">
+                                                    <Grid
+                                                        ColumnDefinitions="*,Auto"
+                                                        ColumnSpacing="8">
                                                         <TextBlock
+                                                            Grid.Column="0"
                                                             VerticalAlignment="Center"
                                                             FontSize="{StaticResource LargeFontSize}"
                                                             FontWeight="{StaticResource ControlStrongFontWeight}"
                                                             Text="{Binding Name}"
                                                             TextTrimming="CharacterEllipsis" />
                                                         <husk:Tag
+                                                            Grid.Column="1"
                                                             Classes="Small Primary"
                                                             IsVisible="{Binding HasKeepMarker}"
                                                             Content=".keep" />
-                                                    </StackPanel>
-                                                    <StackPanel
-                                                        Orientation="Horizontal"
-                                                        Spacing="10">
+                                                    </Grid>
+                                                    <WrapPanel
+                                                        ItemSpacing="10"
+                                                        LineSpacing="4">
                                                         <TextBlock
                                                             FontSize="{StaticResource SmallFontSize}"
                                                             Foreground="{StaticResource ControlSecondaryForegroundBrush}"
@@ -531,7 +582,7 @@
                                                             FontSize="{StaticResource SmallFontSize}"
                                                             Foreground="{StaticResource ControlSecondaryForegroundBrush}"
                                                             Text="{Binding FileLastModifiedRaw, Converter={x:Static app:HumanizerConverters.DateTime}}" />
-                                                    </StackPanel>
+                                                    </WrapPanel>
                                                 </StackPanel>
 
                                                 <StackPanel
@@ -614,50 +665,48 @@
                                         </Border>
 
                                         <!--  File Preview or Folder Info  -->
-                                        <husk:SwitchContainer
-                                            Grid.Row="1"
-                                            TargetType="x:Boolean"
-                                            Value="{Binding IsDirectory}">
-                                            <husk:SwitchCase Value="{x:False}">
-                                                <app:WorkspacePreviewHost
-                                                    ForceLoadCommand="{Binding $parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).ForceLoadLayerPreviewCommand, FallbackValue={x:Null}}"
-                                                    IsLoading="{Binding $parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).IsLayerPreviewLoading, FallbackValue={x:False}}"
-                                                    Preview="{Binding $parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).SelectedLayerPreview, FallbackValue={x:Null}}" />
-                                            </husk:SwitchCase>
-                                            <husk:SwitchCase Value="{x:True}">
-                                                <StackPanel
-                                                    MaxWidth="420"
+                                        <!--  Keep both branches directly in the logical tree rather than under SwitchContainer so ancestor $parent bindings do not evaluate before ContentPresenter attaches the template root.  -->
+                                        <Panel Grid.Row="1">
+                                            <app:WorkspacePreviewHost
+                                                IsVisible="{Binding !IsDirectory}"
+                                                ForceLoadCommand="{Binding $parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).ForceLoadLayerPreviewCommand, FallbackValue={x:Null}}"
+                                                IsLoading="{Binding $parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).IsLayerPreviewLoading, FallbackValue={x:False}}"
+                                                Preview="{Binding $parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).SelectedLayerPreview, FallbackValue={x:Null}}" />
+                                            <StackPanel
+                                                MaxWidth="420"
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center"
+                                                IsVisible="{Binding IsDirectory}"
+                                                Spacing="12">
+                                                <fi:SymbolIcon
                                                     HorizontalAlignment="Center"
-                                                    VerticalAlignment="Center"
-                                                    Spacing="12">
-                                                    <fi:SymbolIcon
-                                                        HorizontalAlignment="Center"
-                                                        FontSize="42"
-                                                        Foreground="{StaticResource ControlAccentForegroundBrush}"
-                                                        Symbol="Folder" />
-                                                    <TextBlock
-                                                        HorizontalAlignment="Center"
-                                                        FontSize="{StaticResource LargeFontSize}"
-                                                        FontWeight="{StaticResource ControlStrongFontWeight}"
-                                                        Text="{Binding Name}" />
-                                                    <TextBlock
-                                                        HorizontalAlignment="Center"
-                                                        Foreground="{StaticResource ControlSecondaryForegroundBrush}"
-                                                        Text="{Translate {x:Static app:LanguageManager+Keys.InstanceWorkspacePage_FolderPreviewHint}}"
-                                                        TextAlignment="Center"
-                                                        TextWrapping="Wrap" />
-                                                    <Button
-                                                        HorizontalAlignment="Center"
-                                                        Classes="Primary"
-                                                        Command="{Binding $parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).EnterLayerDirectoryCommand, FallbackValue={x:Null}}"
-                                                        CommandParameter="{Binding}">
-                                                        <husk:IconLabel
-                                                            Icon="FolderOpen"
-                                                            Text="{Translate {x:Static app:LanguageManager+Keys.InstanceWorkspacePage_EnterFolderButtonText}}" />
-                                                    </Button>
-                                                </StackPanel>
-                                            </husk:SwitchCase>
-                                        </husk:SwitchContainer>
+                                                    FontSize="42"
+                                                    Foreground="{StaticResource ControlAccentForegroundBrush}"
+                                                    Symbol="Folder" />
+                                                <TextBlock
+                                                    HorizontalAlignment="Center"
+                                                    FontSize="{StaticResource LargeFontSize}"
+                                                    FontWeight="{StaticResource ControlStrongFontWeight}"
+                                                    Text="{Binding Name}"
+                                                    TextAlignment="Center"
+                                                    TextWrapping="Wrap" />
+                                                <TextBlock
+                                                    HorizontalAlignment="Center"
+                                                    Foreground="{StaticResource ControlSecondaryForegroundBrush}"
+                                                    Text="{Translate {x:Static app:LanguageManager+Keys.InstanceWorkspacePage_FolderPreviewHint}}"
+                                                    TextAlignment="Center"
+                                                    TextWrapping="Wrap" />
+                                                <Button
+                                                    HorizontalAlignment="Center"
+                                                    Classes="Primary"
+                                                    Command="{Binding $parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).EnterLayerDirectoryCommand, FallbackValue={x:Null}}"
+                                                    CommandParameter="{Binding}">
+                                                    <husk:IconLabel
+                                                        Icon="FolderOpen"
+                                                        Text="{Translate {x:Static app:LanguageManager+Keys.InstanceWorkspacePage_EnterFolderButtonText}}" />
+                                                </Button>
+                                            </StackPanel>
+                                        </Panel>
                                     </Grid>
                                 </DataTemplate>
                             </husk:PlaceholderContainer.SourceTemplate>
@@ -1698,18 +1747,20 @@
                                                             RowDefinitions="Auto,Auto"
                                                             RowSpacing="8">
                                                             <!--  File Title + Status Tag  -->
-                                                            <StackPanel
+                                                            <Grid
                                                                 Grid.Row="0"
                                                                 Grid.Column="0"
-                                                                Orientation="Horizontal"
-                                                                Spacing="8">
+                                                                ColumnDefinitions="*,Auto,Auto"
+                                                                ColumnSpacing="8">
                                                                 <TextBlock
+                                                                    Grid.Column="0"
                                                                     VerticalAlignment="Center"
                                                                     FontSize="{StaticResource LargeFontSize}"
                                                                     FontWeight="{StaticResource ControlStrongFontWeight}"
                                                                     Text="{Binding FileName}"
                                                                     TextTrimming="CharacterEllipsis" />
                                                                 <husk:SwitchContainer
+                                                                    Grid.Column="1"
                                                                     VerticalAlignment="Center"
                                                                     TargetType="app:WorkspaceChangeKind"
                                                                     Value="{Binding Kind}">
@@ -1735,10 +1786,11 @@
                                                                     </husk:SwitchCase>
                                                                 </husk:SwitchContainer>
                                                                 <husk:Tag
+                                                                    Grid.Column="2"
                                                                     Classes="Small"
                                                                     IsVisible="{Binding IsIgnored}"
                                                                     Content="{Translate {x:Static app:LanguageManager+Keys.InstanceWorkspacePage_IgnoredBadgeText}}" />
-                                                            </StackPanel>
+                                                            </Grid>
 
                                                             <!--  Primary Action Buttons  -->
                                                             <StackPanel
@@ -2101,19 +2153,21 @@
                                                                     <TextBlock
                                                                         Text="{Binding FileName}"
                                                                         TextTrimming="CharacterEllipsis" />
-                                                                    <StackPanel
-                                                                        Orientation="Horizontal"
-                                                                        Spacing="6">
+                                                                    <Grid
+                                                                        ColumnDefinitions="*,Auto"
+                                                                        ColumnSpacing="6">
                                                                         <TextBlock
+                                                                            Grid.Column="0"
                                                                             FontSize="{StaticResource SmallFontSize}"
                                                                             Foreground="{StaticResource ControlSecondaryForegroundBrush}"
                                                                             Text="{Binding RelativePath}"
                                                                             TextTrimming="CharacterEllipsis" />
                                                                         <TextBlock
+                                                                            Grid.Column="1"
                                                                             FontSize="{StaticResource SmallFontSize}"
                                                                             Foreground="{StaticResource ControlSecondaryForegroundBrush}"
                                                                             Text="{Binding FileSizeRaw, Converter={x:Static app:HumanizerConverters.ByteSize}}" />
-                                                                    </StackPanel>
+                                                                    </Grid>
                                                                 </StackPanel>
                                                             </Grid>
                                                         </Border>
@@ -2215,9 +2269,9 @@
                                                             FontWeight="{StaticResource ControlStrongFontWeight}"
                                                             Text="{Binding FileName}"
                                                             TextTrimming="CharacterEllipsis" />
-                                                        <StackPanel
-                                                            Orientation="Horizontal"
-                                                            Spacing="10">
+                                                        <WrapPanel
+                                                            ItemSpacing="10"
+                                                            LineSpacing="4">
                                                             <TextBlock
                                                                 FontFamily="{DynamicResource CodeFontFamily}"
                                                                 FontSize="{StaticResource SmallFontSize}"
@@ -2231,7 +2285,7 @@
                                                                 FontSize="{StaticResource SmallFontSize}"
                                                                 Foreground="{StaticResource ControlSecondaryForegroundBrush}"
                                                                 Text="{Binding FileLastModifiedRaw, Converter={x:Static app:HumanizerConverters.DateTime}}" />
-                                                        </StackPanel>
+                                                        </WrapPanel>
                                                     </StackPanel>
                                                     <StackPanel
                                                         Grid.Column="1"

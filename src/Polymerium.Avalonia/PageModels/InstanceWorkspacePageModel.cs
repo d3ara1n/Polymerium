@@ -127,6 +127,7 @@ public partial class InstanceWorkspacePageModel : InstancePageModelBase
 
     public ObservableCollection<ImportBrowserEntryModel> LayerEntries { get; } = [];
     public ObservableCollection<ImportPathSegmentModel> LayerBreadcrumbs { get; } = [];
+    public ObservableCollection<ImportPathSegmentModel> CollapsedLayerBreadcrumbs { get; } = [];
 
     #endregion
 
@@ -134,6 +135,7 @@ public partial class InstanceWorkspacePageModel : InstancePageModelBase
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(CurrentLayerKind))]
+    [NotifyPropertyChangedFor(nameof(CurrentLayerDisplayPath))]
     [NotifyPropertyChangedFor(nameof(CanModifyCurrentLayer))]
     public partial WorkspaceViewMode ActiveViewMode { get; set; } = WorkspaceViewMode.Changes;
 
@@ -257,10 +259,14 @@ public partial class InstanceWorkspacePageModel : InstancePageModelBase
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(CurrentLayerDirectoryPath))]
+    [NotifyPropertyChangedFor(nameof(CurrentLayerDisplayPath))]
     [NotifyPropertyChangedFor(nameof(HasNestedLayerPath))]
     [NotifyCanExecuteChangedFor(nameof(HomeLayerCommand))]
     [NotifyCanExecuteChangedFor(nameof(UpLayerCommand))]
     public partial string CurrentLayerRelativePath { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial bool HasCollapsedLayerBreadcrumbs { get; set; }
 
     [ObservableProperty]
     public partial int LayerEntryCount { get; set; }
@@ -272,6 +278,16 @@ public partial class InstanceWorkspacePageModel : InstancePageModelBase
     public partial bool IsLayerPreviewLoading { get; private set; }
 
     public string CurrentLayerDirectoryPath => GetCurrentLayerDirectoryPath();
+
+    public string CurrentLayerDisplayPath
+    {
+        get
+        {
+            var root = CurrentLayerKind == WorkspaceService.LayerKind.Persist ? "persist" : "import";
+            var relative = NormalizeRelativePath(CurrentLayerRelativePath).Replace('\\', '/');
+            return string.IsNullOrEmpty(relative) ? root : $"{root}/{relative}";
+        }
+    }
 
     public bool HasNestedLayerPath => !string.IsNullOrWhiteSpace(CurrentLayerRelativePath);
 
@@ -607,10 +623,20 @@ public partial class InstanceWorkspacePageModel : InstancePageModelBase
             }
 
             LayerBreadcrumbs.Clear();
-            foreach (var crumb in breadcrumbs)
+            CollapsedLayerBreadcrumbs.Clear();
+            const int maxVisibleSegments = 2;
+            var collapseCount = Math.Max(0, breadcrumbs.Count - maxVisibleSegments);
+            for (var i = 0; i < collapseCount; i++)
             {
-                LayerBreadcrumbs.Add(crumb);
+                CollapsedLayerBreadcrumbs.Add(breadcrumbs[i]);
             }
+
+            for (var i = collapseCount; i < breadcrumbs.Count; i++)
+            {
+                LayerBreadcrumbs.Add(breadcrumbs[i]);
+            }
+
+            HasCollapsedLayerBreadcrumbs = CollapsedLayerBreadcrumbs.Count > 0;
 
             LayerEntryCount = LayerEntries.Count;
             SelectedLayerEntry = string.IsNullOrWhiteSpace(selectedPath)

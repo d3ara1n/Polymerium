@@ -173,7 +173,9 @@
                                     HorizontalAlignment="Center"
                                     FontSize="{StaticResource SmallFontSize}"
                                     Foreground="{StaticResource ControlSecondaryForegroundBrush}"
-                                    Text="{Translate {x:Static app:LanguageManager+Keys.InstanceWorkspacePage_DragDropCancelHint}}" />
+                                    Text="{Translate {x:Static app:LanguageManager+Keys.InstanceWorkspacePage_DragDropCancelHint}}"
+                                    TextAlignment="Center"
+                                    TextWrapping="Wrap" />
                             </Grid>
                         </Border>
                     </Grid>
