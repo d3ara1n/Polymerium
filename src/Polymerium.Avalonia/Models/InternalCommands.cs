@@ -50,6 +50,18 @@ public static class InternalCommands
         return Task.CompletedTask;
     });
 
+    public static ICommand OpenFileCommand { get; } = new AsyncRelayCommand<string>(path =>
+    {
+        if (!string.IsNullOrEmpty(path) && File.Exists(path))
+        {
+            return TopLevelHelper.LaunchFileInfoAsync(TopLevelHelper.GetTopLevel(),
+                                                      new(path),
+                                                      LanguageManager.Instance.Shared_FailedToOpenFolderDangerNotificationTitle.Current());
+        }
+
+        return Task.CompletedTask;
+    });
+
     public static ICommand CopyToClipboardCommand { get; } = new AsyncRelayCommand<string>(async text =>
     {
         if (string.IsNullOrEmpty(text))

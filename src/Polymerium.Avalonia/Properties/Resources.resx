@@ -4663,4 +4663,310 @@ Affected entries: {0}
     <data name="FeedbackModal_QueuedDescription" xml:space="preserve">
         <value>Thank you for your feedback. The app will attempt to send it in the background; receipt has not been confirmed. Please stay connected and keep the app open for a moment. If you left an email, we may contact you for more details.</value>
     </data>
+    <data name="InstanceWorkspacePage_ArchiveAddedLabel" xml:space="preserve">
+        <value>added</value>
+    </data>
+    <data name="InstanceWorkspacePage_ArchiveModifiedLabel" xml:space="preserve">
+        <value>modified</value>
+    </data>
+    <data name="InstanceWorkspacePage_ArchiveRemovedLabel" xml:space="preserve">
+        <value>removed</value>
+    </data>
+    <data name="InstanceWorkspacePage_ArchiveUnchangedLabel" xml:space="preserve">
+        <value>unchanged</value>
+    </data>
+    <data name="InstanceWorkspacePage_BatchPromotePersistConfirmationMessage" xml:space="preserve">
+        <value>Move {0} selected file(s) from the Run Directory into Local Data (persist/) so they survive resets and modpack updates?</value>
+    </data>
+    <data name="InstanceWorkspacePage_BatchPromotePersistConfirmationTitle" xml:space="preserve">
+        <value>Promote to Local Data</value>
+    </data>
+    <data name="InstanceWorkspacePage_BatchRestoreButtonText" xml:space="preserve">
+        <value>Restore selected</value>
+    </data>
+    <data name="InstanceWorkspacePage_BatchRestoreConfirmationMessage" xml:space="preserve">
+        <value>Restore {0} selected working-copy file(s) from the Pack Source? Local modifications in the Run Directory will be overwritten.</value>
+    </data>
+    <data name="InstanceWorkspacePage_BatchRestoreConfirmationTitle" xml:space="preserve">
+        <value>Restore working copy</value>
+    </data>
+    <data name="InstanceWorkspacePage_BatchRestoreSuccessMessage" xml:space="preserve">
+        <value>Restored {0} file(s) in the working copy.</value>
+    </data>
+    <data name="InstanceWorkspacePage_BatchRestoreSuccessTitle" xml:space="preserve">
+        <value>Working copy restored</value>
+    </data>
+    <data name="InstanceWorkspacePage_BatchStageButtonText" xml:space="preserve">
+        <value>Sync to Import</value>
+    </data>
+    <data name="InstanceWorkspacePage_BatchStageConfirmationMessage" xml:space="preserve">
+        <value>Sync {0} selected file(s) from the working copy into the Pack Source (import/)?</value>
+    </data>
+    <data name="InstanceWorkspacePage_BatchStageConfirmationTitle" xml:space="preserve">
+        <value>Sync to Import</value>
+    </data>
+    <data name="InstanceWorkspacePage_BatchStageSuccessMessage" xml:space="preserve">
+        <value>Synced {0} file(s) to the Pack Source.</value>
+    </data>
+    <data name="InstanceWorkspacePage_BatchStageSuccessTitle" xml:space="preserve">
+        <value>Synced to Import</value>
+    </data>
+    <data name="InstanceWorkspacePage_BatchSummaryTitleSuffix" xml:space="preserve">
+        <value>files selected</value>
+    </data>
+    <data name="InstanceWorkspacePage_BatchTotalSizeLabel" xml:space="preserve">
+        <value>Total size:</value>
+    </data>
+    <data name="InstanceWorkspacePage_BinaryPreviewPrompt" xml:space="preserve">
+        <value>This file contains binary data and is not rendered as text diff to keep the workspace responsive.</value>
+    </data>
+    <data name="InstanceWorkspacePage_BinaryPreviewTitle" xml:space="preserve">
+        <value>Binary file</value>
+    </data>
+    <data name="InstanceWorkspacePage_CleanWorkspaceSubtitle" xml:space="preserve">
+        <value>Every file in your working copy matches the Pack Source. You can inspect newly created files in the Run Directory or manage Local Data.</value>
+    </data>
+    <data name="InstanceWorkspacePage_CleanWorkspaceTitle" xml:space="preserve">
+        <value>Working copy is in sync</value>
+    </data>
+    <data name="InstanceWorkspacePage_ClearSelectionToolTip" xml:space="preserve">
+        <value>Clear selection</value>
+    </data>
+    <data name="InstanceWorkspacePage_CopyToImportButtonText" xml:space="preserve">
+        <value>Copy to Import</value>
+    </data>
+    <data name="InstanceWorkspacePage_CopyToPersistButtonText" xml:space="preserve">
+        <value>Copy to Local Data</value>
+    </data>
+    <data name="InstanceWorkspacePage_CreateFolderPrompt" xml:space="preserve">
+        <value>Enter a name for the new folder:</value>
+    </data>
+    <data name="InstanceWorkspacePage_CreateFolderTitle" xml:space="preserve">
+        <value>New folder</value>
+    </data>
+    <data name="InstanceWorkspacePage_DeleteEntryToolTip" xml:space="preserve">
+        <value>Remove item</value>
+    </data>
+    <data name="InstanceWorkspacePage_DragBatchFormat" xml:space="preserve">
+        <value>{0} selected items</value>
+    </data>
+    <data name="InstanceWorkspacePage_DragDropCancelHint" xml:space="preserve">
+        <value>Release on a target or press Esc to cancel</value>
+    </data>
+    <data name="InstanceWorkspacePage_DragDropDockTitle" xml:space="preserve">
+        <value>Drop to apply</value>
+    </data>
+    <data name="InstanceWorkspacePage_DragIgnoreSubtitle" xml:space="preserve">
+        <value>Mute this path from Workspace changes</value>
+    </data>
+    <data name="InstanceWorkspacePage_DragIgnoreTitle" xml:space="preserve">
+        <value>Ignore in Workspace</value>
+    </data>
+    <data name="InstanceWorkspacePage_DragMoveParentTitle" xml:space="preserve">
+        <value>Move to parent folder</value>
+    </data>
+    <data name="InstanceWorkspacePage_DragMoveToFolderSubtitle" xml:space="preserve">
+        <value>Move into folder</value>
+    </data>
+    <data name="InstanceWorkspacePage_DragPromoteImportSubtitle" xml:space="preserve">
+        <value>Copy into Pack Source (import/)</value>
+    </data>
+    <data name="InstanceWorkspacePage_DragPromoteImportTitle" xml:space="preserve">
+        <value>Add to Pack Source</value>
+    </data>
+    <data name="InstanceWorkspacePage_DragPromotePersistSubtitle" xml:space="preserve">
+        <value>Move to Local Data (persist/) &amp; link back</value>
+    </data>
+    <data name="InstanceWorkspacePage_DragPromotePersistTitle" xml:space="preserve">
+        <value>Promote to Local Data</value>
+    </data>
+    <data name="InstanceWorkspacePage_DragRestoreSubtitle" xml:space="preserve">
+        <value>Overwrite working copy with Pack Source</value>
+    </data>
+    <data name="InstanceWorkspacePage_DragRestoreTitle" xml:space="preserve">
+        <value>Restore working copy</value>
+    </data>
+    <data name="InstanceWorkspacePage_DragSyncToImportSubtitle" xml:space="preserve">
+        <value>Copy working copy into Pack Source (import/)</value>
+    </data>
+    <data name="InstanceWorkspacePage_DragSyncToImportTitle" xml:space="preserve">
+        <value>Sync to Import</value>
+    </data>
+    <data name="InstanceWorkspacePage_DragTransferImportSubtitle" xml:space="preserve">
+        <value>Copy into Pack Source (import/)</value>
+    </data>
+    <data name="InstanceWorkspacePage_DragTransferImportTitle" xml:space="preserve">
+        <value>Copy to Pack Source</value>
+    </data>
+    <data name="InstanceWorkspacePage_DragTransferPersistSubtitle" xml:space="preserve">
+        <value>Copy into Local Data (persist/)</value>
+    </data>
+    <data name="InstanceWorkspacePage_DragTransferPersistTitle" xml:space="preserve">
+        <value>Copy to Local Data</value>
+    </data>
+    <data name="InstanceWorkspacePage_DropExternalSubtitle" xml:space="preserve">
+        <value>Files and folders will be copied into the current directory</value>
+    </data>
+    <data name="InstanceWorkspacePage_DropExternalTitle" xml:space="preserve">
+        <value>Drop files or folders here</value>
+    </data>
+    <data name="InstanceWorkspacePage_EnterFolderButtonText" xml:space="preserve">
+        <value>Open folder</value>
+    </data>
+    <data name="InstanceWorkspacePage_ExternalImportSuccessMessage" xml:space="preserve">
+        <value>Added {0} file(s) to the current directory.</value>
+    </data>
+    <data name="InstanceWorkspacePage_FolderPreviewHint" xml:space="preserve">
+        <value>Double-click or press Open to browse inside this folder. You can also drag external files or folders directly onto the list.</value>
+    </data>
+    <data name="InstanceWorkspacePage_ForceLoadPreviewButtonText" xml:space="preserve">
+        <value>Load preview anyway</value>
+    </data>
+    <data name="InstanceWorkspacePage_FullscreenDiffToolTip" xml:space="preserve">
+        <value>Open in full-screen diff viewer</value>
+    </data>
+    <data name="InstanceWorkspacePage_IgnoreFileMenuText" xml:space="preserve">
+        <value>Ignore in Workspace</value>
+    </data>
+    <data name="InstanceWorkspacePage_IgnoreFolderToolTip" xml:space="preserve">
+        <value>Ignore this folder in Workspace</value>
+    </data>
+    <data name="InstanceWorkspacePage_IgnoreSelectedToolTip" xml:space="preserve">
+        <value>Ignore selected</value>
+    </data>
+    <data name="InstanceWorkspacePage_IgnoredBadgeText" xml:space="preserve">
+        <value>Ignored</value>
+    </data>
+    <data name="InstanceWorkspacePage_IgnoredSectionTitle" xml:space="preserve">
+        <value>Ignored changes</value>
+    </data>
+    <data name="InstanceWorkspacePage_KeepBadgeToolTip" xml:space="preserve">
+        <value>Directory-level projection (.keep): the entire folder is linked as one symbolic link into the Run Directory</value>
+    </data>
+    <data name="InstanceWorkspacePage_KeepDisabledMessage" xml:space="preserve">
+        <value>Removed .keep marker from {0}. Files inside will be projected individually.</value>
+    </data>
+    <data name="InstanceWorkspacePage_KeepEnabledMessage" xml:space="preserve">
+        <value>Added .keep marker to {0}. The folder will be projected as a single directory symbolic link.</value>
+    </data>
+    <data name="InstanceWorkspacePage_KeepToggleTitle" xml:space="preserve">
+        <value>Directory projection (.keep)</value>
+    </data>
+    <data name="InstanceWorkspacePage_LargeFilePreviewPrompt" xml:space="preserve">
+        <value>This file exceeds the 1 MB automatic preview limit. Load it manually or open it with your system editor.</value>
+    </data>
+    <data name="InstanceWorkspacePage_LargeFilePreviewTitle" xml:space="preserve">
+        <value>Large text file</value>
+    </data>
+    <data name="InstanceWorkspacePage_LayerDragHintText" xml:space="preserve">
+        <value>Drop files/folders here to import, or drag items to move across folders and layers</value>
+    </data>
+    <data name="InstanceWorkspacePage_LayerEmptyInspectorPrompt" xml:space="preserve">
+        <value>Select a file to preview its content, or drag external files and folders onto the browser on the left.</value>
+    </data>
+    <data name="InstanceWorkspacePage_LayerRootToolTip" xml:space="preserve">
+        <value>Go to layer root</value>
+    </data>
+    <data name="InstanceWorkspacePage_LayerUpToolTip" xml:space="preserve">
+        <value>Go to parent folder</value>
+    </data>
+    <data name="InstanceWorkspacePage_LockedBadgeText" xml:space="preserve">
+        <value>Pack Source Locked</value>
+    </data>
+    <data name="InstanceWorkspacePage_MoreActionsToolTip" xml:space="preserve">
+        <value>More actions</value>
+    </data>
+    <data name="InstanceWorkspacePage_MoveEntryDangerTitle" xml:space="preserve">
+        <value>Failed to move entry</value>
+    </data>
+    <data name="InstanceWorkspacePage_OpenExternallyButtonText" xml:space="preserve">
+        <value>Open externally</value>
+    </data>
+    <data name="InstanceWorkspacePage_OpenFolderToolTip" xml:space="preserve">
+        <value>Open folder</value>
+    </data>
+    <data name="InstanceWorkspacePage_OverwriteOutdatedConfirmationMessage" xml:space="preserve">
+        <value>{0} is older in the working copy than in the Pack Source. Overwrite the Pack Source anyway?</value>
+    </data>
+    <data name="InstanceWorkspacePage_PackSourceTabText" xml:space="preserve">
+        <value>Pack Source</value>
+    </data>
+    <data name="InstanceWorkspacePage_PersistTabText" xml:space="preserve">
+        <value>Local Data</value>
+    </data>
+    <data name="InstanceWorkspacePage_PersistTabToolTip" xml:space="preserve">
+        <value>Manage user-persistent files in Local Data (persist/) that survive reset and modpack updates</value>
+    </data>
+    <data name="InstanceWorkspacePage_PreviewMissingSideText" xml:space="preserve">
+        <value>Not present on this side</value>
+    </data>
+    <data name="InstanceWorkspacePage_PromoteImportDangerTitle" xml:space="preserve">
+        <value>Failed to add to Pack Source</value>
+    </data>
+    <data name="InstanceWorkspacePage_PromoteImportSuccessMessage" xml:space="preserve">
+        <value>Added {0} file(s) to Pack Source (import/).</value>
+    </data>
+    <data name="InstanceWorkspacePage_PromoteImportSuccessTitle" xml:space="preserve">
+        <value>Added to Pack Source</value>
+    </data>
+    <data name="InstanceWorkspacePage_PromotePersistDangerTitle" xml:space="preserve">
+        <value>Failed to promote to Local Data</value>
+    </data>
+    <data name="InstanceWorkspacePage_PromotePersistSuccessMessage" xml:space="preserve">
+        <value>Promoted {0} file(s) to Local Data (persist/).</value>
+    </data>
+    <data name="InstanceWorkspacePage_PromotePersistSuccessTitle" xml:space="preserve">
+        <value>Promoted to Local Data</value>
+    </data>
+    <data name="InstanceWorkspacePage_PromoteToImportButtonText" xml:space="preserve">
+        <value>Add to Import</value>
+    </data>
+    <data name="InstanceWorkspacePage_PromoteToPersistButtonText" xml:space="preserve">
+        <value>Promote to Local Data</value>
+    </data>
+    <data name="InstanceWorkspacePage_SelectAllToolTip" xml:space="preserve">
+        <value>Select all visible items (Shift+Click for range)</value>
+    </data>
+    <data name="InstanceWorkspacePage_SelectedCountSuffix" xml:space="preserve">
+        <value>selected</value>
+    </data>
+    <data name="InstanceWorkspacePage_SyncStatusModifiedToolTip" xml:space="preserve">
+        <value>Modified in Run Directory</value>
+    </data>
+    <data name="InstanceWorkspacePage_SyncStatusNotDeployedToolTip" xml:space="preserve">
+        <value>Not yet deployed to Run Directory</value>
+    </data>
+    <data name="InstanceWorkspacePage_SyncStatusShadowedToolTip" xml:space="preserve">
+        <value>Shadowed by Local Data or a package symbolic link</value>
+    </data>
+    <data name="InstanceWorkspacePage_SyncStatusSyncedToolTip" xml:space="preserve">
+        <value>In sync with Run Directory</value>
+    </data>
+    <data name="InstanceWorkspacePage_ToggleKeepButtonText" xml:space="preserve">
+        <value>Toggle .keep</value>
+    </data>
+    <data name="InstanceWorkspacePage_ToggleTreeViewToolTip" xml:space="preserve">
+        <value>Toggle grouped folder tree / flat list</value>
+    </data>
+    <data name="InstanceWorkspacePage_TransferLayerSuccessMessage" xml:space="preserve">
+        <value>Copied {0} to the target layer.</value>
+    </data>
+    <data name="InstanceWorkspacePage_TransferLayerSuccessTitle" xml:space="preserve">
+        <value>Layer copy complete</value>
+    </data>
+    <data name="InstanceWorkspacePage_UnignoreFileToolTip" xml:space="preserve">
+        <value>Stop ignoring in Workspace</value>
+    </data>
+    <data name="InstanceWorkspacePage_UntrackedEmptySubtitle" xml:space="preserve">
+        <value>Files generated or added directly in the Run Directory (build/) will appear here so you can promote them to Pack Source or Local Data.</value>
+    </data>
+    <data name="InstanceWorkspacePage_UntrackedEmptyTitle" xml:space="preserve">
+        <value>Select an unmanaged file</value>
+    </data>
+    <data name="InstanceWorkspacePage_UntrackedTabText" xml:space="preserve">
+        <value>Run Directory</value>
+    </data>
+    <data name="InstanceWorkspacePage_UntrackedTabToolTip" xml:space="preserve">
+        <value>Discover unmanaged files in the Run Directory (build/) and promote them to Pack Source or Local Data</value>
+    </data>
 </root>

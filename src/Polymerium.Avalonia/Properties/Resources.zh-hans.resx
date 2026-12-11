@@ -4654,4 +4654,310 @@
     <data name="FeedbackModal_QueuedDescription" xml:space="preserve">
         <value>感谢你的反馈。应用会在后台尝试发送，目前尚未确认送达，请保持联网并暂时不要退出应用。如果你留下了邮箱，我们可能联系你了解更多情况。</value>
     </data>
+    <data name="InstanceWorkspacePage_ArchiveAddedLabel" xml:space="preserve">
+        <value>新增</value>
+    </data>
+    <data name="InstanceWorkspacePage_ArchiveModifiedLabel" xml:space="preserve">
+        <value>修改</value>
+    </data>
+    <data name="InstanceWorkspacePage_ArchiveRemovedLabel" xml:space="preserve">
+        <value>删除</value>
+    </data>
+    <data name="InstanceWorkspacePage_ArchiveUnchangedLabel" xml:space="preserve">
+        <value>未变</value>
+    </data>
+    <data name="InstanceWorkspacePage_BatchPromotePersistConfirmationMessage" xml:space="preserve">
+        <value>将选中的 {0} 个文件从运行目录移动到本地保留（persist/），使其在重置实例和更新整合包时得以保留？</value>
+    </data>
+    <data name="InstanceWorkspacePage_BatchPromotePersistConfirmationTitle" xml:space="preserve">
+        <value>提升到本地保留</value>
+    </data>
+    <data name="InstanceWorkspacePage_BatchRestoreButtonText" xml:space="preserve">
+        <value>还原所选</value>
+    </data>
+    <data name="InstanceWorkspacePage_BatchRestoreConfirmationMessage" xml:space="preserve">
+        <value>从整合包源还原选中的 {0} 个工作副本文件？运行目录中的本地修改将被覆盖。</value>
+    </data>
+    <data name="InstanceWorkspacePage_BatchRestoreConfirmationTitle" xml:space="preserve">
+        <value>还原工作副本</value>
+    </data>
+    <data name="InstanceWorkspacePage_BatchRestoreSuccessMessage" xml:space="preserve">
+        <value>已还原 {0} 个工作副本文件。</value>
+    </data>
+    <data name="InstanceWorkspacePage_BatchRestoreSuccessTitle" xml:space="preserve">
+        <value>工作副本已还原</value>
+    </data>
+    <data name="InstanceWorkspacePage_BatchStageButtonText" xml:space="preserve">
+        <value>同步到 Import</value>
+    </data>
+    <data name="InstanceWorkspacePage_BatchStageConfirmationMessage" xml:space="preserve">
+        <value>将选中的 {0} 个工作副本文件同步到整合包源（import/）？</value>
+    </data>
+    <data name="InstanceWorkspacePage_BatchStageConfirmationTitle" xml:space="preserve">
+        <value>同步到 Import</value>
+    </data>
+    <data name="InstanceWorkspacePage_BatchStageSuccessMessage" xml:space="preserve">
+        <value>已同步 {0} 个文件到整合包源。</value>
+    </data>
+    <data name="InstanceWorkspacePage_BatchStageSuccessTitle" xml:space="preserve">
+        <value>已同步到 Import</value>
+    </data>
+    <data name="InstanceWorkspacePage_BatchSummaryTitleSuffix" xml:space="preserve">
+        <value>个文件已选中</value>
+    </data>
+    <data name="InstanceWorkspacePage_BatchTotalSizeLabel" xml:space="preserve">
+        <value>总体积：</value>
+    </data>
+    <data name="InstanceWorkspacePage_BinaryPreviewPrompt" xml:space="preserve">
+        <value>此文件为二进制内容，已跳过文本差异渲染以避免界面卡顿。</value>
+    </data>
+    <data name="InstanceWorkspacePage_BinaryPreviewTitle" xml:space="preserve">
+        <value>二进制文件</value>
+    </data>
+    <data name="InstanceWorkspacePage_CleanWorkspaceSubtitle" xml:space="preserve">
+        <value>工作副本中的所有文件均与整合包源保持一致。你也可以查看运行目录中新生成的文件，或管理本地保留数据。</value>
+    </data>
+    <data name="InstanceWorkspacePage_CleanWorkspaceTitle" xml:space="preserve">
+        <value>工作副本已同步</value>
+    </data>
+    <data name="InstanceWorkspacePage_ClearSelectionToolTip" xml:space="preserve">
+        <value>清空选择</value>
+    </data>
+    <data name="InstanceWorkspacePage_CopyToImportButtonText" xml:space="preserve">
+        <value>复制到 Import</value>
+    </data>
+    <data name="InstanceWorkspacePage_CopyToPersistButtonText" xml:space="preserve">
+        <value>复制到本地保留</value>
+    </data>
+    <data name="InstanceWorkspacePage_CreateFolderPrompt" xml:space="preserve">
+        <value>请输入新文件夹的名称：</value>
+    </data>
+    <data name="InstanceWorkspacePage_CreateFolderTitle" xml:space="preserve">
+        <value>新建文件夹</value>
+    </data>
+    <data name="InstanceWorkspacePage_DeleteEntryToolTip" xml:space="preserve">
+        <value>移除条目</value>
+    </data>
+    <data name="InstanceWorkspacePage_DragBatchFormat" xml:space="preserve">
+        <value>已选择 {0} 项</value>
+    </data>
+    <data name="InstanceWorkspacePage_DragDropCancelHint" xml:space="preserve">
+        <value>拖放到目标位置执行，按 Esc 取消</value>
+    </data>
+    <data name="InstanceWorkspacePage_DragDropDockTitle" xml:space="preserve">
+        <value>释放以执行操作</value>
+    </data>
+    <data name="InstanceWorkspacePage_DragIgnoreSubtitle" xml:space="preserve">
+        <value>在工作区变更列表中静音此路径</value>
+    </data>
+    <data name="InstanceWorkspacePage_DragIgnoreTitle" xml:space="preserve">
+        <value>在工作区中忽略</value>
+    </data>
+    <data name="InstanceWorkspacePage_DragMoveParentTitle" xml:space="preserve">
+        <value>移动到上级目录</value>
+    </data>
+    <data name="InstanceWorkspacePage_DragMoveToFolderSubtitle" xml:space="preserve">
+        <value>移动到此文件夹</value>
+    </data>
+    <data name="InstanceWorkspacePage_DragPromoteImportSubtitle" xml:space="preserve">
+        <value>复制到整合包源（import/）</value>
+    </data>
+    <data name="InstanceWorkspacePage_DragPromoteImportTitle" xml:space="preserve">
+        <value>收入整合包源</value>
+    </data>
+    <data name="InstanceWorkspacePage_DragPromotePersistSubtitle" xml:space="preserve">
+        <value>移至本地保留（persist/）并回链</value>
+    </data>
+    <data name="InstanceWorkspacePage_DragPromotePersistTitle" xml:space="preserve">
+        <value>提升到本地保留</value>
+    </data>
+    <data name="InstanceWorkspacePage_DragRestoreSubtitle" xml:space="preserve">
+        <value>使用整合包源覆盖工作副本</value>
+    </data>
+    <data name="InstanceWorkspacePage_DragRestoreTitle" xml:space="preserve">
+        <value>还原工作副本</value>
+    </data>
+    <data name="InstanceWorkspacePage_DragSyncToImportSubtitle" xml:space="preserve">
+        <value>将工作副本同步到整合包源（import/）</value>
+    </data>
+    <data name="InstanceWorkspacePage_DragSyncToImportTitle" xml:space="preserve">
+        <value>同步到 Import</value>
+    </data>
+    <data name="InstanceWorkspacePage_DragTransferImportSubtitle" xml:space="preserve">
+        <value>复制到整合包源（import/）</value>
+    </data>
+    <data name="InstanceWorkspacePage_DragTransferImportTitle" xml:space="preserve">
+        <value>复制到整合包源</value>
+    </data>
+    <data name="InstanceWorkspacePage_DragTransferPersistSubtitle" xml:space="preserve">
+        <value>复制到本地保留（persist/）</value>
+    </data>
+    <data name="InstanceWorkspacePage_DragTransferPersistTitle" xml:space="preserve">
+        <value>复制到本地保留</value>
+    </data>
+    <data name="InstanceWorkspacePage_DropExternalSubtitle" xml:space="preserve">
+        <value>拖入的文件与文件夹将直接复制到当前目录</value>
+    </data>
+    <data name="InstanceWorkspacePage_DropExternalTitle" xml:space="preserve">
+        <value>释放以添加到当前目录</value>
+    </data>
+    <data name="InstanceWorkspacePage_EnterFolderButtonText" xml:space="preserve">
+        <value>进入文件夹</value>
+    </data>
+    <data name="InstanceWorkspacePage_ExternalImportSuccessMessage" xml:space="preserve">
+        <value>已向当前目录添加 {0} 个文件。</value>
+    </data>
+    <data name="InstanceWorkspacePage_FolderPreviewHint" xml:space="preserve">
+        <value>双击或点击下方按钮进入文件夹；也可以直接从系统文件管理器拖入文件或整个目录。</value>
+    </data>
+    <data name="InstanceWorkspacePage_ForceLoadPreviewButtonText" xml:space="preserve">
+        <value>仍要加载预览</value>
+    </data>
+    <data name="InstanceWorkspacePage_FullscreenDiffToolTip" xml:space="preserve">
+        <value>在全屏对比窗口中打开</value>
+    </data>
+    <data name="InstanceWorkspacePage_IgnoreFileMenuText" xml:space="preserve">
+        <value>在工作区中忽略</value>
+    </data>
+    <data name="InstanceWorkspacePage_IgnoreFolderToolTip" xml:space="preserve">
+        <value>在工作区中忽略此目录</value>
+    </data>
+    <data name="InstanceWorkspacePage_IgnoreSelectedToolTip" xml:space="preserve">
+        <value>忽略所选</value>
+    </data>
+    <data name="InstanceWorkspacePage_IgnoredBadgeText" xml:space="preserve">
+        <value>已忽略</value>
+    </data>
+    <data name="InstanceWorkspacePage_IgnoredSectionTitle" xml:space="preserve">
+        <value>已忽略的变更</value>
+    </data>
+    <data name="InstanceWorkspacePage_KeepBadgeToolTip" xml:space="preserve">
+        <value>整目录投影（.keep）：整个文件夹将作为单个符号链接映射到运行目录</value>
+    </data>
+    <data name="InstanceWorkspacePage_KeepDisabledMessage" xml:space="preserve">
+        <value>已移除 {0} 的 .keep 标记，目录内文件将按单文件投影。</value>
+    </data>
+    <data name="InstanceWorkspacePage_KeepEnabledMessage" xml:space="preserve">
+        <value>已为 {0} 添加 .keep 标记，整个目录将以符号链接投影到运行目录。</value>
+    </data>
+    <data name="InstanceWorkspacePage_KeepToggleTitle" xml:space="preserve">
+        <value>目录投影（.keep）</value>
+    </data>
+    <data name="InstanceWorkspacePage_LargeFilePreviewPrompt" xml:space="preserve">
+        <value>此文件超过 1 MB 自动预览上限。你可以手动加载预览，或使用系统默认程序打开。</value>
+    </data>
+    <data name="InstanceWorkspacePage_LargeFilePreviewTitle" xml:space="preserve">
+        <value>大文本文件</value>
+    </data>
+    <data name="InstanceWorkspacePage_LayerDragHintText" xml:space="preserve">
+        <value>拖入外部文件/文件夹即可导入，拖动条目可跨目录或跨层整理</value>
+    </data>
+    <data name="InstanceWorkspacePage_LayerEmptyInspectorPrompt" xml:space="preserve">
+        <value>选择左侧文件以预览内容，或将外部文件与文件夹直接拖入左侧列表。</value>
+    </data>
+    <data name="InstanceWorkspacePage_LayerRootToolTip" xml:space="preserve">
+        <value>返回根目录</value>
+    </data>
+    <data name="InstanceWorkspacePage_LayerUpToolTip" xml:space="preserve">
+        <value>返回上级目录</value>
+    </data>
+    <data name="InstanceWorkspacePage_LockedBadgeText" xml:space="preserve">
+        <value>整合包源已锁定</value>
+    </data>
+    <data name="InstanceWorkspacePage_MoreActionsToolTip" xml:space="preserve">
+        <value>更多操作</value>
+    </data>
+    <data name="InstanceWorkspacePage_MoveEntryDangerTitle" xml:space="preserve">
+        <value>移动条目失败</value>
+    </data>
+    <data name="InstanceWorkspacePage_OpenExternallyButtonText" xml:space="preserve">
+        <value>用外部程序打开</value>
+    </data>
+    <data name="InstanceWorkspacePage_OpenFolderToolTip" xml:space="preserve">
+        <value>进入文件夹</value>
+    </data>
+    <data name="InstanceWorkspacePage_OverwriteOutdatedConfirmationMessage" xml:space="preserve">
+        <value>{0} 的工作副本比整合包源更旧，确定仍要用工作副本覆盖整合包源？</value>
+    </data>
+    <data name="InstanceWorkspacePage_PackSourceTabText" xml:space="preserve">
+        <value>整合包源</value>
+    </data>
+    <data name="InstanceWorkspacePage_PersistTabText" xml:space="preserve">
+        <value>本地保留</value>
+    </data>
+    <data name="InstanceWorkspacePage_PersistTabToolTip" xml:space="preserve">
+        <value>管理本地保留（persist/）中的个人数据，跨重置与整合包更新自动保留</value>
+    </data>
+    <data name="InstanceWorkspacePage_PreviewMissingSideText" xml:space="preserve">
+        <value>该侧不存在此文件</value>
+    </data>
+    <data name="InstanceWorkspacePage_PromoteImportDangerTitle" xml:space="preserve">
+        <value>收入整合包源失败</value>
+    </data>
+    <data name="InstanceWorkspacePage_PromoteImportSuccessMessage" xml:space="preserve">
+        <value>已将 {0} 个文件收入整合包源（import/）。</value>
+    </data>
+    <data name="InstanceWorkspacePage_PromoteImportSuccessTitle" xml:space="preserve">
+        <value>已收入整合包源</value>
+    </data>
+    <data name="InstanceWorkspacePage_PromotePersistDangerTitle" xml:space="preserve">
+        <value>提升到本地保留失败</value>
+    </data>
+    <data name="InstanceWorkspacePage_PromotePersistSuccessMessage" xml:space="preserve">
+        <value>已将 {0} 个文件提升到本地保留（persist/）。</value>
+    </data>
+    <data name="InstanceWorkspacePage_PromotePersistSuccessTitle" xml:space="preserve">
+        <value>已提升到本地保留</value>
+    </data>
+    <data name="InstanceWorkspacePage_PromoteToImportButtonText" xml:space="preserve">
+        <value>收入 Import</value>
+    </data>
+    <data name="InstanceWorkspacePage_PromoteToPersistButtonText" xml:space="preserve">
+        <value>提升到本地保留</value>
+    </data>
+    <data name="InstanceWorkspacePage_SelectAllToolTip" xml:space="preserve">
+        <value>全选当前可见项（支持 Shift+点击 范围连选）</value>
+    </data>
+    <data name="InstanceWorkspacePage_SelectedCountSuffix" xml:space="preserve">
+        <value>项已选</value>
+    </data>
+    <data name="InstanceWorkspacePage_SyncStatusModifiedToolTip" xml:space="preserve">
+        <value>运行目录中存在修改</value>
+    </data>
+    <data name="InstanceWorkspacePage_SyncStatusNotDeployedToolTip" xml:space="preserve">
+        <value>尚未部署到运行目录</value>
+    </data>
+    <data name="InstanceWorkspacePage_SyncStatusShadowedToolTip" xml:space="preserve">
+        <value>已被本地保留或包符号链接覆盖</value>
+    </data>
+    <data name="InstanceWorkspacePage_SyncStatusSyncedToolTip" xml:space="preserve">
+        <value>已与运行目录同步</value>
+    </data>
+    <data name="InstanceWorkspacePage_ToggleKeepButtonText" xml:space="preserve">
+        <value>切换 .keep</value>
+    </data>
+    <data name="InstanceWorkspacePage_ToggleTreeViewToolTip" xml:space="preserve">
+        <value>切换按目录分组 / 扁平列表</value>
+    </data>
+    <data name="InstanceWorkspacePage_TransferLayerSuccessMessage" xml:space="preserve">
+        <value>已将 {0} 复制到目标层。</value>
+    </data>
+    <data name="InstanceWorkspacePage_TransferLayerSuccessTitle" xml:space="preserve">
+        <value>跨层复制完成</value>
+    </data>
+    <data name="InstanceWorkspacePage_UnignoreFileToolTip" xml:space="preserve">
+        <value>取消忽略</value>
+    </data>
+    <data name="InstanceWorkspacePage_UntrackedEmptySubtitle" xml:space="preserve">
+        <value>运行目录（build/）中新生成或手动添加的未纳管文件会显示在这里，你可以将其收入整合包源或提升到本地保留。</value>
+    </data>
+    <data name="InstanceWorkspacePage_UntrackedEmptyTitle" xml:space="preserve">
+        <value>选择一个未纳管文件</value>
+    </data>
+    <data name="InstanceWorkspacePage_UntrackedTabText" xml:space="preserve">
+        <value>运行目录新文件</value>
+    </data>
+    <data name="InstanceWorkspacePage_UntrackedTabToolTip" xml:space="preserve">
+        <value>发现运行目录（build/）中的未纳管文件，一键收入整合包源或提升到本地保留</value>
+    </data>
 </root>

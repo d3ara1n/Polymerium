@@ -215,4 +215,7 @@ public static class InternalConverters
         new RelayConverter(v => v is string lurl ? LoaderHelper.ToDisplayLabel(lurl) : v);
     public static IValueConverter LoaderIdToDisplayName { get; } =
         new RelayConverter(v => v is string identity ? LoaderHelper.ToDisplayName(identity) : v);
+
+    public static IMultiValueConverter AreEqual { get; } =
+        new RelayMultiConverter((values, _, _) => values is [var a, var b] && Equals(a, b));
 }

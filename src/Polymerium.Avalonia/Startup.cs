@@ -140,6 +140,7 @@ public static class Startup
            .AddTransient<DeploymentPlanner>()
            .AddTransient<DeploymentDiffer>()
            .AddTransient<DeploymentIndexService>()
+           .AddTransient<WorkspaceService>()
            .AddTransient<PackageMaterializer>()
            .AddSingleton<ProfileManager>()
            .AddSingleton<RepositoryAgent>()

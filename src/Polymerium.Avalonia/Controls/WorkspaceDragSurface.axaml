@@ -1,0 +1,184 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:app="https://github.com/d3ara1n/Polymerium"
+    xmlns:fi="clr-namespace:FluentIcons.Avalonia;assembly=FluentIcons.Avalonia"
+    xmlns:husk="https://github.com/d3ara1n/Huskui.Avalonia">
+    <ControlTheme
+        x:Key="{x:Type app:WorkspaceDragSurface}"
+        TargetType="app:WorkspaceDragSurface">
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Stretch" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Grid ClipToBounds="True">
+                    <ContentPresenter
+                        HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                        VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                        Content="{TemplateBinding Content}"
+                        ContentTemplate="{TemplateBinding ContentTemplate}" />
+                    <Grid
+                        IsHitTestVisible="False"
+                        IsVisible="{Binding IsDragging, RelativeSource={RelativeSource TemplatedParent}}">
+                        <Border Background="{StaticResource OverlayBackgroundBrush}" />
+                        <Canvas>
+                            <Border
+                                Name="PART_DragPreview"
+                                MinWidth="220"
+                                MaxWidth="320"
+                                Padding="12,9"
+                                Background="{StaticResource OverlaySolidBackgroundBrush}"
+                                BorderBrush="{StaticResource ControlAccentInteractiveBorderBrush}"
+                                BorderThickness="1.5"
+                                CornerRadius="{StaticResource MediumCornerRadius}">
+                                <Grid
+                                    ColumnDefinitions="Auto,*"
+                                    ColumnSpacing="10">
+                                    <fi:SymbolIcon
+                                        Grid.Column="0"
+                                        VerticalAlignment="Center"
+                                        FontSize="{StaticResource LargeFontSize}"
+                                        Foreground="{StaticResource ControlAccentForegroundBrush}"
+                                        Symbol="{Binding DragIcon, RelativeSource={RelativeSource TemplatedParent}}" />
+                                    <StackPanel
+                                        Grid.Column="1"
+                                        Spacing="2">
+                                        <TextBlock
+                                            FontWeight="{StaticResource ControlStrongFontWeight}"
+                                            Text="{Binding DragLabel, RelativeSource={RelativeSource TemplatedParent}}"
+                                            TextTrimming="CharacterEllipsis" />
+                                        <TextBlock
+                                            FontSize="{StaticResource SmallFontSize}"
+                                            Foreground="{StaticResource ControlSecondaryForegroundBrush}"
+                                            Text="{Binding DragSubLabel, RelativeSource={RelativeSource TemplatedParent}}"
+                                            TextTrimming="CharacterEllipsis" />
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </Canvas>
+                        <Border
+                            Width="310"
+                            MaxHeight="520"
+                            Margin="16"
+                            Padding="14"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            Background="{StaticResource OverlaySolidBackgroundBrush}"
+                            BorderBrush="{StaticResource ControlBorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="{StaticResource MediumCornerRadius}">
+                            <Grid
+                                RowDefinitions="Auto,Auto,*,Auto"
+                                RowSpacing="10">
+                                <Grid
+                                    Grid.Row="0"
+                                    ColumnDefinitions="Auto,*"
+                                    ColumnSpacing="8">
+                                    <fi:SymbolIcon
+                                        Grid.Column="0"
+                                        VerticalAlignment="Center"
+                                        FontSize="{StaticResource LargeFontSize}"
+                                        Foreground="{StaticResource ControlAccentForegroundBrush}"
+                                        Symbol="ArrowMove" />
+                                    <TextBlock
+                                        Grid.Column="1"
+                                        VerticalAlignment="Center"
+                                        FontSize="{StaticResource LargeFontSize}"
+                                        FontWeight="{StaticResource ControlStrongFontWeight}"
+                                        Text="{Translate {x:Static app:LanguageManager+Keys.InstanceWorkspacePage_DragDropDockTitle}}" />
+                                </Grid>
+                                <husk:Divider Grid.Row="1" />
+                                <ScrollViewer
+                                    Name="PART_TargetScrollViewer"
+                                    Grid.Row="2"
+                                    HorizontalScrollBarVisibility="Disabled"
+                                    VerticalScrollBarVisibility="Auto">
+                                    <ItemsControl
+                                        Name="PART_TargetItems"
+                                        ItemsSource="{Binding Targets, RelativeSource={RelativeSource TemplatedParent}}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <StackPanel Spacing="6" />
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate x:DataType="app:WorkspaceDragSurface+TargetItem">
+                                                <Panel>
+                                                    <Border
+                                                        Background="{StaticResource ControlTranslucentFullBackgroundBrush}"
+                                                        BorderBrush="{StaticResource ControlBorderBrush}"
+                                                        BorderThickness="1"
+                                                        CornerRadius="{StaticResource SmallCornerRadius}" />
+                                                    <Border
+                                                        IsVisible="{Binding IsHovered}"
+                                                        Background="{StaticResource ControlAccentTranslucentFullBackgroundBrush}"
+                                                        BorderBrush="{StaticResource ControlAccentInteractiveBorderBrush}"
+                                                        BorderThickness="1.5"
+                                                        CornerRadius="{StaticResource SmallCornerRadius}" />
+                                                    <Grid
+                                                        Margin="12,10"
+                                                        ColumnDefinitions="Auto,*"
+                                                        ColumnSpacing="10">
+                                                        <husk:SwitchContainer
+                                                            Grid.Column="0"
+                                                            VerticalAlignment="Center"
+                                                            TargetType="app:WorkspaceDragSurface+TargetTone"
+                                                            Value="{Binding Tone}">
+                                                            <husk:SwitchCase Value="Success">
+                                                                <fi:SymbolIcon
+                                                                    FontSize="{StaticResource LargeFontSize}"
+                                                                    Foreground="{StaticResource ControlSuccessForegroundBrush}"
+                                                                    Symbol="{Binding Icon}" />
+                                                            </husk:SwitchCase>
+                                                            <husk:SwitchCase Value="Warning">
+                                                                <fi:SymbolIcon
+                                                                    FontSize="{StaticResource LargeFontSize}"
+                                                                    Foreground="{StaticResource ControlWarningForegroundBrush}"
+                                                                    Symbol="{Binding Icon}" />
+                                                            </husk:SwitchCase>
+                                                            <husk:SwitchCase Value="Accent">
+                                                                <fi:SymbolIcon
+                                                                    FontSize="{StaticResource LargeFontSize}"
+                                                                    Foreground="{StaticResource ControlAccentForegroundBrush}"
+                                                                    Symbol="{Binding Icon}" />
+                                                            </husk:SwitchCase>
+                                                            <husk:SwitchCase Value="Neutral">
+                                                                <fi:SymbolIcon
+                                                                    FontSize="{StaticResource LargeFontSize}"
+                                                                    Foreground="{StaticResource ControlSecondaryForegroundBrush}"
+                                                                    Symbol="{Binding Icon}" />
+                                                            </husk:SwitchCase>
+                                                        </husk:SwitchContainer>
+                                                        <StackPanel
+                                                            Grid.Column="1"
+                                                            Spacing="2">
+                                                            <TextBlock
+                                                                FontWeight="{StaticResource ControlStrongFontWeight}"
+                                                                Text="{Binding Label}"
+                                                                TextTrimming="CharacterEllipsis" />
+                                                            <TextBlock
+                                                                FontSize="{StaticResource SmallFontSize}"
+                                                                Foreground="{StaticResource ControlSecondaryForegroundBrush}"
+                                                                Text="{Binding Subtitle}"
+                                                                TextTrimming="CharacterEllipsis" />
+                                                        </StackPanel>
+                                                    </Grid>
+                                                </Panel>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </ScrollViewer>
+                                <TextBlock
+                                    Grid.Row="3"
+                                    HorizontalAlignment="Center"
+                                    FontSize="{StaticResource SmallFontSize}"
+                                    Foreground="{StaticResource ControlSecondaryForegroundBrush}"
+                                    Text="{Translate {x:Static app:LanguageManager+Keys.InstanceWorkspacePage_DragDropCancelHint}}" />
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+</ResourceDictionary>

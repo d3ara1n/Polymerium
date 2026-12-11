@@ -15,6 +15,7 @@
         <ResourceInclude Source="/Controls/InstanceCard.axaml" />
         <ResourceInclude Source="/Controls/InstancePackageButton.axaml" />
         <ResourceInclude Source="/Controls/InstanceSetupDragSurface.axaml" />
+        <ResourceInclude Source="/Controls/WorkspaceDragSurface.axaml" />
         <ResourceInclude Source="/Controls/RecipeItemButton.axaml" />
         <ResourceInclude Source="/Controls/EmptyContainer.axaml" />
         <ResourceInclude Source="/Controls/ExhibitModpackButton.axaml" />

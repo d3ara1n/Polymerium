@@ -1,10 +1,11 @@
-using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using Huskui.Avalonia.Mvvm.Activation;
 using Polymerium.Avalonia.Facilities;
 using Polymerium.Avalonia.Models;
+using Polymerium.Avalonia.Utilities;
 
 namespace Polymerium.Avalonia.ModalModels;
 
@@ -16,28 +17,49 @@ public partial class WorkspaceDiffModalModel(IViewContext<WorkspaceChangeModel> 
 
     #endregion
 
+    #region Reactive
+
+    [ObservableProperty]
+    public partial WorkspacePreviewResult? Preview { get; private set; }
+
+    [ObservableProperty]
+    public partial bool IsLoading { get; private set; }
+
+    #endregion
+
     #region Overrides
 
-    public override async Task InitializeAsync(CancellationToken cancellationToken)
+    protected override async Task OnInitializeAsync(CancellationToken token) =>
+        await LoadPreviewAsync(false, token);
+
+    protected override Task OnDeinitializeAsync()
     {
-        await base.InitializeAsync(cancellationToken);
-
-        LiveText = File.Exists(Model.LivePath) ? await File.ReadAllTextAsync(Model.LivePath, cancellationToken) : null;
-
-        ImportText = File.Exists(Model.ImportPath)
-                         ? await File.ReadAllTextAsync(Model.ImportPath, cancellationToken)
-                         : null;
+        Preview?.Dispose();
+        Preview = null;
+        return Task.CompletedTask;
     }
 
     #endregion
 
-    #region Reactive
+    #region Commands
 
-    [ObservableProperty]
-    public partial string? ImportText { get; private set; }
-
-    [ObservableProperty]
-    public partial string? LiveText { get; private set; }
+    [RelayCommand]
+    private Task ForceLoadAsync() => LoadPreviewAsync(true, CancellationToken.None);
 
     #endregion
+
+    private async Task LoadPreviewAsync(bool forceLargeText, CancellationToken token)
+    {
+        IsLoading = true;
+        try
+        {
+            var result = await WorkspacePreviewHelper.LoadDiffAsync(Model.LivePath, Model.ImportPath, forceLargeText, token);
+            Preview?.Dispose();
+            Preview = result;
+        }
+        finally
+        {
+            IsLoading = false;
+        }
+    }
 }

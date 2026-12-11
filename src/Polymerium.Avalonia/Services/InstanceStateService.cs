@@ -32,8 +32,7 @@ public class InstanceStateService(
     PersistenceService persistenceService,
     DeploymentPlanner deploymentPlanner,
     DeploymentDiffer deploymentDiffer,
-    SourceProjectionPlanner sourceProjectionPlanner,
-    ProjectionArbitrator projectionArbitrator) : ILifetimeService
+    WorkspaceService workspaceService) : ILifetimeService
 {
     #region Nested type: StateBase
 
@@ -70,6 +69,8 @@ public class InstanceStateService(
     public sealed class ChangeState : StateBase
     {
         public IReadOnlyList<Change> Entries { get; init; } = [];
+        public IReadOnlyList<Change> IgnoredEntries { get; init; } = [];
+        public int VerifiedSuspectCount { get; init; }
 
         public sealed class Change
         {
@@ -79,8 +80,12 @@ public class InstanceStateService(
             public required string ImportPath { get; init; }
             public required string FileType { get; init; }
             public required long FileSize { get; init; }
+            public required long ImportFileSize { get; init; }
             public required DateTime FileLastModified { get; init; }
+            public required DateTime ImportLastModified { get; init; }
             public required WorkspaceChangeKind Kind { get; init; }
+            public required bool IsIgnored { get; init; }
+            public string? MatchedIgnorePattern { get; init; }
         }
     }
 
@@ -462,72 +467,37 @@ public class InstanceStateService(
 
     private ChangeState ProbeChanges(string key, CancellationToken token)
     {
-        var buildDirectory = PathDef.Default.DirectoryOfBuild(key);
-        var importDirectory = PathDef.Default.DirectoryOfImport(key);
-        var entries = new List<ChangeState.Change>();
-        var sourceProjections = sourceProjectionPlanner.CreateTarget(key, token);
-        var relativePaths = sourceProjections
-            .Where(x => x.Kind == DeploymentTarget.ProjectionKind.Import)
-            .Select(x => ProjectionManifestHelper.ToStoredPath(buildDirectory, x.Target))
-            .ToHashSet(FileHelper.PathComparer);
-        if (ProjectionManifestHelper.HasImportManifest(key))
+        var result = workspaceService.ScanChanges(key, token);
+        return new()
         {
-            foreach (var relative in ProjectionManifestHelper.ReadImport(key).Files)
-            {
-                var livePath = ProjectionManifestHelper.ResolveStoredPath(buildDirectory, relative);
-                var importPath = DeploymentFileHelper.ProjectionPath(importDirectory, relative.Replace('/', Path.DirectorySeparatorChar));
-                var candidate = new DeploymentTarget.Projection(
-                    importPath, livePath, DeploymentTarget.ProjectionKind.Import, false, null, null);
-                if (!projectionArbitrator.IsShadowed(candidate, sourceProjections)) relativePaths.Add(relative);
-            }
-        }
-        foreach (var relative in relativePaths.OrderBy(x => x, FileHelper.PathComparer))
-        {
-            if (token.IsCancellationRequested) break;
-            var livePath = ProjectionManifestHelper.ResolveStoredPath(buildDirectory, relative);
-            var importPath = DeploymentFileHelper.ProjectionPath(importDirectory, relative.Replace('/', Path.DirectorySeparatorChar));
-
-            // 符号链接是部署投影，不是工作副本，不参与比对。
-            if (!File.Exists(livePath) || DeploymentFileHelper.HasLinkAtOrAbove(livePath, buildDirectory)) continue;
-
-            var kind = Diff(livePath, importPath);
-            if (kind == WorkspaceChangeKind.Same) continue;
-
-            var live = new FileInfo(livePath);
-            entries.Add(new()
-            {
-                RelativePath = relative.Replace('/', Path.DirectorySeparatorChar),
-                FileName = live.Name,
-                LivePath = livePath,
-                ImportPath = importPath,
-                FileType = Path.GetExtension(livePath).TrimStart('.'),
-                FileSize = live.Length,
-                FileLastModified = live.LastWriteTime,
-                Kind = kind
-            });
-        }
-
-        return new() { Entries = entries };
+            Entries = [.. result.Active.Select(MapChange)],
+            IgnoredEntries = [.. result.Ignored.Select(MapChange)],
+            VerifiedSuspectCount = result.VerifiedSuspectCount
+        };
     }
 
-    private static WorkspaceChangeKind Diff(string live, string import)
-    {
-        // 用 mtime 而非哈希——工作副本由 import 复制到 build，atime/ctime/mtime 全相同。
-        if (!File.Exists(import))
+    private static ChangeState.Change MapChange(WorkspaceService.ChangeEntry entry) =>
+        new()
         {
-            return WorkspaceChangeKind.Deleted;
-        }
-
-        var liveTime = File.GetLastWriteTimeUtc(live);
-        var importTime = File.GetLastWriteTimeUtc(import);
-
-        if (liveTime > importTime)
-        {
-            return WorkspaceChangeKind.Updated;
-        }
-
-        return liveTime < importTime ? WorkspaceChangeKind.Outdated : WorkspaceChangeKind.Same;
-    }
+            RelativePath = entry.RelativePath,
+            FileName = entry.FileName,
+            LivePath = entry.LivePath,
+            ImportPath = entry.ImportPath,
+            FileType = entry.FileType,
+            FileSize = entry.LiveSize,
+            ImportFileSize = entry.ImportSize,
+            FileLastModified = entry.LiveLastModified,
+            ImportLastModified = entry.ImportLastModified,
+            Kind = entry.Kind switch
+            {
+                WorkspaceService.ChangeKind.Updated => WorkspaceChangeKind.Updated,
+                WorkspaceService.ChangeKind.Outdated => WorkspaceChangeKind.Outdated,
+                WorkspaceService.ChangeKind.Deleted => WorkspaceChangeKind.Deleted,
+                _ => WorkspaceChangeKind.Same
+            },
+            IsIgnored = entry.IsIgnored,
+            MatchedIgnorePattern = entry.MatchedIgnorePattern
+        };
 
     #endregion
 

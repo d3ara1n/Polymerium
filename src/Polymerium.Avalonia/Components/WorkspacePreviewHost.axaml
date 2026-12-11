@@ -1,0 +1,583 @@
+<UserControl
+    x:Class="Polymerium.Avalonia.Components.WorkspacePreviewHost"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:app="https://github.com/d3ara1n/Polymerium"
+    xmlns:fi="clr-namespace:FluentIcons.Avalonia;assembly=FluentIcons.Avalonia"
+    xmlns:husk="https://github.com/d3ara1n/Huskui.Avalonia"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    d:DesignHeight="420"
+    d:DesignWidth="600"
+    mc:Ignorable="d">
+    <husk:BusyContainer
+        IsBusy="{Binding IsLoading, RelativeSource={RelativeSource AncestorType=app:WorkspacePreviewHost}}"
+        CornerRadius="{StaticResource MediumCornerRadius}">
+        <ContentControl Content="{Binding Preview, RelativeSource={RelativeSource AncestorType=app:WorkspacePreviewHost}}">
+            <ContentControl.DataTemplates>
+                <!--  Text Diff  -->
+                <DataTemplate x:DataType="app:WorkspacePreviewResult+TextDiff">
+                    <Grid
+                        RowDefinitions="Auto,*"
+                        RowSpacing="8">
+                        <Grid
+                            Grid.Row="0"
+                            ColumnDefinitions="*,Auto,*"
+                            ColumnSpacing="12">
+                            <DockPanel Grid.Column="0">
+                                <TextBlock
+                                    DockPanel.Dock="Right"
+                                    VerticalAlignment="Center"
+                                    FontSize="{StaticResource SmallFontSize}"
+                                    Foreground="{StaticResource ControlSecondaryForegroundBrush}">
+                                    <Run Text="{Binding #InlineDiffView.LeftLineCount}" />
+                                    <Run Text="/" />
+                                    <Run Text="{Binding #InlineDiffView.TotalLineCount}" />
+                                    <Run Text="{Translate {x:Static app:LanguageManager+Keys.WorkspaceDiffModal_LineCountSuffix}}" />
+                                </TextBlock>
+                                <husk:Tag
+                                    Classes="Small Primary"
+                                    Content="{Translate {x:Static app:LanguageManager+Keys.WorkspaceDiffModal_LiveTagText}}" />
+                            </DockPanel>
+                            <husk:SwitchContainer
+                                Grid.Column="1"
+                                VerticalAlignment="Center"
+                                TargetType="x:Boolean">
+                                <husk:SwitchContainer.Value>
+                                    <MultiBinding Converter="{x:Static BoolConverters.Or}">
+                                        <Binding
+                                            ElementName="InlineDiffView"
+                                            Path="LeftHasDifference" />
+                                        <Binding
+                                            ElementName="InlineDiffView"
+                                            Path="RightHasDifference" />
+                                    </MultiBinding>
+                                </husk:SwitchContainer.Value>
+                                <husk:SwitchCase Value="{x:True}">
+                                    <husk:Tag
+                                        Classes="Small Warning"
+                                        Content="{Translate {x:Static app:LanguageManager+Keys.WorkspaceDiffModal_DifferentTitle}}" />
+                                </husk:SwitchCase>
+                                <husk:SwitchCase Value="{x:False}">
+                                    <husk:Tag
+                                        Classes="Small Success"
+                                        Content="{Translate {x:Static app:LanguageManager+Keys.WorkspaceDiffModal_IdenticalTitle}}" />
+                                </husk:SwitchCase>
+                            </husk:SwitchContainer>
+                            <DockPanel Grid.Column="2">
+                                <TextBlock
+                                    DockPanel.Dock="Right"
+                                    VerticalAlignment="Center"
+                                    FontSize="{StaticResource SmallFontSize}"
+                                    Foreground="{StaticResource ControlSecondaryForegroundBrush}">
+                                    <Run Text="{Binding #InlineDiffView.RightLineCount}" />
+                                    <Run Text="/" />
+                                    <Run Text="{Binding #InlineDiffView.TotalLineCount}" />
+                                    <Run Text="{Translate {x:Static app:LanguageManager+Keys.WorkspaceDiffModal_LineCountSuffix}}" />
+                                </TextBlock>
+                                <husk:Tag
+                                    Classes="Small"
+                                    Content="{Translate {x:Static app:LanguageManager+Keys.WorkspaceDiffModal_ImportTagText}}" />
+                            </DockPanel>
+                        </Grid>
+                        <Border
+                            Grid.Row="1"
+                            BorderBrush="{StaticResource ControlBorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="{StaticResource SmallCornerRadius}"
+                            ClipToBounds="True">
+                            <husk:DiffView
+                                x:Name="InlineDiffView"
+                                FontFamily="{DynamicResource CodeFontFamily}"
+                                LeftText="{Binding LiveText}"
+                                RightText="{Binding ImportText}" />
+                        </Border>
+                    </Grid>
+                </DataTemplate>
+
+                <!--  Single Text File Preview  -->
+                <DataTemplate x:DataType="app:WorkspacePreviewResult+TextSingle">
+                    <Border
+                        BorderBrush="{StaticResource ControlBorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="{StaticResource SmallCornerRadius}"
+                        ClipToBounds="True">
+                        <husk:CodeViewer
+                            Code="{Binding Text}"
+                            FontFamily="{DynamicResource CodeFontFamily}"
+                            IsCopyButtonVisible="True"
+                            IsLineNumbersVisible="True"
+                            Language="{Binding Language}" />
+                    </Border>
+                </DataTemplate>
+
+                <!--  Image Comparison  -->
+                <DataTemplate x:DataType="app:WorkspacePreviewResult+ImageComparison">
+                    <UniformGrid
+                        Rows="1">
+                        <Border
+                            Margin="0,0,6,0"
+                            Padding="12"
+                            Background="{StaticResource ControlTranslucentHalfBackgroundBrush}"
+                            BorderBrush="{StaticResource ControlBorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="{StaticResource MediumCornerRadius}">
+                            <Grid
+                                RowDefinitions="Auto,*,Auto"
+                                RowSpacing="10">
+                                <DockPanel Grid.Row="0">
+                                    <TextBlock
+                                        DockPanel.Dock="Right"
+                                        VerticalAlignment="Center"
+                                        FontSize="{StaticResource SmallFontSize}"
+                                        Foreground="{StaticResource ControlSecondaryForegroundBrush}"
+                                        Text="{Binding LiveSize, Converter={x:Static app:HumanizerConverters.ByteSize}}" />
+                                    <husk:Tag
+                                        Classes="Small Primary"
+                                        Content="{Translate {x:Static app:LanguageManager+Keys.WorkspaceDiffModal_LiveTagText}}" />
+                                </DockPanel>
+                                <Border
+                                    Grid.Row="1"
+                                    Padding="12"
+                                    Background="{StaticResource OverlaySolidBackgroundBrush}"
+                                    CornerRadius="{StaticResource SmallCornerRadius}">
+                                    <Panel>
+                                        <Image
+                                            IsVisible="{Binding LiveImage, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                            RenderOptions.BitmapInterpolationMode="None"
+                                            Source="{Binding LiveImage}"
+                                            Stretch="Uniform" />
+                                        <TextBlock
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"
+                                            IsVisible="{Binding LiveImage, Converter={x:Static ObjectConverters.IsNull}}"
+                                            Foreground="{StaticResource ControlSecondaryForegroundBrush}"
+                                            Text="{Translate {x:Static app:LanguageManager+Keys.InstanceWorkspacePage_PreviewMissingSideText}}" />
+                                    </Panel>
+                                </Border>
+                                <TextBlock
+                                    Grid.Row="2"
+                                    HorizontalAlignment="Center"
+                                    IsVisible="{Binding LiveImage, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                    FontSize="{StaticResource SmallFontSize}"
+                                    Foreground="{StaticResource ControlSecondaryForegroundBrush}">
+                                    <Run Text="{Binding LiveWidth}" />
+                                    <Run Text="×" />
+                                    <Run Text="{Binding LiveHeight}" />
+                                    <Run Text="px" />
+                                </TextBlock>
+                            </Grid>
+                        </Border>
+
+                        <Border
+                            Margin="6,0,0,0"
+                            Padding="12"
+                            IsVisible="{Binding ImportImage, Converter={x:Static ObjectConverters.IsNotNull}}"
+                            Background="{StaticResource ControlTranslucentHalfBackgroundBrush}"
+                            BorderBrush="{StaticResource ControlBorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="{StaticResource MediumCornerRadius}">
+                            <Grid
+                                RowDefinitions="Auto,*,Auto"
+                                RowSpacing="10">
+                                <DockPanel Grid.Row="0">
+                                    <TextBlock
+                                        DockPanel.Dock="Right"
+                                        VerticalAlignment="Center"
+                                        FontSize="{StaticResource SmallFontSize}"
+                                        Foreground="{StaticResource ControlSecondaryForegroundBrush}"
+                                        Text="{Binding ImportSize, Converter={x:Static app:HumanizerConverters.ByteSize}}" />
+                                    <husk:Tag
+                                        Classes="Small"
+                                        Content="{Translate {x:Static app:LanguageManager+Keys.WorkspaceDiffModal_ImportTagText}}" />
+                                </DockPanel>
+                                <Border
+                                    Grid.Row="1"
+                                    Padding="12"
+                                    Background="{StaticResource OverlaySolidBackgroundBrush}"
+                                    CornerRadius="{StaticResource SmallCornerRadius}">
+                                    <Image
+                                        RenderOptions.BitmapInterpolationMode="None"
+                                        Source="{Binding ImportImage}"
+                                        Stretch="Uniform" />
+                                </Border>
+                                <TextBlock
+                                    Grid.Row="2"
+                                    HorizontalAlignment="Center"
+                                    FontSize="{StaticResource SmallFontSize}"
+                                    Foreground="{StaticResource ControlSecondaryForegroundBrush}">
+                                    <Run Text="{Binding ImportWidth}" />
+                                    <Run Text="×" />
+                                    <Run Text="{Binding ImportHeight}" />
+                                    <Run Text="px" />
+                                </TextBlock>
+                            </Grid>
+                        </Border>
+                    </UniformGrid>
+                </DataTemplate>
+
+                <!--  Archive Diff  -->
+                <DataTemplate x:DataType="app:WorkspacePreviewResult+ArchiveDiff">
+                    <Grid
+                        RowDefinitions="Auto,*"
+                        RowSpacing="10">
+                        <Border
+                            Grid.Row="0"
+                            Padding="12,10"
+                            Background="{StaticResource ControlTranslucentHalfBackgroundBrush}"
+                            BorderBrush="{StaticResource ControlBorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="{StaticResource SmallCornerRadius}">
+                            <Grid
+                                ColumnDefinitions="*,Auto"
+                                ColumnSpacing="12">
+                                <WrapPanel
+                                    Grid.Column="0"
+                                    ItemSpacing="8"
+                                    LineSpacing="6">
+                                    <husk:Tag Classes="Small Success">
+                                        <StackPanel
+                                            Orientation="Horizontal"
+                                            Spacing="4">
+                                            <TextBlock Text="+" />
+                                            <TextBlock Text="{Binding AddedCount}" />
+                                            <TextBlock Text="{Translate {x:Static app:LanguageManager+Keys.InstanceWorkspacePage_ArchiveAddedLabel}}" />
+                                        </StackPanel>
+                                    </husk:Tag>
+                                    <husk:Tag Classes="Small Warning">
+                                        <StackPanel
+                                            Orientation="Horizontal"
+                                            Spacing="4">
+                                            <TextBlock Text="~" />
+                                            <TextBlock Text="{Binding ModifiedCount}" />
+                                            <TextBlock Text="{Translate {x:Static app:LanguageManager+Keys.InstanceWorkspacePage_ArchiveModifiedLabel}}" />
+                                        </StackPanel>
+                                    </husk:Tag>
+                                    <husk:Tag Classes="Small Danger">
+                                        <StackPanel
+                                            Orientation="Horizontal"
+                                            Spacing="4">
+                                            <TextBlock Text="-" />
+                                            <TextBlock Text="{Binding RemovedCount}" />
+                                            <TextBlock Text="{Translate {x:Static app:LanguageManager+Keys.InstanceWorkspacePage_ArchiveRemovedLabel}}" />
+                                        </StackPanel>
+                                    </husk:Tag>
+                                    <husk:Tag Classes="Small">
+                                        <StackPanel
+                                            Orientation="Horizontal"
+                                            Spacing="4">
+                                            <TextBlock Text="{Binding UnchangedCount}" />
+                                            <TextBlock Text="{Translate {x:Static app:LanguageManager+Keys.InstanceWorkspacePage_ArchiveUnchangedLabel}}" />
+                                        </StackPanel>
+                                    </husk:Tag>
+                                </WrapPanel>
+                                <StackPanel
+                                    Grid.Column="1"
+                                    VerticalAlignment="Center"
+                                    Orientation="Horizontal"
+                                    Spacing="6">
+                                    <TextBlock
+                                        FontSize="{StaticResource SmallFontSize}"
+                                        Foreground="{StaticResource ControlSecondaryForegroundBrush}"
+                                        Text="{Binding LiveSize, Converter={x:Static app:HumanizerConverters.ByteSize}}" />
+                                    <TextBlock
+                                        IsVisible="{Binding ImportSize, Converter={x:Static husk:NumberConverters.IsNonZero}}"
+                                        FontSize="{StaticResource SmallFontSize}"
+                                        Foreground="{StaticResource ControlSecondaryForegroundBrush}"
+                                        Text="↔" />
+                                    <TextBlock
+                                        IsVisible="{Binding ImportSize, Converter={x:Static husk:NumberConverters.IsNonZero}}"
+                                        FontSize="{StaticResource SmallFontSize}"
+                                        Foreground="{StaticResource ControlSecondaryForegroundBrush}"
+                                        Text="{Binding ImportSize, Converter={x:Static app:HumanizerConverters.ByteSize}}" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                        <Border
+                            Grid.Row="1"
+                            BorderBrush="{StaticResource ControlBorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="{StaticResource SmallCornerRadius}"
+                            ClipToBounds="True">
+                            <app:EmptyContainer IsEmpty="{Binding Entries.Count, Converter={x:Static husk:NumberConverters.IsZero}}">
+                                <ScrollViewer>
+                                    <ItemsControl
+                                        Margin="8"
+                                        ItemsSource="{Binding Entries}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <VirtualizingStackPanel />
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate x:DataType="app:WorkspacePreviewResult+ArchiveDiffEntry">
+                                                <Border
+                                                    Padding="8,5"
+                                                    CornerRadius="{StaticResource ExtraSmallCornerRadius}">
+                                                    <Grid
+                                                        ColumnDefinitions="Auto,*,Auto"
+                                                        ColumnSpacing="10">
+                                                        <husk:SwitchContainer
+                                                            Grid.Column="0"
+                                                            TargetType="app:WorkspacePreviewResult+ArchiveEntryChangeKind"
+                                                            Value="{Binding Kind}">
+                                                            <husk:SwitchCase Value="Added">
+                                                                <TextBlock
+                                                                    Width="16"
+                                                                    FontFamily="{DynamicResource CodeFontFamily}"
+                                                                    FontWeight="{StaticResource ControlStrongFontWeight}"
+                                                                    Foreground="{StaticResource ControlSuccessForegroundBrush}"
+                                                                    Text="+" />
+                                                            </husk:SwitchCase>
+                                                            <husk:SwitchCase Value="Modified">
+                                                                <TextBlock
+                                                                    Width="16"
+                                                                    FontFamily="{DynamicResource CodeFontFamily}"
+                                                                    FontWeight="{StaticResource ControlStrongFontWeight}"
+                                                                    Foreground="{StaticResource ControlWarningForegroundBrush}"
+                                                                    Text="~" />
+                                                            </husk:SwitchCase>
+                                                            <husk:SwitchCase Value="Removed">
+                                                                <TextBlock
+                                                                    Width="16"
+                                                                    FontFamily="{DynamicResource CodeFontFamily}"
+                                                                    FontWeight="{StaticResource ControlStrongFontWeight}"
+                                                                    Foreground="{StaticResource ControlDangerForegroundBrush}"
+                                                                    Text="-" />
+                                                            </husk:SwitchCase>
+                                                            <husk:SwitchCase Value="Unchanged">
+                                                                <TextBlock
+                                                                    Width="16"
+                                                                    FontFamily="{DynamicResource CodeFontFamily}"
+                                                                    Foreground="{StaticResource ControlSecondaryForegroundBrush}"
+                                                                    Text="·" />
+                                                            </husk:SwitchCase>
+                                                        </husk:SwitchContainer>
+                                                        <TextBlock
+                                                            Grid.Column="1"
+                                                            FontFamily="{DynamicResource CodeFontFamily}"
+                                                            FontSize="{StaticResource SmallFontSize}"
+                                                            Text="{Binding Path}"
+                                                            TextTrimming="CharacterEllipsis" />
+                                                        <TextBlock
+                                                            Grid.Column="2"
+                                                            FontSize="{StaticResource SmallFontSize}"
+                                                            Foreground="{StaticResource ControlSecondaryForegroundBrush}"
+                                                            Text="{Binding LiveSize, Converter={x:Static app:HumanizerConverters.ByteSize}}" />
+                                                    </Grid>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </ScrollViewer>
+                            </app:EmptyContainer>
+                        </Border>
+                    </Grid>
+                </DataTemplate>
+
+                <!--  Large File Guard  -->
+                <DataTemplate x:DataType="app:WorkspacePreviewResult+LargeFile">
+                    <Border
+                        Padding="24"
+                        Background="{StaticResource ControlTranslucentHalfBackgroundBrush}"
+                        BorderBrush="{StaticResource ControlBorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="{StaticResource MediumCornerRadius}">
+                        <StackPanel
+                            MaxWidth="420"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Spacing="12">
+                            <fi:SymbolIcon
+                                HorizontalAlignment="Center"
+                                FontSize="36"
+                                Foreground="{StaticResource ControlWarningForegroundBrush}"
+                                Symbol="DocumentText" />
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                FontSize="{StaticResource LargeFontSize}"
+                                FontWeight="{StaticResource ControlStrongFontWeight}"
+                                Text="{Translate {x:Static app:LanguageManager+Keys.InstanceWorkspacePage_LargeFilePreviewTitle}}" />
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                Foreground="{StaticResource ControlSecondaryForegroundBrush}"
+                                Text="{Translate {x:Static app:LanguageManager+Keys.InstanceWorkspacePage_LargeFilePreviewPrompt}}"
+                                TextAlignment="Center"
+                                TextWrapping="Wrap" />
+                            <StackPanel
+                                HorizontalAlignment="Center"
+                                Orientation="Horizontal"
+                                Spacing="16">
+                                <TextBlock Foreground="{StaticResource ControlSecondaryForegroundBrush}">
+                                    <Run Text="{Translate {x:Static app:LanguageManager+Keys.WorkspaceDiffModal_LiveTagText}}" />
+                                    <Run Text=": " />
+                                    <Run Text="{Binding LiveSize, Converter={x:Static app:HumanizerConverters.ByteSize}}" />
+                                </TextBlock>
+                                <TextBlock
+                                    IsVisible="{Binding ImportSize, Converter={x:Static husk:NumberConverters.IsNonZero}}"
+                                    Foreground="{StaticResource ControlSecondaryForegroundBrush}">
+                                    <Run Text="{Translate {x:Static app:LanguageManager+Keys.WorkspaceDiffModal_ImportTagText}}" />
+                                    <Run Text=": " />
+                                    <Run Text="{Binding ImportSize, Converter={x:Static app:HumanizerConverters.ByteSize}}" />
+                                </TextBlock>
+                            </StackPanel>
+                            <StackPanel
+                                HorizontalAlignment="Center"
+                                Orientation="Horizontal"
+                                Spacing="8">
+                                <Button
+                                    Classes="Primary"
+                                    IsVisible="{Binding ForceLoadCommand, RelativeSource={RelativeSource AncestorType=app:WorkspacePreviewHost}, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                    Command="{Binding ForceLoadCommand, RelativeSource={RelativeSource AncestorType=app:WorkspacePreviewHost}}">
+                                    <husk:IconLabel
+                                        Icon="SplitVertical"
+                                        Text="{Translate {x:Static app:LanguageManager+Keys.InstanceWorkspacePage_ForceLoadPreviewButtonText}}" />
+                                </Button>
+                                <Button
+                                    IsVisible="{Binding LivePath, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                    Command="{x:Static app:InternalCommands.OpenFileCommand}"
+                                    CommandParameter="{Binding LivePath}">
+                                    <husk:IconLabel
+                                        Icon="Open"
+                                        Text="{Translate {x:Static app:LanguageManager+Keys.InstanceWorkspacePage_OpenExternallyButtonText}}" />
+                                </Button>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+
+                <!--  Binary Summary  -->
+                <DataTemplate x:DataType="app:WorkspacePreviewResult+BinarySummary">
+                    <Border
+                        Padding="24"
+                        Background="{StaticResource ControlTranslucentHalfBackgroundBrush}"
+                        BorderBrush="{StaticResource ControlBorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="{StaticResource MediumCornerRadius}">
+                        <StackPanel
+                            MaxWidth="460"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Spacing="14">
+                            <fi:SymbolIcon
+                                HorizontalAlignment="Center"
+                                FontSize="36"
+                                Foreground="{StaticResource ControlSecondaryForegroundBrush}"
+                                Symbol="FolderZip" />
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                FontSize="{StaticResource LargeFontSize}"
+                                FontWeight="{StaticResource ControlStrongFontWeight}"
+                                Text="{Translate {x:Static app:LanguageManager+Keys.InstanceWorkspacePage_BinaryPreviewTitle}}" />
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                Foreground="{StaticResource ControlSecondaryForegroundBrush}"
+                                Text="{Translate {x:Static app:LanguageManager+Keys.InstanceWorkspacePage_BinaryPreviewPrompt}}"
+                                TextAlignment="Center"
+                                TextWrapping="Wrap" />
+                            <Grid
+                                ColumnDefinitions="*,*"
+                                ColumnSpacing="12">
+                                <Border
+                                    Grid.Column="0"
+                                    Padding="12"
+                                    Background="{StaticResource OverlaySolidBackgroundBrush}"
+                                    CornerRadius="{StaticResource SmallCornerRadius}">
+                                    <StackPanel Spacing="6">
+                                        <husk:Tag
+                                            Classes="Small Primary"
+                                            Content="{Translate {x:Static app:LanguageManager+Keys.WorkspaceDiffModal_LiveTagText}}" />
+                                        <TextBlock
+                                            FontWeight="{StaticResource ControlStrongFontWeight}"
+                                            Text="{Binding LiveSize, Converter={x:Static app:HumanizerConverters.ByteSize}}" />
+                                        <TextBlock
+                                            IsVisible="{Binding LiveHashPrefix, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                                            FontFamily="{DynamicResource CodeFontFamily}"
+                                            FontSize="{StaticResource SmallFontSize}"
+                                            Foreground="{StaticResource ControlSecondaryForegroundBrush}">
+                                            <Run Text="sha256:" />
+                                            <Run Text="{Binding LiveHashPrefix}" />
+                                        </TextBlock>
+                                    </StackPanel>
+                                </Border>
+                                <Border
+                                    Grid.Column="1"
+                                    Padding="12"
+                                    Background="{StaticResource OverlaySolidBackgroundBrush}"
+                                    CornerRadius="{StaticResource SmallCornerRadius}">
+                                    <StackPanel Spacing="6">
+                                        <husk:Tag
+                                            Classes="Small"
+                                            Content="{Translate {x:Static app:LanguageManager+Keys.WorkspaceDiffModal_ImportTagText}}" />
+                                        <TextBlock
+                                            IsVisible="{Binding ImportPath, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                            FontWeight="{StaticResource ControlStrongFontWeight}"
+                                            Text="{Binding ImportSize, Converter={x:Static app:HumanizerConverters.ByteSize}}" />
+                                        <TextBlock
+                                            IsVisible="{Binding ImportPath, Converter={x:Static ObjectConverters.IsNull}}"
+                                            Foreground="{StaticResource ControlSecondaryForegroundBrush}"
+                                            Text="{Translate {x:Static app:LanguageManager+Keys.InstanceWorkspacePage_PreviewMissingSideText}}" />
+                                        <TextBlock
+                                            IsVisible="{Binding ImportHashPrefix, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                                            FontFamily="{DynamicResource CodeFontFamily}"
+                                            FontSize="{StaticResource SmallFontSize}"
+                                            Foreground="{StaticResource ControlSecondaryForegroundBrush}">
+                                            <Run Text="sha256:" />
+                                            <Run Text="{Binding ImportHashPrefix}" />
+                                        </TextBlock>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                            <StackPanel
+                                HorizontalAlignment="Center"
+                                Orientation="Horizontal"
+                                Spacing="8">
+                                <Button
+                                    IsVisible="{Binding LivePath, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                    Command="{x:Static app:InternalCommands.OpenFileCommand}"
+                                    CommandParameter="{Binding LivePath}">
+                                    <husk:IconLabel
+                                        Icon="Open"
+                                        Text="{Translate {x:Static app:LanguageManager+Keys.InstanceWorkspacePage_OpenExternallyButtonText}}" />
+                                </Button>
+                                <Button
+                                    IsVisible="{Binding LivePath, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                    Command="{x:Static app:InternalCommands.OpenFolderCommand}"
+                                    CommandParameter="{Binding LivePath}">
+                                    <husk:IconLabel
+                                        Icon="FolderOpen"
+                                        Text="{Translate {x:Static app:LanguageManager+Keys.InstanceWorkspacePage_OpenLocationButtonText}}" />
+                                </Button>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+
+                <!--  Error  -->
+                <DataTemplate x:DataType="app:WorkspacePreviewResult+Error">
+                    <Border
+                        Padding="24"
+                        Background="{StaticResource ControlDangerTranslucentHalfBackgroundBrush}"
+                        BorderBrush="{StaticResource ControlDangerBorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="{StaticResource MediumCornerRadius}">
+                        <StackPanel
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Spacing="8">
+                            <fi:SymbolIcon
+                                HorizontalAlignment="Center"
+                                FontSize="28"
+                                Foreground="{StaticResource ControlDangerForegroundBrush}"
+                                Symbol="Warning" />
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                Text="{Binding Message}"
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </ContentControl.DataTemplates>
+        </ContentControl>
+    </husk:BusyContainer>
+</UserControl>
