@@ -53,7 +53,7 @@ public static class ServiceCollectionExtensions
             services.AddSingleton<GithubSource>(sp => new("https://github.com/d3ara1n/Polymerium",
                                                          null,
                                                          !string.IsNullOrEmpty(GitVersionInformation
-                                                             .PreReleaseTag),
+                                                             .PreReleaseLabel),
                                                          sp.GetRequiredService<IFileDownloader>()));
             services.AddSingleton<IUpdateSource, GithubSource>(sp => sp.GetRequiredService<GithubSource>());
             return services;

@@ -2,7 +2,6 @@ using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Net.Http;
@@ -16,7 +15,6 @@ using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using CsvHelper;
-using CsvHelper.Configuration;
 using DynamicData;
 using DynamicData.Binding;
 using Huskui.Avalonia.Models;
@@ -69,7 +67,8 @@ public partial class InstanceSetupPageModel(
 {
     #region Nested type: ExportedEntry
 
-    private record ExportedEntry(
+    [CsvRecord]
+    internal partial record ExportedEntry(
         string Pref,
         string? Label,
         string? Namespace,
@@ -1115,8 +1114,7 @@ public partial class InstanceSetupPageModel(
                 {
                     var importedEntries = new List<ExportedEntry>();
 
-                    using (var reader = new StreamReader(filePath))
-                    using (var csv = new CsvReader(reader, CultureInfo.InvariantCulture))
+                    await using (var csv = CsvReader.FromFile(filePath))
                     {
                         await foreach (var record in csv.GetRecordsAsync<ExportedEntry>())
                         {
@@ -1634,8 +1632,7 @@ public partial class InstanceSetupPageModel(
                         Directory.CreateDirectory(dir);
                     }
 
-                    using var writer = new StreamWriter(path);
-                    using var csv = new CsvWriter(writer, new CsvConfiguration(CultureInfo.InvariantCulture));
+                    using var csv = CsvWriter.ToFile(path);
                     csv.WriteRecords(output);
                 });
 

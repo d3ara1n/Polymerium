@@ -1,9 +1,11 @@
-mode: ContinuousDelivery
-branches:
-    main:
-        regex: ^main$
-        label: ''
-        increment: None
-        is-release-branch: true
-ignore:
-    sha: [ ]
+calculation:
+    mode: ContinuousDelivery
+    branches:
+        main:
+            regex: ^main$
+            label: ''
+            increment: None
+            is-release-branch: true
+    ignore:
+        sha: []
+output: {}

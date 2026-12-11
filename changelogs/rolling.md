@@ -22,7 +22,7 @@
 
 ### Changed
 
-- Update the desktop UI framework to Avalonia 12.2 with native frosted-glass blur for overlays and improved macOS acrylic appearance (Avalonia)
+- Update the desktop UI framework to Avalonia 12.2 with native frosted-glass blur for overlays and improved macOS acrylic appearance (Avalonia, Huskui.Avalonia)
 - Improve card grid and button row alignment across pages and dialogs so full rows fill evenly while trailing rows stay neatly aligned
 - Move the custom window title bar to a full-width top bar above the main content and sidebar, and adapt page borders and inner top corners to match sidebar placement
 - Rework the Workspace page into a unified review and layer-management workbench with multi-select batch actions, inline previews, ignore rules, and drag-and-drop support (#95)
