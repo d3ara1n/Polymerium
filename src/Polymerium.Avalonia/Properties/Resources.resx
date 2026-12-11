@@ -4981,4 +4981,46 @@ Affected entries: {0}
     <data name="MainWindow_NewInstanceButtonText" xml:space="preserve">
         <value>New Instance</value>
     </data>
+    <data name="CommandPaletteCategory_Instances" xml:space="preserve">
+        <value>Instances</value>
+    </data>
+    <data name="CommandPaletteCategory_Pages" xml:space="preserve">
+        <value>Pages</value>
+    </data>
+    <data name="CommandPaletteCategory_Recipes" xml:space="preserve">
+        <value>Recipes</value>
+    </data>
+    <data name="CommandPaletteCategory_Actions" xml:space="preserve">
+        <value>Actions</value>
+    </data>
+    <data name="CommandPaletteModal_SearchWatermark" xml:space="preserve">
+        <value>Search instances, pages, actions...</value>
+    </data>
+    <data name="CommandPaletteModal_EmptyTitle" xml:space="preserve">
+        <value>No matching results</value>
+    </data>
+    <data name="CommandPaletteModal_NavigateHint" xml:space="preserve">
+        <value>Navigate</value>
+    </data>
+    <data name="CommandPaletteModal_ExecuteHint" xml:space="preserve">
+        <value>Open</value>
+    </data>
+    <data name="CommandPaletteModal_CloseHint" xml:space="preserve">
+        <value>Close</value>
+    </data>
+    <data name="CommandPalette_OpenDataFolderTitle" xml:space="preserve">
+        <value>Open Data Folder</value>
+    </data>
+    <data name="CommandPalette_OpenDataFolderDangerNotificationTitle" xml:space="preserve">
+        <value>Failed to open data folder</value>
+    </data>
+    <data name="MainWindow_CommandPaletteButtonText" xml:space="preserve">
+        <value>Search...</value>
+    </data>
+    <data name="MainWindow_CommandPaletteToolTip" xml:space="preserve">
+        <value>Command Palette</value>
+    </data>
+    <data name="AppMenu_CommandPaletteText" xml:space="preserve">
+        <value>Command Palette</value>
+    </data>
 </root>

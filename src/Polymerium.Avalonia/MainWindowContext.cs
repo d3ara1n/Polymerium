@@ -38,6 +38,7 @@ public partial class MainWindowContext : ObservableObject
         PersistenceService persistenceService,
         InstanceService instanceService,
         OverlayService overlayService,
+        CommandPaletteService commandPaletteService,
         UpdateService updateService,
         ConfigurationService configurationService)
     {
@@ -47,6 +48,7 @@ public partial class MainWindowContext : ObservableObject
         _persistenceService = persistenceService;
         _instanceService = instanceService;
         _overlayService = overlayService;
+        _commandPaletteService = commandPaletteService;
         _updateService = updateService;
         _configurationService = configurationService;
         IsSidebarCollapsed = _configurationService.Value.ApplicationSidebarCollapsed;
@@ -131,6 +133,7 @@ public partial class MainWindowContext : ObservableObject
     private readonly PersistenceService _persistenceService;
     private readonly InstanceService _instanceService;
     private readonly OverlayService _overlayService;
+    private readonly CommandPaletteService _commandPaletteService;
     private readonly UpdateService _updateService;
     private readonly ProfileManager _profileManager;
     private readonly ConfigurationService _configurationService;
@@ -138,6 +141,8 @@ public partial class MainWindowContext : ObservableObject
     #endregion
 
     #region Reactive
+
+    public string CommandPaletteShortcutHint => OperatingSystem.IsMacOS() ? "⌘K" : "Ctrl+K";
 
     [ObservableProperty]
     public partial ReadOnlyObservableCollection<InstanceEntryModel> View { get; set; }
@@ -217,6 +222,12 @@ public partial class MainWindowContext : ObservableObject
 
     [RelayCommand]
     private void GotoSetup(string? key) => _instanceService.GotoSetup(key);
+
+    [RelayCommand]
+    private void OpenCommandPalette() => _commandPaletteService.Open();
+
+    [RelayCommand]
+    private void ToggleCommandPalette() => _commandPaletteService.Toggle();
 
     [RelayCommand]
     private void OpenNotificationSidebar() => _overlayService.PopSidebar<NotificationSidebar>();

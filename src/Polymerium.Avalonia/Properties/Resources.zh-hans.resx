@@ -4972,4 +4972,46 @@
     <data name="MainWindow_NewInstanceButtonText" xml:space="preserve">
         <value>新建实例</value>
     </data>
+    <data name="CommandPaletteCategory_Instances" xml:space="preserve">
+        <value>实例</value>
+    </data>
+    <data name="CommandPaletteCategory_Pages" xml:space="preserve">
+        <value>页面</value>
+    </data>
+    <data name="CommandPaletteCategory_Recipes" xml:space="preserve">
+        <value>清单</value>
+    </data>
+    <data name="CommandPaletteCategory_Actions" xml:space="preserve">
+        <value>操作</value>
+    </data>
+    <data name="CommandPaletteModal_SearchWatermark" xml:space="preserve">
+        <value>搜索实例、页面、操作…</value>
+    </data>
+    <data name="CommandPaletteModal_EmptyTitle" xml:space="preserve">
+        <value>未找到匹配结果</value>
+    </data>
+    <data name="CommandPaletteModal_NavigateHint" xml:space="preserve">
+        <value>选择</value>
+    </data>
+    <data name="CommandPaletteModal_ExecuteHint" xml:space="preserve">
+        <value>执行</value>
+    </data>
+    <data name="CommandPaletteModal_CloseHint" xml:space="preserve">
+        <value>关闭</value>
+    </data>
+    <data name="CommandPalette_OpenDataFolderTitle" xml:space="preserve">
+        <value>打开数据目录</value>
+    </data>
+    <data name="CommandPalette_OpenDataFolderDangerNotificationTitle" xml:space="preserve">
+        <value>无法打开数据目录</value>
+    </data>
+    <data name="MainWindow_CommandPaletteButtonText" xml:space="preserve">
+        <value>搜索…</value>
+    </data>
+    <data name="MainWindow_CommandPaletteToolTip" xml:space="preserve">
+        <value>命令面板</value>
+    </data>
+    <data name="AppMenu_CommandPaletteText" xml:space="preserve">
+        <value>命令面板</value>
+    </data>
 </root>

@@ -728,12 +728,12 @@ public partial class InstanceSetupPageModel(
              .Split(' ')
              .All(y => y switch
               {
-                  ['@', .. var a] => author.Contains(a, StringComparison.OrdinalIgnoreCase),
-                  ['#', .. var s] => summary.Contains(s, StringComparison.OrdinalIgnoreCase),
+                  ['@', .. var a] => PinyinSearchHelper.Matches(author, a),
+                  ['#', .. var s] => PinyinSearchHelper.Matches(summary, s),
                   ['!', .. var i] => pid.Contains(i, StringComparison.OrdinalIgnoreCase)
                                   || (version is InstancePackageVersionModel v
                                    && v.Id.Contains(i, StringComparison.OrdinalIgnoreCase)),
-                  _ => name.Contains(y, StringComparison.OrdinalIgnoreCase)
+                  _ => PinyinSearchHelper.Matches(name, y)
               }));
 
     private static Func<InstancePackageModel, bool> BuildTagFilter(ReadOnlyObservableCollection<string>? tags) =>

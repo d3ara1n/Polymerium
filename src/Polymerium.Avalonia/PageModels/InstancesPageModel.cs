@@ -313,9 +313,9 @@ public partial class InstancesPageModel(
     private static partial Regex DottedVersionRegex();
 
     private static Func<InstanceCardModel, bool> BuildTextFilter(string? filter) =>
-        string.IsNullOrEmpty(filter)
+        string.IsNullOrWhiteSpace(filter)
             ? _ => true
-            : x => x.Basic.Name.Contains(filter, StringComparison.OrdinalIgnoreCase);
+            : x => PinyinSearchHelper.Matches(x.Basic.Name, filter);
 
 
     #endregion

@@ -74,6 +74,10 @@
                             Header="{Translate {x:Static app:LanguageManager+Keys.AppMenu_StorageText}}" />
                         <NativeMenuItemSeparator />
                         <NativeMenuItem
+                            Command="{Binding ToggleCommandPaletteCommand}"
+                            Gesture="Cmd+K"
+                            Header="{Translate {x:Static app:LanguageManager+Keys.AppMenu_CommandPaletteText}}" />
+                        <NativeMenuItem
                             Command="{Binding ToggleSidebarCommand}"
                             Header="{Translate {x:Static app:LanguageManager+Keys.AppMenu_ToggleSidebarText}}" />
                         <NativeMenuItem
@@ -106,13 +110,15 @@
             x:Name="TitleBar"
             DockPanel.Dock="Top"
             IsVisible="{Binding $parent[app:MainWindow].IsTitleBarVisible, Mode=OneWay}"
-            ColumnDefinitions="*,Auto">
+            ColumnDefinitions="*,Auto,*">
             <Border
                 Grid.Column="0"
-                Grid.ColumnSpan="2"
+                Grid.ColumnSpan="3"
                 Background="Transparent"
                 WindowDecorationProperties.ElementRole="TitleBar" />
-            <StackPanel Grid.Column="1">
+            <StackPanel
+                Grid.Column="2"
+                HorizontalAlignment="Right">
                 <husk:ButtonGroup
                     IsVisible="{OnPlatform Default={x:True},
                                            macOS={x:False}}"
@@ -173,6 +179,7 @@
             </StackPanel>
             <StackPanel
                 Grid.Column="0"
+                HorizontalAlignment="Left"
                 VerticalAlignment="Center"
                 IsHitTestVisible="False"
                 Orientation="Horizontal"
@@ -198,6 +205,52 @@
                     FontSize="{StaticResource SmallFontSize}"
                     Text="{Binding $parent[Window].Title, Mode=OneWay}" />
             </StackPanel>
+            <Button
+                Grid.Column="1"
+                MinWidth="196"
+                MaxWidth="260"
+                Height="24"
+                Margin="8,3"
+                Padding="10,0"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                HorizontalContentAlignment="Stretch"
+                VerticalContentAlignment="Center"
+                Command="{Binding OpenCommandPaletteCommand}"
+                CornerRadius="{StaticResource FullCornerRadius}"
+                Opacity="0.82"
+                Theme="{StaticResource OutlineButtonTheme}"
+                ToolTip.Tip="{Translate {x:Static app:LanguageManager+Keys.MainWindow_CommandPaletteToolTip}}">
+                <Button.Styles>
+                    <Style Selector="Button:pointerover">
+                        <Setter Property="Opacity" Value="1" />
+                    </Style>
+                </Button.Styles>
+                <Grid
+                    ColumnDefinitions="Auto,*,Auto"
+                    ColumnSpacing="8">
+                    <fi:SymbolIcon
+                        Grid.Column="0"
+                        VerticalAlignment="Center"
+                        FontSize="12"
+                        Foreground="{StaticResource ControlSecondaryForegroundBrush}"
+                        Symbol="Search" />
+                    <TextBlock
+                        Grid.Column="1"
+                        VerticalAlignment="Center"
+                        FontSize="{StaticResource SmallFontSize}"
+                        Foreground="{StaticResource ControlSecondaryForegroundBrush}"
+                        Text="{Translate {x:Static app:LanguageManager+Keys.MainWindow_CommandPaletteButtonText}}"
+                        TextTrimming="CharacterEllipsis" />
+                    <TextBlock
+                        Grid.Column="2"
+                        VerticalAlignment="Center"
+                        FontSize="11"
+                        Foreground="{StaticResource ControlSecondaryForegroundBrush}"
+                        Opacity="0.7"
+                        Text="{Binding CommandPaletteShortcutHint}" />
+                </Grid>
+            </Button>
         </Grid>
         <Grid Name="Container">
             <Grid.ColumnDefinitions>
@@ -613,29 +666,44 @@
                     <Panel Grid.Row="4">
                         <Grid
                             IsVisible="{Binding !IsSidebarCollapsed}"
-                            ColumnDefinitions="48,*"
+                            ColumnDefinitions="Auto,*"
                             ColumnSpacing="8">
-                            <Button
+                            <StackPanel
                                 Grid.Column="0"
-                                husk:BadgeService.Classes="Primary"
-                                husk:BadgeService.Content="{Binding UnreadNotificationCount}"
-                                Command="{Binding OpenNotificationSidebarCommand}"
-                                Theme="{StaticResource OutlineButtonTheme}"
-                                ToolTip.Tip="{Translate {x:Static app:LanguageManager+Keys.NotificationSidebar_NotificationsLabelText}}">
-                                <husk:BadgeService.IsVisible>
-                                    <MultiBinding Converter="{x:Static BoolConverters.And}">
-                                        <Binding Path="!IsSidebarCollapsed" />
-                                        <Binding
-                                            Converter="{x:Static husk:ObjectConverters.NotMatch}"
-                                            ConverterParameter="0"
-                                            Path="UnreadNotificationCount" />
-                                    </MultiBinding>
-                                </husk:BadgeService.IsVisible>
-                                <fi:SymbolIcon
-                                    FontSize="18"
-                                    IconVariant="Color"
-                                    Symbol="Alert" />
-                            </Button>
+                                Orientation="Horizontal"
+                                Spacing="8">
+                                <Button
+                                    Width="48"
+                                    husk:BadgeService.Classes="Primary"
+                                    husk:BadgeService.Content="{Binding UnreadNotificationCount}"
+                                    Command="{Binding OpenNotificationSidebarCommand}"
+                                    Theme="{StaticResource OutlineButtonTheme}"
+                                    ToolTip.Tip="{Translate {x:Static app:LanguageManager+Keys.NotificationSidebar_NotificationsLabelText}}">
+                                    <husk:BadgeService.IsVisible>
+                                        <MultiBinding Converter="{x:Static BoolConverters.And}">
+                                            <Binding Path="!IsSidebarCollapsed" />
+                                            <Binding
+                                                Converter="{x:Static husk:ObjectConverters.NotMatch}"
+                                                ConverterParameter="0"
+                                                Path="UnreadNotificationCount" />
+                                        </MultiBinding>
+                                    </husk:BadgeService.IsVisible>
+                                    <fi:SymbolIcon
+                                        FontSize="18"
+                                        IconVariant="Color"
+                                        Symbol="Alert" />
+                                </Button>
+                                <Button
+                                    Width="48"
+                                    Command="{Binding OpenCommandPaletteCommand}"
+                                    IsVisible="{Binding !$parent[app:MainWindow].IsTitleBarVisible, Mode=OneWay}"
+                                    Theme="{StaticResource OutlineButtonTheme}"
+                                    ToolTip.Tip="{Translate {x:Static app:LanguageManager+Keys.MainWindow_CommandPaletteToolTip}}">
+                                    <fi:SymbolIcon
+                                        FontSize="18"
+                                        Symbol="Search" />
+                                </Button>
+                            </StackPanel>
                             <Button
                                 Grid.Column="1"
                                 Command="{Binding NavigateCommand}"
@@ -657,6 +725,18 @@
                         <StackPanel
                             IsVisible="{Binding IsSidebarCollapsed}"
                             Spacing="8">
+                            <Button
+                                Width="48"
+                                Height="44"
+                                HorizontalAlignment="Center"
+                                Command="{Binding OpenCommandPaletteCommand}"
+                                IsVisible="{Binding !$parent[app:MainWindow].IsTitleBarVisible, Mode=OneWay}"
+                                Theme="{StaticResource OutlineButtonTheme}"
+                                ToolTip.Tip="{Translate {x:Static app:LanguageManager+Keys.MainWindow_CommandPaletteToolTip}}">
+                                <fi:SymbolIcon
+                                    FontSize="18"
+                                    Symbol="Search" />
+                            </Button>
                             <Button
                                 Width="48"
                                 Height="44"

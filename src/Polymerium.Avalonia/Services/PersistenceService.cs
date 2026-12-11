@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json;
 using FreeSql.DataAnnotations;
+using Microsoft.Extensions.Logging;
 using NanoidDotNet;
 using Polymerium.Avalonia.Utilities;
 using TridentCore.Abstractions.Repositories;
@@ -13,7 +14,7 @@ using TridentCore.Pref;
 
 namespace Polymerium.Avalonia.Services;
 
-public class PersistenceService(IFreeSql freeSql)
+public class PersistenceService(IFreeSql freeSql, ILogger<PersistenceService> logger)
 {
     #region ActionKind enum
 
@@ -376,15 +377,38 @@ public class PersistenceService(IFreeSql freeSql)
 
     #region Accounts
 
-    public void AppendAccount(Account account) => freeSql.Insert(account).ExecuteAffrows();
+    // Corrupted rows are skipped on read, so re-adding the same UUID must overwrite rather than hit a PK conflict.
+    public void AppendAccount(Account account) =>
+        freeSql.InsertOrUpdate<Account>().SetSource(account).ExecuteAffrows();
 
-    public IReadOnlyList<Account> GetAccounts() => freeSql.Select<Account>().ToList();
+    public IReadOnlyList<Account> GetAccounts() =>
+        freeSql.Select<Account>().ToList().Where(IsUsableAccount).ToList();
 
-    public Account? GetDefaultAccount() => freeSql.Select<Account>().Where(x => x.IsDefault).First();
+    public Account? GetDefaultAccount() =>
+        freeSql.Select<Account>().Where(x => x.IsDefault).ToList().FirstOrDefault(IsUsableAccount);
 
-    public Account? GetAccount(string uuid) => freeSql.Select<Account>().Where(x => x.Uuid == uuid).First();
+    public Account? GetAccount(string uuid)
+    {
+        var account = freeSql.Select<Account>().Where(x => x.Uuid == uuid).First();
+        return account is not null && IsUsableAccount(account) ? account : null;
+    }
 
-    public bool HasMicrosoftAccount() => freeSql.Select<Account>().Where(x => x.Kind == nameof(MicrosoftAccount)).Any();
+    public bool HasMicrosoftAccount() =>
+        freeSql.Select<Account>().Where(x => x.Kind == nameof(MicrosoftAccount)).ToList().Any(IsUsableAccount);
+
+    private bool IsUsableAccount(Account account)
+    {
+        try
+        {
+            _ = AccountHelper.ToCooked(account);
+            return true;
+        }
+        catch (Exception ex)
+        {
+            logger.LogWarning(ex, "Failed to deserialize account {Uuid} ({Kind}), skipping", account.Uuid, account.Kind);
+            return false;
+        }
+    }
 
     public void MarkDefaultAccount(string uuid) =>
         freeSql.Transaction(() =>
@@ -636,10 +660,10 @@ public class PersistenceService(IFreeSql freeSql)
             return true;
         }
 
-        return favorite.ProjectName.Contains(query, StringComparison.OrdinalIgnoreCase)
-            || favorite.Author.Contains(query, StringComparison.OrdinalIgnoreCase)
-            || favorite.Summary.Contains(query, StringComparison.OrdinalIgnoreCase)
-            || DeserializeFavoriteTags(favorite.Tags).Any(x => x.Contains(query, StringComparison.OrdinalIgnoreCase));
+        return PinyinSearchHelper.Matches(favorite.ProjectName, query)
+            || PinyinSearchHelper.Matches(favorite.Author, query)
+            || PinyinSearchHelper.Matches(favorite.Summary, query)
+            || DeserializeFavoriteTags(favorite.Tags).Any(x => PinyinSearchHelper.Matches(x, query));
     }
 
     #endregion

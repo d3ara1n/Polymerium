@@ -1,6 +1,7 @@
 using System;
 using Polymerium.Avalonia.Rendering;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using Polymerium.Avalonia.Models;
 using Polymerium.Avalonia.Services;
@@ -11,16 +12,37 @@ namespace Polymerium.Avalonia.Utilities;
 
 public static class AccountHelper
 {
-    public static IAccount ToCooked(PersistenceService.Account raw) =>
-        (IAccount?)(raw.Kind switch
+    public static IAccount ToCooked(PersistenceService.Account raw)
+    {
+        var account = (IAccount?)(raw.Kind switch
         {
             nameof(MicrosoftAccount) => JsonSerializer.Deserialize<MicrosoftAccount>(raw.Data),
             nameof(TrialAccount) => JsonSerializer.Deserialize<TrialAccount>(raw.Data),
             nameof(OfflineAccount) => JsonSerializer.Deserialize<OfflineAccount>(raw.Data),
             nameof(AuthlibAccount) => JsonSerializer.Deserialize<AuthlibAccount>(raw.Data),
             _ => JsonSerializer.Deserialize<OfflineAccount>(raw.Data)
-        })
-     ?? throw new FormatException("Failed to deserialize account from the raw data");
+        });
+        if (account is null || account.Uuid is null || account.Username is null)
+        {
+            throw new FormatException("Failed to deserialize account from the raw data");
+        }
+
+        return account;
+    }
+
+    public static bool TryToCooked(PersistenceService.Account raw, [NotNullWhen(true)] out IAccount? account)
+    {
+        try
+        {
+            account = ToCooked(raw);
+            return true;
+        }
+        catch (Exception)
+        {
+            account = null;
+            return false;
+        }
+    }
 
     public static AccountModel CreateModelFromAccount(
         IAccount account,

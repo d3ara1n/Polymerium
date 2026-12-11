@@ -1,0 +1,250 @@
+<husk:Modal
+    x:Class="Polymerium.Avalonia.Modals.CommandPaletteModal"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:app="https://github.com/d3ara1n/Polymerium"
+    xmlns:async="clr-namespace:AsyncImageLoader;assembly=AsyncImageLoader.Avalonia"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:fi="clr-namespace:FluentIcons.Avalonia;assembly=FluentIcons.Avalonia"
+    xmlns:husk="https://github.com/d3ara1n/Huskui.Avalonia"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Width="580"
+    MaxHeight="520"
+    Margin="0,72,0,48"
+    Padding="0"
+    HorizontalAlignment="Center"
+    VerticalAlignment="Top"
+    d:DesignHeight="480"
+    d:DesignWidth="580"
+    x:DataType="app:CommandPaletteModalModel"
+    mc:Ignorable="d">
+    <Grid RowDefinitions="Auto,Auto,*,Auto,Auto">
+        <!--  Search Header  -->
+        <Grid
+            Grid.Row="0"
+            Margin="14,10"
+            ColumnDefinitions="Auto,*,Auto"
+            ColumnSpacing="10">
+            <fi:SymbolIcon
+                Grid.Column="0"
+                VerticalAlignment="Center"
+                FontSize="{StaticResource LargeFontSize}"
+                Foreground="{StaticResource ControlSecondaryForegroundBrush}"
+                Symbol="Search" />
+            <TextBox
+                x:Name="SearchBox"
+                Grid.Column="1"
+                Padding="0,4"
+                VerticalAlignment="Center"
+                FontSize="{StaticResource LargeFontSize}"
+                PlaceholderText="{Translate {x:Static app:LanguageManager+Keys.CommandPaletteModal_SearchWatermark}}"
+                Text="{Binding Query, Mode=TwoWay}"
+                Theme="{StaticResource EmbeddedTextBoxTheme}" />
+            <Button
+                Grid.Column="2"
+                Padding="6"
+                VerticalAlignment="Center"
+                Command="{Binding ClearQueryCommand}"
+                IsVisible="{Binding Query, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                Theme="{StaticResource GhostButtonTheme}">
+                <fi:SymbolIcon
+                    FontSize="{StaticResource SmallFontSize}"
+                    Foreground="{StaticResource ControlSecondaryForegroundBrush}"
+                    Symbol="Dismiss" />
+            </Button>
+        </Grid>
+
+        <husk:Divider Grid.Row="1" />
+
+        <!--  Results  -->
+        <app:EmptyContainer
+            Grid.Row="2"
+            MinHeight="160"
+            Icon="Search"
+            IsEmpty="{Binding IsEmpty, Mode=OneWay}"
+            Text="{Translate {x:Static app:LanguageManager+Keys.CommandPaletteModal_EmptyTitle}}">
+            <ScrollViewer
+                x:Name="ResultsScrollViewer"
+                MaxHeight="380"
+                HorizontalScrollBarVisibility="Disabled">
+                <ItemsControl
+                    Margin="8"
+                    ItemsSource="{Binding Groups}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Spacing="10" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="app:CommandPaletteGroupModel">
+                            <StackPanel Spacing="4">
+                                <TextBlock
+                                    Margin="10,2,10,2"
+                                    FontSize="{StaticResource SmallFontSize}"
+                                    FontWeight="{StaticResource ControlStrongFontWeight}"
+                                    Foreground="{StaticResource ControlSecondaryForegroundBrush}"
+                                    Text="{app:LocalizedEnum {Binding Category}}" />
+                                <ItemsControl ItemsSource="{Binding Items}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <StackPanel Spacing="2" />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate DataType="app:CommandPaletteItemModel">
+                                            <Button
+                                                Padding="10,8"
+                                                HorizontalAlignment="Stretch"
+                                                HorizontalContentAlignment="Stretch"
+                                                Classes.selected="{Binding IsSelected}"
+                                                Command="{Binding $parent[app:CommandPaletteModal].((app:CommandPaletteModalModel)DataContext).ExecuteItemCommand, FallbackValue={x:Null}}"
+                                                CommandParameter="{Binding}"
+                                                CornerRadius="{StaticResource SmallCornerRadius}"
+                                                Focusable="False"
+                                                Theme="{StaticResource GhostButtonTheme}">
+                                                <Button.Styles>
+                                                    <Style Selector="Button.selected">
+                                                        <Setter Property="Background" Value="{StaticResource ControlAccentTranslucentHalfBackgroundBrush}" />
+                                                    </Style>
+                                                </Button.Styles>
+                                                <Grid
+                                                    ColumnDefinitions="Auto,*,Auto"
+                                                    ColumnSpacing="10">
+                                                    <Panel
+                                                        Grid.Column="0"
+                                                        Width="24"
+                                                        Height="24"
+                                                        VerticalAlignment="Center">
+                                                        <Border
+                                                            Width="24"
+                                                            Height="24"
+                                                            ClipToBounds="True"
+                                                            CornerRadius="{StaticResource SmallCornerRadius}"
+                                                            IsVisible="{Binding Thumbnail, Converter={x:Static ObjectConverters.IsNotNull}}">
+                                                            <Image
+                                                                RenderOptions.BitmapInterpolationMode="HighQuality"
+                                                                Stretch="UniformToFill"
+                                                                async:ImageLoader.Source="{Binding Thumbnail}" />
+                                                        </Border>
+                                                        <fi:SymbolIcon
+                                                            HorizontalAlignment="Center"
+                                                            VerticalAlignment="Center"
+                                                            FontSize="{StaticResource LargeFontSize}"
+                                                            IsVisible="{Binding Thumbnail, Converter={x:Static ObjectConverters.IsNull}}"
+                                                            Symbol="{Binding Icon}" />
+                                                    </Panel>
+                                                    <StackPanel
+                                                        Grid.Column="1"
+                                                        VerticalAlignment="Center"
+                                                        Spacing="2">
+                                                        <TextBlock
+                                                            FontWeight="{StaticResource ControlStrongFontWeight}"
+                                                            Text="{Binding Title}"
+                                                            TextTrimming="CharacterEllipsis" />
+                                                        <TextBlock
+                                                            FontSize="{StaticResource SmallFontSize}"
+                                                            Foreground="{StaticResource ControlSecondaryForegroundBrush}"
+                                                            IsVisible="{Binding Subtitle, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                                                            Text="{Binding Subtitle}"
+                                                            TextTrimming="CharacterEllipsis" />
+                                                    </StackPanel>
+                                                    <StackPanel
+                                                        Grid.Column="2"
+                                                        VerticalAlignment="Center"
+                                                        Orientation="Horizontal"
+                                                        Spacing="6">
+                                                        <Border
+                                                            Padding="6,2"
+                                                            VerticalAlignment="Center"
+                                                            Background="{StaticResource ControlTranslucentFullBackgroundBrush}"
+                                                            CornerRadius="{StaticResource SmallCornerRadius}"
+                                                            IsVisible="{Binding ShortcutHint, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                                                            <TextBlock
+                                                                FontSize="{StaticResource SmallFontSize}"
+                                                                Foreground="{StaticResource ControlSecondaryForegroundBrush}"
+                                                                Text="{Binding ShortcutHint}" />
+                                                        </Border>
+                                                        <fi:SymbolIcon
+                                                            VerticalAlignment="Center"
+                                                            FontSize="{StaticResource SmallFontSize}"
+                                                            Foreground="{StaticResource ControlAccentForegroundBrush}"
+                                                            IsVisible="{Binding IsSelected}"
+                                                            Symbol="ArrowEnterLeft" />
+                                                    </StackPanel>
+                                                </Grid>
+                                            </Button>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </app:EmptyContainer>
+
+        <husk:Divider Grid.Row="3" />
+
+        <!--  Keyboard Hints Footer  -->
+        <StackPanel
+            Grid.Row="4"
+            Margin="14,8"
+            Orientation="Horizontal"
+            Spacing="16">
+            <StackPanel
+                Orientation="Horizontal"
+                Spacing="6">
+                <Border
+                    Padding="5,1"
+                    Background="{StaticResource ControlTranslucentFullBackgroundBrush}"
+                    CornerRadius="{StaticResource SmallCornerRadius}">
+                    <TextBlock
+                        FontSize="{StaticResource SmallFontSize}"
+                        Foreground="{StaticResource ControlSecondaryForegroundBrush}"
+                        Text="↑↓" />
+                </Border>
+                <TextBlock
+                    VerticalAlignment="Center"
+                    FontSize="{StaticResource SmallFontSize}"
+                    Foreground="{StaticResource ControlSecondaryForegroundBrush}"
+                    Text="{Translate {x:Static app:LanguageManager+Keys.CommandPaletteModal_NavigateHint}}" />
+            </StackPanel>
+            <StackPanel
+                Orientation="Horizontal"
+                Spacing="6">
+                <Border
+                    Padding="5,1"
+                    Background="{StaticResource ControlTranslucentFullBackgroundBrush}"
+                    CornerRadius="{StaticResource SmallCornerRadius}">
+                    <TextBlock
+                        FontSize="{StaticResource SmallFontSize}"
+                        Foreground="{StaticResource ControlSecondaryForegroundBrush}"
+                        Text="↵" />
+                </Border>
+                <TextBlock
+                    VerticalAlignment="Center"
+                    FontSize="{StaticResource SmallFontSize}"
+                    Foreground="{StaticResource ControlSecondaryForegroundBrush}"
+                    Text="{Translate {x:Static app:LanguageManager+Keys.CommandPaletteModal_ExecuteHint}}" />
+            </StackPanel>
+            <StackPanel
+                Orientation="Horizontal"
+                Spacing="6">
+                <Border
+                    Padding="5,1"
+                    Background="{StaticResource ControlTranslucentFullBackgroundBrush}"
+                    CornerRadius="{StaticResource SmallCornerRadius}">
+                    <TextBlock
+                        FontSize="{StaticResource SmallFontSize}"
+                        Foreground="{StaticResource ControlSecondaryForegroundBrush}"
+                        Text="Esc" />
+                </Border>
+                <TextBlock
+                    VerticalAlignment="Center"
+                    FontSize="{StaticResource SmallFontSize}"
+                    Foreground="{StaticResource ControlSecondaryForegroundBrush}"
+                    Text="{Translate {x:Static app:LanguageManager+Keys.CommandPaletteModal_CloseHint}}" />
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</husk:Modal>

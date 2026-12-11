@@ -55,8 +55,8 @@ public partial class RecipePageModel(
         }
 
         var q = query.Trim();
-        return item => (item.Info?.ProjectName?.Contains(q, StringComparison.OrdinalIgnoreCase) ?? false)
-                    || (item.Info?.Author?.Contains(q, StringComparison.OrdinalIgnoreCase) ?? false)
+        return item => PinyinSearchHelper.Matches(item.Info?.ProjectName, q)
+                    || PinyinSearchHelper.Matches(item.Info?.Author, q)
                     || item.Label.Contains(q, StringComparison.OrdinalIgnoreCase)
                     || item.ProjectId.Contains(q, StringComparison.OrdinalIgnoreCase);
     }

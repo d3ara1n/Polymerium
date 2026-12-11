@@ -19,6 +19,7 @@ using Polymerium.Avalonia.ModalModels;
 using Polymerium.Avalonia.Modals;
 using Polymerium.Avalonia.Models;
 using Polymerium.Avalonia.Services;
+using Polymerium.Avalonia.Utilities;
 using TridentCore.Abstractions.Extensions;
 using TridentCore.Abstractions.Snapshots;
 using TridentCore.Abstractions.Utilities;
@@ -309,8 +310,8 @@ public partial class SnapshotManagementPageModel : ViewModelBase
         }
 
         var lower = text.Trim();
-        return x => (x.Source.Label ?? string.Empty).Contains(lower, StringComparison.OrdinalIgnoreCase)
-                 || (x.Source.Remark ?? string.Empty).Contains(lower, StringComparison.OrdinalIgnoreCase);
+        return x => PinyinSearchHelper.Matches(x.Source.Label, lower)
+                 || PinyinSearchHelper.Matches(x.Source.Remark, lower);
     }
 
     private static string FormatDiff(int delta) =>

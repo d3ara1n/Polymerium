@@ -477,10 +477,10 @@ public partial class InstanceFilesPageModel(
     #region Filters
 
     private static Func<AssetModModel, bool> BuildSearchFilter(string? searchText) =>
-        x => string.IsNullOrEmpty(searchText)
-          || x.DisplayName.Contains(searchText, StringComparison.OrdinalIgnoreCase)
+        x => string.IsNullOrWhiteSpace(searchText)
+          || PinyinSearchHelper.Matches(x.DisplayName, searchText)
           || (x.Metadata.ModId?.Contains(searchText, StringComparison.OrdinalIgnoreCase) ?? false)
-          || (x.Metadata.Description?.Contains(searchText, StringComparison.OrdinalIgnoreCase) ?? false);
+          || PinyinSearchHelper.Matches(x.Metadata.Description, searchText);
 
     private static Func<AssetModModel, bool> BuildEnabilityFilter(FilterModel? filter) =>
         filter?.Value switch
@@ -507,9 +507,9 @@ public partial class InstanceFilesPageModel(
 
     private static Func<TAsset, bool> BuildPackSearchFilter<TAsset, TMetadata>(string? searchText)
         where TAsset : FileAssetModel<TMetadata> where TMetadata : IAssetPackMetadataModel =>
-        x => string.IsNullOrEmpty(searchText)
-          || x.DisplayName.Contains(searchText, StringComparison.OrdinalIgnoreCase)
-          || (x.Metadata.Description?.Contains(searchText, StringComparison.OrdinalIgnoreCase) ?? false);
+        x => string.IsNullOrWhiteSpace(searchText)
+          || PinyinSearchHelper.Matches(x.DisplayName, searchText)
+          || PinyinSearchHelper.Matches(x.Metadata.Description, searchText);
 
     #endregion
 

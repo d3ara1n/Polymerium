@@ -35,6 +35,7 @@ public partial class MainWindow : AppWindow
     {
         InitializeComponent();
         ApplySidebarLayout();
+        AddHandler(KeyDownEvent, OnWindowKeyDown, RoutingStrategies.Tunnel);
     }
 
     public bool IsLeftPanelMode
@@ -133,6 +134,18 @@ public partial class MainWindow : AppWindow
                     context.Navigate(typeof(NewInstancePage), path);
                 }
             }
+        }
+    }
+
+    private void OnWindowKeyDown(object? sender, KeyEventArgs e)
+    {
+        // macOS Cmd+K is handled by NativeMenu; Ctrl+K works across all platforms without double-firing.
+        if (e.Key == Key.K
+            && e.KeyModifiers == KeyModifiers.Control
+            && DataContext is MainWindowContext context)
+        {
+            context.ToggleCommandPaletteCommand.Execute(null);
+            e.Handled = true;
         }
     }
 

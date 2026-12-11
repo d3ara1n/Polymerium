@@ -20,6 +20,7 @@ using Polymerium.Avalonia.Facilities;
 using Polymerium.Avalonia.Models;
 using Polymerium.Avalonia.Rendering;
 using Polymerium.Avalonia.Services;
+using Polymerium.Avalonia.Services.CommandPalette;
 using Polymerium.Avalonia.Services.Sinks;
 using Polymerium.Avalonia.Snapshots;
 using Sentry;
@@ -171,6 +172,11 @@ public static class Startup
            .AddSingleton<NotificationService>()
            .AddSingleton<NavigationService>()
            .AddSingleton<OverlayService>()
+           .AddTransient<ICommandPaletteSource, InstanceCommandPaletteSource>()
+           .AddTransient<ICommandPaletteSource, PageCommandPaletteSource>()
+           .AddTransient<ICommandPaletteSource, RecipeCommandPaletteSource>()
+           .AddTransient<ICommandPaletteSource, ActionCommandPaletteSource>()
+           .AddSingleton<CommandPaletteService>()
            .AddSingleton<FeedbackService>()
            .AddSingleton<DataService>()
            .AddSingleton<PersistenceService>()
