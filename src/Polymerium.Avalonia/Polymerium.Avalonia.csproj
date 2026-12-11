@@ -76,7 +76,7 @@
         <PackageReference Include="Tomlyn" Version="2.11.2"/>
         <PackageReference Include="ToolGood.Words.Pinyin" Version="3.1.0.4"/>
         <PackageReference Include="Velopack" Version="1.2.161" />
-        <PackageReference Include="VelopackExtension.MirrorChyan" Version="1.0.8"/>
+        <PackageReference Include="VelopackExtension.MirrorChyan" Version="1.0.9"/>
     </ItemGroup>
 
     <ItemGroup>
