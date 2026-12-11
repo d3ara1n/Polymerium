@@ -9,24 +9,22 @@
         x:Key="{x:Type husk:Toast}"
         BasedOn="{StaticResource {x:Type husk:Toast}}"
         TargetType="husk:Toast">
-        <Setter Property="Background" Value="Transparent" />
         <Setter Property="Template">
             <ControlTemplate>
                 <Border
-                    Background="{TemplateBinding Background}"
-                    BackgroundSizing="{TemplateBinding BackgroundSizing}"
+                    Background="{StaticResource TransparentBrush}"
                     BorderBrush="{TemplateBinding BorderBrush}"
                     BorderThickness="{TemplateBinding BorderThickness}"
                     ClipToBounds="True"
                     CornerRadius="{TemplateBinding CornerRadius}">
-                    <Grid>
+                    <Panel>
                         <Border
                             Name="Backdrop"
-                            Background="{DynamicResource BackdropTintBrush}"
+                            Background="{TemplateBinding Background}"
                             BackdropEffectCache="Retained"
                             IsHitTestVisible="False">
                             <Border.BackdropEffect>
-                                <BlurEffect Radius="{StaticResource BackdropBlurRadius}" />
+                                <BlurEffect Radius="{DynamicResource OverlayBackdropBlurRadius}" />
                             </Border.BackdropEffect>
                         </Border>
                         <Panel>
@@ -107,15 +105,9 @@
                                 </DockPanel>
                             </Grid>
                         </Panel>
-                    </Grid>
+                    </Panel>
                 </Border>
             </ControlTemplate>
         </Setter>
-        <Style Selector="^.NoBackdrop">
-            <Setter Property="Background" Value="{StaticResource FlyoutBackgroundBrush}" />
-            <Style Selector="^ /template/ Border#Backdrop">
-                <Setter Property="IsVisible" Value="False" />
-            </Style>
-        </Style>
     </ControlTheme>
 </ResourceDictionary>

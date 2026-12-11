@@ -4,7 +4,6 @@
     <ResourceDictionary.MergedDictionaries>
         <ResourceInclude Source="/Controls/Modal.axaml" />
         <ResourceInclude Source="/Controls/Dialog.axaml" />
-        <ResourceInclude Source="/Controls/Sidebar.axaml" />
         <ResourceInclude Source="/Controls/Toast.axaml" />
         <ResourceInclude Source="/Controls/Page.axaml" />
         <ResourceInclude Source="/Controls/ScopedPage.axaml" />
