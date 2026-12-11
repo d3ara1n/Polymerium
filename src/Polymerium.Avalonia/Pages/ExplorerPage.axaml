@@ -579,9 +579,11 @@
                 ItemsSource="{Binding Exhibits}">
                 <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>
-                        <husk:FlexWrapPanel
-                            ColumnSpacing="8"
-                            RowSpacing="8" />
+                        <WrapPanel
+                            ItemSpacing="8"
+                            ItemWidth="108"
+                            ItemsAlignment="Stretch"
+                            LineSpacing="8" />
                     </ItemsPanelTemplate>
                 </ItemsControl.ItemsPanel>
                 <husk:InfiniteScrollView.PendingContent>
@@ -609,8 +611,6 @@
                 </husk:InfiniteScrollView.ItemTemplate>
                 <husk:InfiniteScrollView.ItemContainerTheme>
                     <ControlTheme TargetType="ContentPresenter">
-                        <Setter Property="MaxWidth" Value="128" />
-                        <Setter Property="MinWidth" Value="90" />
                         <Setter Property="MaxHeight" Value="168" />
                         <Setter Property="MinHeight" Value="128" />
                     </ControlTheme>

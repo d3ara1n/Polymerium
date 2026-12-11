@@ -451,7 +451,6 @@
                             Spacing="8">
                             <Button
                                 Width="48"
-                                Height="40"
                                 HorizontalAlignment="Center"
                                 Command="{Binding ToggleSidebarCommand}"
                                 Theme="{StaticResource OutlineButtonTheme}"
@@ -492,15 +491,15 @@
                                 <Button.Flyout>
                                     <MenuFlyout>
                                         <MenuItem
-                                            Command="{Binding GoMarketplaceCommand}"
-                                            Header="{Translate {x:Static app:LanguageManager+Keys.MainWindow_MarketplaceButtonText}}"
-                                            Icon="{fie:SymbolIcon Symbol=Gift,
-                                                                  FontSize={StaticResource MediumFontSize}}" />
-                                        <MenuItem Header="-" />
-                                        <MenuItem
                                             Command="{Binding NewInstanceCommand}"
                                             Header="{Translate {x:Static app:LanguageManager+Keys.MainWindow_NewInstanceButtonText}}"
                                             Icon="{fie:SymbolIcon Symbol=AddStarburst,
+                                                                  FontSize={StaticResource MediumFontSize}}" />
+                                        <MenuItem Header="-" />
+                                        <MenuItem
+                                            Command="{Binding GoMarketplaceCommand}"
+                                            Header="{Translate {x:Static app:LanguageManager+Keys.MainWindow_MarketplaceButtonText}}"
+                                            Icon="{fie:SymbolIcon Symbol=Gift,
                                                                   FontSize={StaticResource MediumFontSize}}" />
                                         <MenuItem
                                             Command="{Binding GoInstancesCommand}"

@@ -278,9 +278,11 @@
                                         ClipToBounds="False">
                                         <ItemsControl.ItemsPanel>
                                             <ItemsPanelTemplate>
-                                                <husk:FlexWrapPanel
-                                                    ColumnSpacing="12"
-                                                    RowSpacing="12" />
+                                                <WrapPanel
+                                                    ItemSpacing="12"
+                                                    ItemWidth="210"
+                                                    ItemsAlignment="Stretch"
+                                                    LineSpacing="12" />
                                             </ItemsPanelTemplate>
                                         </ItemsControl.ItemsPanel>
                                         <ItemsControl.ItemTemplate>
@@ -362,8 +364,6 @@
                                         </ItemsControl.ItemTemplate>
                                         <ItemsControl.ItemContainerTheme>
                                             <ControlTheme TargetType="ContentPresenter">
-                                                <Setter Property="MinWidth" Value="180" />
-                                                <Setter Property="MaxWidth" Value="280" />
                                                 <Setter Property="MinHeight" Value="160" />
                                                 <Setter Property="MaxHeight" Value="260" />
                                             </ControlTheme>

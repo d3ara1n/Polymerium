@@ -118,6 +118,7 @@
             <WrapPanel
                 HorizontalAlignment="Center"
                 ItemSpacing="8"
+                ItemsAlignment="Center"
                 LineSpacing="4"
                 Orientation="Horizontal">
                 <Button

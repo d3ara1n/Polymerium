@@ -13,7 +13,7 @@
     Margin="64"
     Padding="0"
     VerticalAlignment="Stretch"
-    app:BlurBackdrop.UseBlur="False"
+    Classes="NoBackdrop"
     d:DesignHeight="660"
     d:DesignWidth="720"
     x:DataType="app:ExhibitPackageModalModel"
@@ -162,13 +162,23 @@
     <Grid
         ColumnDefinitions="*,Auto"
         ColumnSpacing="12">
-        <app:BlurBackdrop
+        <Border
             Grid.Column="1"
             Width="300"
             BorderBrush="{StaticResource ControlBorderBrush}"
             BorderThickness="1"
+            ClipToBounds="True"
             CornerRadius="{StaticResource MediumCornerRadius}">
-            <Grid RowDefinitions="Auto,*">
+            <Panel>
+                <Border
+                    Background="{DynamicResource BackdropTintBrush}"
+                    BackdropEffectCache="Retained"
+                    IsHitTestVisible="False">
+                    <Border.BackdropEffect>
+                        <BlurEffect Radius="{StaticResource BackdropBlurRadius}" />
+                    </Border.BackdropEffect>
+                </Border>
+                <Grid RowDefinitions="Auto,*">
                 <Border
                     Grid.Row="0"
                     Background="{StaticResource ControlTranslucentFullBackgroundBrush}"
@@ -726,18 +736,29 @@
                         </husk:SwitchCase>
                     </husk:SwitchContainer>
                 </Grid>
-            </Grid>
-        </app:BlurBackdrop>
+                </Grid>
+            </Panel>
+        </Border>
         <!--  非当前页签的内容不会被实例化；依赖数据由 Model 在打开 Modal 时预取，页签容器只负责呈现与失败重试  -->
         <husk:ConstrainedBox
             Grid.Column="0"
             IsVisible="{Binding ViewState.IsDetailPanelVisible, Mode=OneWay}"
             AspectRatio="0.8">
-            <app:BlurBackdrop
+            <Border
                 BorderBrush="{StaticResource ControlBorderBrush}"
                 BorderThickness="1"
+                ClipToBounds="True"
                 CornerRadius="{StaticResource MediumCornerRadius}">
-                <TabControl
+                <Panel>
+                    <Border
+                        Background="{DynamicResource BackdropTintBrush}"
+                        BackdropEffectCache="Retained"
+                        IsHitTestVisible="False">
+                        <Border.BackdropEffect>
+                            <BlurEffect Radius="{StaticResource BackdropBlurRadius}" />
+                        </Border.BackdropEffect>
+                    </Border>
+                    <TabControl
                     Padding="0"
                     Theme="{StaticResource SolidTabControlTheme}">
                     <TabControl.ItemContainerTheme>
@@ -1212,8 +1233,9 @@
                             </husk:LazyContainer.SourceTemplate>
                         </husk:LazyContainer>
                     </TabItem>
-                </TabControl>
-            </app:BlurBackdrop>
+                    </TabControl>
+                </Panel>
+            </Border>
         </husk:ConstrainedBox>
     </Grid>
 </husk:Modal>

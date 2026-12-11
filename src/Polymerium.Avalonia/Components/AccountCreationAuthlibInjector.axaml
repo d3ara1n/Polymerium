@@ -27,6 +27,7 @@
                 <WrapPanel
                     HorizontalAlignment="Center"
                     ItemSpacing="6"
+                    ItemsAlignment="Center"
                     LineSpacing="4">
                     <HyperlinkButton
                         Command="{Binding $parent[app:AccountCreationAuthlibInjector].SetServerUrlCommand}"

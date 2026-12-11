@@ -72,17 +72,17 @@
             </ItemsControl.ItemTemplate>
             <ItemsControl.ItemContainerTheme>
                 <ControlTheme TargetType="ContentPresenter">
-                    <Setter Property="MaxWidth" Value="460" />
-                    <Setter Property="MinWidth" Value="156" />
                     <Setter Property="MaxHeight" Value="380" />
                     <Setter Property="MinHeight" Value="98" />
                 </ControlTheme>
             </ItemsControl.ItemContainerTheme>
             <ItemsControl.ItemsPanel>
                 <ItemsPanelTemplate>
-                    <husk:FlexWrapPanel
-                        ColumnSpacing="12"
-                        RowSpacing="12" />
+                    <WrapPanel
+                        ItemSpacing="12"
+                        ItemWidth="260"
+                        ItemsAlignment="Stretch"
+                        LineSpacing="12" />
                 </ItemsPanelTemplate>
             </ItemsControl.ItemsPanel>
         </ItemsControl>

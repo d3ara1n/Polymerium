@@ -62,12 +62,14 @@
                 <ItemsPanelTemplate>
                     <WrapPanel
                         ItemSpacing="8"
+                        ItemsAlignment="Stretch"
                         LineSpacing="8" />
                 </ItemsPanelTemplate>
             </ItemsControl.ItemsPanel>
             <ItemsControl.ItemTemplate>
                 <DataTemplate x:DataType="app:AccountModel">
                     <app:AccountEntryButton
+                        HorizontalContentAlignment="Stretch"
                         Command="{Binding $parent[app:AccountsPage].((app:AccountsPageModel)DataContext).ViewAccountCommand, FallbackValue={x:Null}}"
                         CommandParameter="{Binding}">
                         <app:AccountEntryButton.ContextFlyout>

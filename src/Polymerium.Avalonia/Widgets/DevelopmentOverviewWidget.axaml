@@ -570,7 +570,11 @@
                             </ItemsControl.DataTemplates>
                             <ItemsControl.ItemsPanel>
                                 <ItemsPanelTemplate>
-                                    <husk:FlexWrapPanel ColumnSpacing="4" RowSpacing="4" />
+                                    <FlexPanel
+                                        AlignContent="FlexStart"
+                                        ColumnSpacing="4"
+                                        RowSpacing="4"
+                                        Wrap="Wrap" />
                                 </ItemsPanelTemplate>
                             </ItemsControl.ItemsPanel>
                         </ItemsControl>

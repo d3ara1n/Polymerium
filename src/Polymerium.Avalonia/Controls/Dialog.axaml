@@ -19,9 +19,15 @@
                     ClipToBounds="True"
                     CornerRadius="{TemplateBinding CornerRadius}">
                     <Grid>
-                        <app:BlurBackdrop
-                            IsVisible="{Binding (app:BlurBackdrop.UseBlur), RelativeSource={RelativeSource TemplatedParent}}"
-                            CornerRadius="{TemplateBinding CornerRadius}" />
+                        <Border
+                            Name="Backdrop"
+                            Background="{DynamicResource BackdropTintBrush}"
+                            BackdropEffectCache="Retained"
+                            IsHitTestVisible="False">
+                            <Border.BackdropEffect>
+                                <BlurEffect Radius="{StaticResource BackdropBlurRadius}" />
+                            </Border.BackdropEffect>
+                        </Border>
                         <Grid RowDefinitions="Auto,Auto,*,Auto">
                             <ContentPresenter
                                 Name="PART_HeaderPresenter"
@@ -87,8 +93,11 @@
                 </Border>
             </ControlTemplate>
         </Setter>
-        <Style Selector="^[(app|BlurBackdrop.UseBlur)=False]">
+        <Style Selector="^.NoBackdrop">
             <Setter Property="Background" Value="{StaticResource FlyoutBackgroundBrush}" />
+            <Style Selector="^ /template/ Border#Backdrop">
+                <Setter Property="IsVisible" Value="False" />
+            </Style>
         </Style>
     </ControlTheme>
 </ResourceDictionary>

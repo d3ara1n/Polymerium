@@ -78,13 +78,15 @@
                         <ItemsPanelTemplate>
                             <WrapPanel
                                 ItemSpacing="8"
+                                ItemWidth="240"
+                                ItemsAlignment="Stretch"
                                 LineSpacing="8" />
                         </ItemsPanelTemplate>
                     </ItemsControl.ItemsPanel>
                     <ItemsControl.ItemTemplate>
                         <DataTemplate x:DataType="app:RecipeCardModel">
                             <Button
-                                Width="260"
+                                HorizontalAlignment="Stretch"
                                 HorizontalContentAlignment="Stretch"
                                 VerticalContentAlignment="Stretch"
                                 Command="{Binding $parent[app:RecipesPage].((app:RecipesPageModel)DataContext).OpenCommand, FallbackValue={x:Null}}"

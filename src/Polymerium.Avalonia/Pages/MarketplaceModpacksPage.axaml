@@ -283,16 +283,16 @@
                                         </app:ListTemplateCombinationModel.ItemTemplate>
                                         <app:ListTemplateCombinationModel.ItemsPanelTemplate>
                                             <ItemsPanelTemplate>
-                                                <husk:FlexWrapPanel
+                                                <WrapPanel
                                                     Margin="8"
-                                                    ColumnSpacing="8"
-                                                    RowSpacing="8" />
+                                                    ItemSpacing="8"
+                                                    ItemWidth="240"
+                                                    ItemsAlignment="Stretch"
+                                                    LineSpacing="8" />
                                             </ItemsPanelTemplate>
                                         </app:ListTemplateCombinationModel.ItemsPanelTemplate>
                                         <app:ListTemplateCombinationModel.ItemContainerTheme>
                                             <ControlTheme TargetType="ContentPresenter">
-                                                <Setter Property="MaxWidth" Value="396" />
-                                                <Setter Property="MinWidth" Value="198" />
                                                 <Setter Property="MaxHeight" Value="256" />
                                                 <Setter Property="MinHeight" Value="128" />
                                             </ControlTheme>
