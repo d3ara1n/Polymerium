@@ -4960,4 +4960,16 @@
     <data name="InstanceWorkspacePage_UntrackedTabToolTip" xml:space="preserve">
         <value>发现运行目录（build/）中的未纳管文件，一键收入整合包源或提升到本地保留</value>
     </data>
+    <data name="AppMenu_ToggleSidebarText" xml:space="preserve">
+        <value>切换侧边栏</value>
+    </data>
+    <data name="MainWindow_CollapseSidebarButtonText" xml:space="preserve">
+        <value>折叠侧边栏</value>
+    </data>
+    <data name="MainWindow_ExpandSidebarButtonText" xml:space="preserve">
+        <value>展开侧边栏</value>
+    </data>
+    <data name="MainWindow_NewInstanceButtonText" xml:space="preserve">
+        <value>新建实例</value>
+    </data>
 </root>

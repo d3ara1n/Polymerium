@@ -4969,4 +4969,16 @@ Affected entries: {0}
     <data name="InstanceWorkspacePage_UntrackedTabToolTip" xml:space="preserve">
         <value>Discover unmanaged files in the Run Directory (build/) and promote them to Pack Source or Local Data</value>
     </data>
+    <data name="AppMenu_ToggleSidebarText" xml:space="preserve">
+        <value>Toggle Sidebar</value>
+    </data>
+    <data name="MainWindow_CollapseSidebarButtonText" xml:space="preserve">
+        <value>Collapse Sidebar</value>
+    </data>
+    <data name="MainWindow_ExpandSidebarButtonText" xml:space="preserve">
+        <value>Expand Sidebar</value>
+    </data>
+    <data name="MainWindow_NewInstanceButtonText" xml:space="preserve">
+        <value>New Instance</value>
+    </data>
 </root>

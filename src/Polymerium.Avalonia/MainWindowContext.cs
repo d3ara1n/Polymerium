@@ -49,6 +49,7 @@ public partial class MainWindowContext : ObservableObject
         _overlayService = overlayService;
         _updateService = updateService;
         _configurationService = configurationService;
+        IsSidebarCollapsed = _configurationService.Value.ApplicationSidebarCollapsed;
 
         SubscribeProfileList(profileManager);
         SubscribeState(aggregator);
@@ -144,6 +145,12 @@ public partial class MainWindowContext : ObservableObject
     [ObservableProperty]
     public partial int UnreadNotificationCount { get; set; }
 
+    [ObservableProperty]
+    public partial bool IsSidebarCollapsed { get; set; }
+
+    partial void OnIsSidebarCollapsedChanged(bool value) =>
+        _configurationService.Value.ApplicationSidebarCollapsed = value;
+
     #endregion
 
     #region Commands
@@ -213,6 +220,9 @@ public partial class MainWindowContext : ObservableObject
 
     [RelayCommand]
     private void OpenNotificationSidebar() => _overlayService.PopSidebar<NotificationSidebar>();
+
+    [RelayCommand]
+    private void ToggleSidebar() => IsSidebarCollapsed = !IsSidebarCollapsed;
 
     #endregion
 

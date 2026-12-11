@@ -16,8 +16,13 @@ namespace Polymerium.Avalonia;
 
 public partial class MainWindow : AppWindow
 {
+    private const double CollapsedSidebarWidth = 68;
+
     public static readonly StyledProperty<bool> IsLeftPanelModeProperty =
         AvaloniaProperty.Register<MainWindow, bool>(nameof(IsLeftPanelMode));
+
+    public static readonly StyledProperty<bool> IsSidebarCollapsedProperty =
+        AvaloniaProperty.Register<MainWindow, bool>(nameof(IsSidebarCollapsed));
 
     public static readonly DirectProperty<MainWindow, bool> IsTitleBarVisibleProperty =
         AvaloniaProperty.RegisterDirect<MainWindow, bool>(nameof(IsTitleBarVisible),
@@ -26,12 +31,22 @@ public partial class MainWindow : AppWindow
 
     private ThemeService? _themeService;
 
-    public MainWindow() => InitializeComponent();
+    public MainWindow()
+    {
+        InitializeComponent();
+        ApplySidebarLayout();
+    }
 
     public bool IsLeftPanelMode
     {
         get => GetValue(IsLeftPanelModeProperty);
         set => SetValue(IsLeftPanelModeProperty, value);
+    }
+
+    public bool IsSidebarCollapsed
+    {
+        get => GetValue(IsSidebarCollapsedProperty);
+        set => SetValue(IsSidebarCollapsedProperty, value);
     }
 
     public bool IsTitleBarVisible
@@ -94,6 +109,7 @@ public partial class MainWindow : AppWindow
 
         IsTitleBarVisible = theme.TitleBarVisible;
         IsLeftPanelMode = theme.LeftPanelMode;
+        ApplySidebarLayout();
     }
 
     private void DropContainer_OnDragOver(object? sender, DropContainer.DragOverEventArgs e)
@@ -141,23 +157,16 @@ public partial class MainWindow : AppWindow
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
     {
         base.OnPropertyChanged(change);
-        if (change.Property == IsLeftPanelModeProperty)
+        if (change.Property == IsLeftPanelModeProperty || change.Property == IsSidebarCollapsedProperty)
         {
-            var mode = change.GetNewValue<bool>();
-            ApplySidebarPlacement(mode);
+            ApplySidebarLayout();
         }
 
         if (change.Property == IsTitleBarVisibleProperty)
         {
             var visible = change.GetNewValue<bool>();
-            if (visible)
-            {
-                ExtendClientAreaToDecorationsHint = true;
-            }
-            else
-            {
-                ExtendClientAreaToDecorationsHint = false;
-            }
+            ExtendClientAreaToDecorationsHint = visible;
+            ApplySidebarLayout();
         }
     }
 
@@ -208,29 +217,29 @@ public partial class MainWindow : AppWindow
         e.Handled = true;
     }
 
-    private void ApplySidebarPlacement(bool leftMode)
+    private void ApplySidebarLayout()
     {
-        if (Sidebar.GetValue(Grid.ColumnProperty) == 0 == leftMode)
-        {
-            return;
-        }
+        var leftMode = IsLeftPanelMode;
+        var collapsed = IsSidebarCollapsed;
+        var titleBarVisible = IsTitleBarVisible;
 
-        if (Container.ColumnDefinitions is not [var firstColumn, var secondColumn])
-        {
-            return;
-        }
+        var mainColumn = new ColumnDefinition(collapsed ? 1 : 83, GridUnitType.Star);
+        var sidebarColumn = collapsed
+                                ? new ColumnDefinition(CollapsedSidebarWidth, GridUnitType.Pixel)
+                                : new ColumnDefinition(27, GridUnitType.Star)
+                                {
+                                    MinWidth = 200,
+                                    MaxWidth = 400
+                                };
 
-        Container.ColumnDefinitions = [secondColumn, firstColumn];
+        Container.ColumnDefinitions = leftMode ? [sidebarColumn, mainColumn] : [mainColumn, sidebarColumn];
+        Main.SetValue(Grid.ColumnProperty, leftMode ? 1 : 0);
+        Sidebar.SetValue(Grid.ColumnProperty, leftMode ? 0 : 1);
+        SidebarContent.Margin = titleBarVisible ? new(9, 0, 9, 9) : new(9);
 
-        if (leftMode)
-        {
-            Main.SetValue(Grid.ColumnProperty, 1);
-            Sidebar.SetValue(Grid.ColumnProperty, 0);
-            return;
-        }
-
-        Main.SetValue(Grid.ColumnProperty, 0);
-        Sidebar.SetValue(Grid.ColumnProperty, 1);
+        Main.Classes.Set("titlebar-visible", titleBarVisible);
+        Main.Classes.Set("sidebar-left", leftMode);
+        Main.Classes.Set("sidebar-right", !leftMode);
     }
 
     #endregion

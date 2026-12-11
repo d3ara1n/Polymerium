@@ -11,16 +11,17 @@
             <ControlTemplate>
                 <Panel>
                     <StackPanel
-                        Margin="24"
+                        Name="EmptyPanel"
                         VerticalAlignment="Center"
                         IsVisible="{TemplateBinding IsEmpty}"
                         Spacing="8">
                         <fi:SymbolIcon
+                            Name="EmptyIcon"
                             HorizontalAlignment="Center"
-                            FontSize="{StaticResource ExtraLargeFontSize}"
                             Foreground="{StaticResource ControlSecondaryForegroundBrush}"
                             Symbol="{TemplateBinding Icon}" />
                         <TextBlock
+                            Name="EmptyText"
                             HorizontalAlignment="Center"
                             FontSize="{StaticResource LargeFontSize}"
                             Foreground="{StaticResource ControlSecondaryForegroundBrush}"
@@ -34,5 +35,23 @@
                 </Panel>
             </ControlTemplate>
         </Setter>
+
+        <Style Selector="^ /template/ StackPanel#EmptyPanel">
+            <Setter Property="Margin" Value="24" />
+        </Style>
+        <Style Selector="^ /template/ fi|SymbolIcon#EmptyIcon">
+            <Setter Property="FontSize" Value="{StaticResource ExtraLargeFontSize}" />
+        </Style>
+
+        <Style Selector="^:compact /template/ StackPanel#EmptyPanel">
+            <Setter Property="Margin" Value="4" />
+            <Setter Property="ToolTip.Tip" Value="{Binding $parent[app:EmptyContainer].Text}" />
+        </Style>
+        <Style Selector="^:compact /template/ fi|SymbolIcon#EmptyIcon">
+            <Setter Property="FontSize" Value="{StaticResource LargeFontSize}" />
+        </Style>
+        <Style Selector="^:compact /template/ TextBlock#EmptyText">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
     </ControlTheme>
 </ResourceDictionary>

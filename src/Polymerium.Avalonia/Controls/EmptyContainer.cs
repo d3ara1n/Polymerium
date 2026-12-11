@@ -1,9 +1,11 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Metadata;
 using FluentIcons.Common;
 
 namespace Polymerium.Avalonia.Controls;
 
+[PseudoClasses(":compact")]
 public class EmptyContainer : ContentControl
 {
     public static readonly StyledProperty<Symbol> IconProperty =
@@ -14,6 +16,9 @@ public class EmptyContainer : ContentControl
 
     public static readonly StyledProperty<string?> TextProperty =
         AvaloniaProperty.Register<EmptyContainer, string?>(nameof(Text));
+
+    public static readonly StyledProperty<bool> IsCompactProperty =
+        AvaloniaProperty.Register<EmptyContainer, bool>(nameof(IsCompact));
 
     public Symbol Icon
     {
@@ -31,5 +36,20 @@ public class EmptyContainer : ContentControl
     {
         get => GetValue(TextProperty);
         set => SetValue(TextProperty, value);
+    }
+
+    public bool IsCompact
+    {
+        get => GetValue(IsCompactProperty);
+        set => SetValue(IsCompactProperty, value);
+    }
+
+    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    {
+        base.OnPropertyChanged(change);
+        if (change.Property == IsCompactProperty)
+        {
+            PseudoClasses.Set(":compact", change.GetNewValue<bool>());
+        }
     }
 }

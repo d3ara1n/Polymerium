@@ -5,7 +5,8 @@
     xmlns:app="https://github.com/d3ara1n/Polymerium"
     xmlns:conv="clr-namespace:Polymerium.Avalonia.Converters"
     xmlns:fi="clr-namespace:FluentIcons.Avalonia;assembly=FluentIcons.Avalonia"
-    xmlns:husk="https://github.com/d3ara1n/Huskui.Avalonia">
+    xmlns:husk="https://github.com/d3ara1n/Huskui.Avalonia"
+    xmlns:tr="clr-namespace:TridentCore.Abstractions;assembly=TridentCore.Abstractions">
 
     <ControlTheme
         x:Key="{x:Type app:InstanceEntryButton}"
@@ -21,7 +22,159 @@
                     Name="Container"
                     Background="{TemplateBinding Background}"
                     ClipToBounds="True"
-                    CornerRadius="{TemplateBinding CornerRadius}">
+                    CornerRadius="{TemplateBinding CornerRadius}"
+                    ToolTip.ServiceEnabled="{TemplateBinding IsCompact}">
+                    <ToolTip.Tip>
+                        <StackPanel
+                            MaxWidth="240"
+                            Spacing="6">
+                            <Grid
+                                ColumnDefinitions="*,Auto"
+                                ColumnSpacing="8">
+                                <Grid
+                                    Grid.Column="0"
+                                    ColumnDefinitions="Auto,Auto,*">
+                                    <TextBlock
+                                        Grid.Column="0"
+                                        FontSize="{StaticResource SmallFontSize}"
+                                        Foreground="{StaticResource ControlSecondaryForegroundBrush}"
+                                        Text="{Binding Basic.SourceLabel, FallbackValue=LOCAL, Mode=OneWay, Converter={x:Static husk:StringConverters.ToUpper}}" />
+                                    <TextBlock
+                                        Grid.Column="1"
+                                        FontSize="{StaticResource SmallFontSize}"
+                                        Foreground="{StaticResource ControlSecondaryForegroundBrush}"
+                                        Text="#" />
+                                    <TextBlock
+                                        Grid.Column="2"
+                                        FontSize="{StaticResource SmallFontSize}"
+                                        Foreground="{StaticResource ControlSecondaryForegroundBrush}"
+                                        Text="{Binding Basic.Key, FallbackValue=KEY}"
+                                        TextTrimming="CharacterEllipsis" />
+                                </Grid>
+                                <StackPanel
+                                    Grid.Column="1"
+                                    VerticalAlignment="Center"
+                                    Orientation="Horizontal"
+                                    Spacing="4">
+                                    <fi:SymbolIcon
+                                        IsVisible="{Binding IsPinned}"
+                                        FontSize="{StaticResource SmallFontSize}"
+                                        Foreground="{StaticResource ControlAccentForegroundBrush}"
+                                        Symbol="Pin" />
+                                    <fi:SymbolIcon
+                                        IsVisible="{Binding RecentOrder, Converter={x:Static husk:ObjectConverters.IsNotNull}}"
+                                        FontSize="{StaticResource SmallFontSize}"
+                                        Foreground="{StaticResource ControlSuccessForegroundBrush}"
+                                        Symbol="Sparkle" />
+                                </StackPanel>
+                            </Grid>
+                            <TextBlock
+                                FontSize="{StaticResource MediumFontSize}"
+                                FontWeight="{StaticResource ControlStrongFontWeight}"
+                                MaxLines="2"
+                                Text="{Binding Basic.Name, FallbackValue=NAME}"
+                                TextTrimming="CharacterEllipsis"
+                                TextWrapping="Wrap" />
+                            <WrapPanel
+                                ItemSpacing="4"
+                                LineSpacing="4">
+                                <husk:Tag
+                                    Classes="Status"
+                                    Content="{app:LocalizedKey {Binding Basic.LoaderLabel}, FallbackValue=Unknown}" />
+                                <husk:Tag
+                                    Classes="Status"
+                                    Content="{Binding Basic.Version, FallbackValue=Unknown}" />
+                                <husk:Tag
+                                    Classes="Status"
+                                    IsVisible="{Binding LastPlayedAtRaw, Converter={x:Static husk:ObjectConverters.IsNotNull}}"
+                                    Content="{Binding LastPlayedAt}" />
+                            </WrapPanel>
+                            <Grid
+                                IsVisible="{Binding State, Converter={x:Static husk:ObjectConverters.NotMatch}, ConverterParameter={x:Static tr:InstanceState.Idle}}"
+                                ColumnDefinitions="*,Auto"
+                                ColumnSpacing="8">
+                                <husk:SwitchContainer
+                                    Grid.Column="0"
+                                    HorizontalAlignment="Left"
+                                    TargetType="tr:InstanceState"
+                                    Value="{Binding State, Mode=OneWay}">
+                                    <husk:SwitchCase Value="{x:Static tr:InstanceState.Installing}">
+                                        <husk:Tag Classes="Status Warning">
+                                            <StackPanel
+                                                Orientation="Horizontal"
+                                                Spacing="4">
+                                                <Ellipse
+                                                    Width="6"
+                                                    Height="6"
+                                                    Fill="{Binding $parent[husk:Tag].Foreground}" />
+                                                <TextBlock Text="{Translate {x:Static app:LanguageManager+Keys.InstanceEntryButton_InstallTagText}}" />
+                                            </StackPanel>
+                                        </husk:Tag>
+                                    </husk:SwitchCase>
+                                    <husk:SwitchCase Value="{x:Static tr:InstanceState.Updating}">
+                                        <husk:Tag Classes="Status Warning">
+                                            <StackPanel
+                                                Orientation="Horizontal"
+                                                Spacing="4">
+                                                <Ellipse
+                                                    Width="6"
+                                                    Height="6"
+                                                    Fill="{Binding $parent[husk:Tag].Foreground}" />
+                                                <TextBlock Text="{Translate {x:Static app:LanguageManager+Keys.InstanceEntryButton_UpdatingTagText}}" />
+                                            </StackPanel>
+                                        </husk:Tag>
+                                    </husk:SwitchCase>
+                                    <husk:SwitchCase Value="{x:Static tr:InstanceState.Duplicating}">
+                                        <husk:Tag Classes="Status Warning">
+                                            <TextBlock Text="{Translate {x:Static app:LanguageManager+Keys.InstanceState_Duplicating}}" />
+                                        </husk:Tag>
+                                    </husk:SwitchCase>
+                                    <husk:SwitchCase Value="{x:Static tr:InstanceState.Deploying}">
+                                        <husk:Tag Classes="Status Warning">
+                                            <StackPanel
+                                                Orientation="Horizontal"
+                                                Spacing="4">
+                                                <Ellipse
+                                                    Width="6"
+                                                    Height="6"
+                                                    Fill="{Binding $parent[husk:Tag].Foreground}" />
+                                                <TextBlock Text="{Translate {x:Static app:LanguageManager+Keys.InstanceEntryButton_PreparingTagText}}" />
+                                            </StackPanel>
+                                        </husk:Tag>
+                                    </husk:SwitchCase>
+                                    <husk:SwitchCase Value="{x:Static tr:InstanceState.Running}">
+                                        <husk:Tag Classes="Status Success">
+                                            <StackPanel
+                                                Orientation="Horizontal"
+                                                Spacing="4">
+                                                <Ellipse
+                                                    Width="6"
+                                                    Height="6"
+                                                    Fill="{Binding $parent[husk:Tag].Foreground}" />
+                                                <TextBlock Text="{Translate {x:Static app:LanguageManager+Keys.InstanceEntryButton_RunningTagText}}" />
+                                            </StackPanel>
+                                        </husk:Tag>
+                                    </husk:SwitchCase>
+                                </husk:SwitchContainer>
+                                <TextBlock
+                                    Grid.Column="1"
+                                    VerticalAlignment="Center"
+                                    FontSize="{StaticResource SmallFontSize}"
+                                    Foreground="{StaticResource ControlSecondaryForegroundBrush}"
+                                    Text="{Binding Progress, StringFormat={}{0:P0}}">
+                                    <TextBlock.IsVisible>
+                                        <MultiBinding Converter="{x:Static BoolConverters.And}">
+                                            <Binding Path="!IsPending" />
+                                            <Binding
+                                                Converter="{x:Static husk:ObjectConverters.NotMatch}"
+                                                ConverterParameter="{x:Static tr:InstanceState.Running}"
+                                                Path="State" />
+                                        </MultiBinding>
+                                    </TextBlock.IsVisible>
+                                </TextBlock>
+                            </Grid>
+                        </StackPanel>
+                    </ToolTip.Tip>
                     <Border.Transitions>
                         <Transitions>
                             <husk:BrushTransition
@@ -30,27 +183,20 @@
                         </Transitions>
                     </Border.Transitions>
                     <Panel>
+                        <Canvas
+                            Name="ThumbnailCanvas"
+                            Width="{Binding Bounds.Height, RelativeSource={RelativeSource Mode=TemplatedParent}}">
+                            <Image
+                                Name="ThumbnailImage"
+                                Width="{Binding $parent[Canvas].Bounds.Width}"
+                                Height="{Binding $parent[Canvas].Bounds.Height}"
+                                async:ImageLoader.Source="{Binding Basic.Thumbnail, FallbackValue={x:Null}}" />
+                        </Canvas>
                         <Border
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="{TemplateBinding CornerRadius}" />
-                        <Canvas
-                            Width="{Binding Bounds.Height, RelativeSource={RelativeSource Mode=TemplatedParent}}"
-                            HorizontalAlignment="Right"
-                            Opacity="0.5">
-                            <Image
-                                Width="{Binding $parent[Canvas].Bounds.Width}"
-                                Height="{Binding $parent[Canvas].Bounds.Height}"
-                                async:ImageLoader.Source="{Binding Basic.Thumbnail, FallbackValue={x:Null}}"
-                                Stretch="Fill">
-                                <Image.OpacityMask>
-                                    <LinearGradientBrush StartPoint="0%,50%" EndPoint="100%,50%">
-                                        <GradientStop Offset="0" Color="Transparent" />
-                                        <GradientStop Offset="1" Color="Black" />
-                                    </LinearGradientBrush>
-                                </Image.OpacityMask>
-                            </Image>
-                        </Canvas>
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            IsHitTestVisible="False" />
                         <ProgressBar
                             Name="Progress"
                             Height="2"
@@ -69,6 +215,7 @@
                             </ProgressBar.Transitions>
                         </ProgressBar>
                         <StackPanel
+                            Name="DetailsPanel"
                             Margin="12"
                             Spacing="4">
                             <Grid ColumnDefinitions="Auto,Auto,*">
@@ -176,6 +323,7 @@
                             </WrapPanel>
                         </StackPanel>
                         <StackPanel
+                            Name="BadgesPanel"
                             Margin="8"
                             HorizontalAlignment="Right"
                             VerticalAlignment="Top"
@@ -203,6 +351,36 @@
                                     Symbol="Sparkle" />
                             </Border>
                         </StackPanel>
+                        <app:PerimeterProgressBar
+                            Name="CompactProgress"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            Foreground="{StaticResource ControlAccentBackgroundBrush}"
+                            IsHitTestVisible="False"
+                            IsIndeterminate="{Binding IsPending}"
+                            IsVisible="False"
+                            Progress="{Binding Progress}"
+                            StrokeThickness="3.5"
+                            TrackBrush="{StaticResource ControlBorderBrush}">
+                            <app:PerimeterProgressBar.Transitions>
+                                <Transitions>
+                                    <DoubleTransition
+                                        Easing="SineEaseOut"
+                                        Property="Progress"
+                                        Duration="{StaticResource ControlNormalAnimationDuration}" />
+                                </Transitions>
+                            </app:PerimeterProgressBar.Transitions>
+                        </app:PerimeterProgressBar>
+                        <Border
+                            Name="CompactStatusDot"
+                            Width="9"
+                            Height="9"
+                            Margin="4"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Top"
+                            BorderBrush="{StaticResource ControlBackgroundBrush}"
+                            BorderThickness="1.5"
+                            CornerRadius="5"
+                            IsVisible="False" />
                         <Border
                             Name="Border"
                             BorderBrush="{StaticResource ControlAccentInteractiveBorderBrush}"
@@ -221,6 +399,49 @@
                 </Border>
             </ControlTemplate>
         </Setter>
+
+        <Style Selector="^ /template/ Canvas#ThumbnailCanvas">
+            <Setter Property="HorizontalAlignment" Value="Right" />
+            <Setter Property="Opacity" Value="0.5" />
+        </Style>
+        <Style Selector="^ /template/ Image#ThumbnailImage">
+            <Setter Property="Stretch" Value="Fill" />
+            <Setter Property="OpacityMask">
+                <LinearGradientBrush StartPoint="0%,50%" EndPoint="100%,50%">
+                    <GradientStop Offset="0" Color="Transparent" />
+                    <GradientStop Offset="1" Color="Black" />
+                </LinearGradientBrush>
+            </Setter>
+        </Style>
+
+        <Style Selector="^:compact">
+            <Setter Property="Width" Value="48" />
+            <Setter Property="Height" Value="48" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Style Selector="^ /template/ Canvas#ThumbnailCanvas">
+                <Setter Property="HorizontalAlignment" Value="Stretch" />
+                <Setter Property="Opacity" Value="1" />
+            </Style>
+            <Style Selector="^ /template/ Image#ThumbnailImage">
+                <Setter Property="OpacityMask" Value="{x:Null}" />
+                <Setter Property="Stretch" Value="UniformToFill" />
+            </Style>
+            <Style Selector="^ /template/ StackPanel#DetailsPanel">
+                <Setter Property="IsVisible" Value="False" />
+            </Style>
+            <Style Selector="^ /template/ StackPanel#BadgesPanel">
+                <Setter Property="IsVisible" Value="False" />
+            </Style>
+        </Style>
+
+        <Style Selector="^:compact[State=Running] /template/ Border#CompactStatusDot">
+            <Setter Property="IsVisible" Value="True" />
+            <Setter Property="Background" Value="{StaticResource ControlSuccessBackgroundBrush}" />
+        </Style>
+
+        <Style Selector="^:compact:pressed /template/ Canvas#ThumbnailCanvas">
+            <Setter Property="Opacity" Value="0.8" />
+        </Style>
 
         <Style Selector="^:pointerover /template/ Border#Border">
             <Setter Property="Opacity" Value="1.0" />
@@ -346,6 +567,13 @@
             <Style Selector="^ /template/ Border#Border">
                 <Setter Property="BorderBrush" Value="{StaticResource ControlSuccessBorderBrush}" />
             </Style>
+        </Style>
+
+        <Style Selector="^:compact /template/ ProgressBar#Progress">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+        <Style Selector="^:compact[State=Installing] /template/ app|PerimeterProgressBar#CompactProgress, ^:compact[State=Updating] /template/ app|PerimeterProgressBar#CompactProgress, ^:compact[State=Duplicating] /template/ app|PerimeterProgressBar#CompactProgress, ^:compact[State=Deploying] /template/ app|PerimeterProgressBar#CompactProgress">
+            <Setter Property="IsVisible" Value="True" />
         </Style>
     </ControlTheme>
 </ResourceDictionary>

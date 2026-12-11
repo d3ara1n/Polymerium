@@ -218,4 +218,10 @@ public static class InternalConverters
 
     public static IMultiValueConverter AreEqual { get; } =
         new RelayMultiConverter((values, _, _) => values is [var a, var b] && Equals(a, b));
+
+    public static IValueConverter TopLeftCornerRadius { get; } =
+        new RelayConverter((v, _) => v is CornerRadius r ? new CornerRadius(r.TopLeft, 0, 0, 0) : v);
+
+    public static IValueConverter TopRightCornerRadius { get; } =
+        new RelayConverter((v, _) => v is CornerRadius r ? new CornerRadius(0, r.TopRight, 0, 0) : v);
 }

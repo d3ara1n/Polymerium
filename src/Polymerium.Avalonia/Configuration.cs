@@ -16,6 +16,7 @@ public partial class Configuration : ObservableObject
     public const string APPLICATION_SUPERPOWER_ACTIVATED = "Application.SuperpowerActivated";
     public const string APPLICATION_TITLEBAR_VISIBILITY = "Application.TitleBar.Visibility";
     public const string APPLICATION_LEFT_PANEL_MODE = "Application.LeftPanelMode";
+    public const string APPLICATION_SIDEBAR_COLLAPSED = "Application.SidebarCollapsed";
     public const string APPLICATION_STYLE_ACCENT = "Application.Style.Accent";
     public const string APPLICATION_STYLE_GRAY = "Application.Style.Gray";
     public const string APPLICATION_STYLE_CORNER = "Application.Style.Corner";
@@ -54,6 +55,7 @@ public partial class Configuration : ObservableObject
         { APPLICATION_SUPERPOWER_ACTIVATED, false },
         { APPLICATION_TITLEBAR_VISIBILITY, OperatingSystem.IsWindows() },
         { APPLICATION_LEFT_PANEL_MODE, OperatingSystem.IsMacOS() },
+        { APPLICATION_SIDEBAR_COLLAPSED, false },
         { APPLICATION_STYLE_ACCENT, AccentColor.Ember },
         { APPLICATION_STYLE_GRAY, GrayColor.Warm },
         {
@@ -98,6 +100,7 @@ public partial class Configuration : ObservableObject
 
     public bool ApplicationTitleBarVisibility { get; set; } = AccessDefault<bool>(APPLICATION_TITLEBAR_VISIBILITY);
     public bool ApplicationLeftPanelMode { get; set; } = AccessDefault<bool>(APPLICATION_LEFT_PANEL_MODE);
+    public bool ApplicationSidebarCollapsed { get; set; } = AccessDefault<bool>(APPLICATION_SIDEBAR_COLLAPSED);
     public AccentColor ApplicationStyleAccent { get; set; } = AccessDefault<AccentColor>(APPLICATION_STYLE_ACCENT);
     public GrayColor ApplicationStyleGray { get; set; } = AccessDefault<GrayColor>(APPLICATION_STYLE_GRAY);
     public CornerStyle ApplicationStyleCorner { get; set; } = AccessDefault<CornerStyle>(APPLICATION_STYLE_CORNER);
