@@ -105,9 +105,17 @@
                     </Border>
                 </husk:DropContainer.Overlay>
 
-                <Grid
-                    ColumnDefinitions="380,4,*"
-                    ColumnSpacing="10">
+                <Grid ColumnSpacing="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition
+                            Width="290"
+                            MinWidth="240"
+                            MaxWidth="480" />
+                        <ColumnDefinition Width="4" />
+                        <ColumnDefinition
+                            Width="*"
+                            MinWidth="360" />
+                    </Grid.ColumnDefinitions>
                     <!--  Left Pane: Layer Directory Browser  -->
                     <Border
                         Grid.Column="0"
@@ -292,6 +300,7 @@
                                                 Background="Transparent"
                                                 ColumnDefinitions="Auto,*,Auto"
                                                 ColumnSpacing="10"
+                                                ToolTip.Tip="{Binding RelativePath}"
                                                 app:WorkspaceDragSurface.DragItem="{Binding}"
                                                 DoubleTapped="LayerEntry_OnDoubleTapped">
                                                 <Grid.ContextFlyout>
@@ -946,9 +955,17 @@
                 Value="{Binding ActiveViewMode}">
                 <!--  MODE 1: CHANGES REVIEW WORKBENCH  -->
                 <husk:SwitchCase Value="Changes">
-                    <Grid
-                        ColumnDefinitions="350,4,*"
-                        ColumnSpacing="10">
+                    <Grid ColumnSpacing="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition
+                                Width="272"
+                                MinWidth="220"
+                                MaxWidth="460" />
+                            <ColumnDefinition Width="4" />
+                            <ColumnDefinition
+                                Width="*"
+                                MinWidth="360" />
+                        </Grid.ColumnDefinitions>
                         <!--  Left Pane: Grouped/Flat Change Navigator + Floating Batch Dock  -->
                         <Border
                             Grid.Column="0"
@@ -1112,6 +1129,7 @@
                                                             Margin="0,2,0,1"
                                                             Padding="6,6"
                                                             Cursor="Hand"
+                                                            ToolTip.Tip="{Binding DirectoryPath}"
                                                             PointerPressed="FolderRow_OnPointerPressed">
                                                             <Border.ContextFlyout>
                                                                 <MenuFlyout>
@@ -1192,6 +1210,7 @@
                                                                     Classes="WorkspaceRow"
                                                                     Padding="6,6"
                                                                     Cursor="Hand"
+                                                                    ToolTip.Tip="{Binding RelativePath}"
                                                                     app:WorkspaceDragSurface.DragItem="{Binding}"
                                                                     PointerPressed="ChangeRow_OnPointerPressed">
                                                                 <Classes.Selected>
@@ -1393,6 +1412,7 @@
                                                             Classes="WorkspaceRow"
                                                             Padding="6,5"
                                                             Cursor="Hand"
+                                                            ToolTip.Tip="{Binding RelativePath}"
                                                             PointerPressed="ChangeRow_OnPointerPressed">
                                                             <Classes.Selected>
                                                                 <MultiBinding Converter="{x:Static app:InternalConverters.AreEqual}">
@@ -1917,9 +1937,17 @@
 
                 <!--  MODE 2: UNTRACKED RUN DIRECTORY FILES  -->
                 <husk:SwitchCase Value="Untracked">
-                    <Grid
-                        ColumnDefinitions="360,4,*"
-                        ColumnSpacing="10">
+                    <Grid ColumnSpacing="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition
+                                Width="272"
+                                MinWidth="220"
+                                MaxWidth="460" />
+                            <ColumnDefinition Width="4" />
+                            <ColumnDefinition
+                                Width="*"
+                                MinWidth="360" />
+                        </Grid.ColumnDefinitions>
                         <Border
                             Grid.Column="0"
                             Padding="10"
@@ -2016,6 +2044,7 @@
                                                             Classes="WorkspaceRow"
                                                             Padding="6,6"
                                                             Cursor="Hand"
+                                                            ToolTip.Tip="{Binding RelativePath}"
                                                             app:WorkspaceDragSurface.DragItem="{Binding}"
                                                             PointerPressed="UntrackedRow_OnPointerPressed">
                                                             <Classes.Selected>
@@ -2122,22 +2151,22 @@
                                             Spacing="4">
                                             <Button
                                                 Classes="Small Primary"
-                                                Padding="8,4"
+                                                Padding="7,4"
                                                 IsVisible="{Binding !IsLocked}"
                                                 Command="{Binding PromoteCheckedUntrackedToImportCommand}"
                                                 ToolTip.Tip="{Translate {x:Static app:LanguageManager+Keys.InstanceWorkspacePage_PromoteToImportButtonText}}">
-                                                <husk:IconLabel
-                                                    Icon="ArrowExport"
-                                                    Text="import" />
+                                                <fi:SymbolIcon
+                                                    FontSize="{StaticResource SmallFontSize}"
+                                                    Symbol="ArrowExport" />
                                             </Button>
                                             <Button
                                                 Classes="Small"
-                                                Padding="8,4"
+                                                Padding="7,4"
                                                 Command="{Binding PromoteCheckedUntrackedToPersistCommand}"
                                                 ToolTip.Tip="{Translate {x:Static app:LanguageManager+Keys.InstanceWorkspacePage_PromoteToPersistButtonText}}">
-                                                <husk:IconLabel
-                                                    Icon="ShieldCheckmark"
-                                                    Text="persist" />
+                                                <fi:SymbolIcon
+                                                    FontSize="{StaticResource SmallFontSize}"
+                                                    Symbol="ShieldCheckmark" />
                                             </Button>
                                             <Button
                                                 Classes="Small"
