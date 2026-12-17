@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Polymerium · Open Graph</title>
+  <style>
+    * { box-sizing: border-box }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #e2e3e7;
+      color: #121319;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { width: min(1200px, 96vw, 169vh); padding: 16px 0 }
+    nav, fieldset, .brand, .line, footer, .systems, .button, .toolbar, .filter,
+    .options, .loader, .rules, .package, .meta { display: flex; align-items: center }
+    nav { justify-content: space-between; gap: 8px; margin-bottom: 12px; color: #626672; font-size: 12px }
+    fieldset { border: none; padding: 3px; margin: 0; border-radius: 10px; background: #d4d6db }
+    label { padding: 5px 13px; border-radius: 7px; cursor: pointer; font-weight: 600 }
+    label:has(:checked) { background: white; color: #171820; box-shadow: 0 1px 3px #0001 }
+    label:has(:focus-visible) { outline: 2px solid #9e6400 }
+    input { position: absolute; opacity: 0; width: 1px; height: 1px }
+    .size { margin-right: auto; font-variant-numeric: tabular-nums }
+    .frame { width: 100%; aspect-ratio: 1200 / 630; margin: auto; overflow: hidden; box-shadow: 0 6px 25px #37334714 }
+    main:has(#small:checked) .frame { max-width: 360px }
+    @media (max-width: 490px) { .size { display: none } }
+    @media (max-width: 380px) { label { padding: 5px 8px } }
+
+    article {
+      width: 1200px;
+      height: 630px;
+      position: relative;
+      overflow: hidden;
+      transform-origin: top left;
+      background:
+        radial-gradient(ellipse 410px 300px at 80% 42%, #ffdfa064, transparent),
+        radial-gradient(ellipse 480px 300px at 69% 8%, #d9daf963, transparent),
+        linear-gradient(115deg, #f8f8fa 0%, #f4f5f8 57%, #eceef3);
+      letter-spacing: -.012em;
+      white-space: nowrap;
+    }
+    article:lang(en) [lang="zh-Hans"], article:lang(zh) [lang="en"] { display: none }
+    svg { display: block; flex-shrink: 0 }
+    .icon {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .brand { position: absolute; left: 63px; top: 39px; gap: 11px; font-size: 31px; font-weight: 710; letter-spacing: -.025em }
+    h1 { position: absolute; top: 160px; left: 63px; margin: 0; font-weight: 760 }
+    .line { height: 83px; font-size: 80px; line-height: 1; letter-spacing: -.026em; align-items: baseline }
+    .line em { color: #a3a7b2; font-style: normal; margin-left: .18em }
+    .line small { margin-left: 20px; color: #9096a3; font-size: 13px; font-weight: 720; letter-spacing: .12em }
+    .line:lang(zh) { font-size: 72px; letter-spacing: -.018em; font-weight: 750; -webkit-text-stroke: 1px }
+    .line:lang(zh) em { margin-left: 1px }
+    .line:lang(zh) small { margin-left: -16px; -webkit-text-stroke: 0; font-size: 15px }
+    .tagline { position: absolute; left: 67px; top: 442px; color: #586172; font-size: 23px; font-weight: 500; letter-spacing: -.012em }
+    footer { position: absolute; left: 66px; bottom: 50px; height: 44px; gap: 22px }
+    .site { font-size: 23px; font-weight: 650; letter-spacing: -.023em }
+    .site span { color: #e5a327 }
+    .systems { color: #343840; gap: 20px; padding-left: 22px; border-left: 1px solid #b9bcc4 }
+    .systems svg { fill: currentColor; width: 22px }
+
+    .recent {
+      position: absolute;
+      left: 594px;
+      top: 0;
+      width: 545px;
+      height: 180px;
+      overflow: hidden;
+      border-radius: 0 0 23px 23px;
+      background: #14141e;
+      color: #fff;
+      box-shadow: 0 2px 4px #14142628, 0 12px 26px -4px #1c18294a;
+    }
+    .landscape { position: absolute; inset: 0; width: 100%; height: 100% }
+    .details {
+      position: relative;
+      padding: 24px 28px;
+      height: 100%;
+      background: linear-gradient(95deg, #101119 2%, #151421 32%, #161523bb 50%, transparent 76%);
+    }
+    .eyebrow { font-size: 13px; line-height: 18px; font-weight: 650; color: #bdbcca; letter-spacing: .14em }
+    h2 { margin: 0; letter-spacing: -.018em; line-height: 1.2 }
+    .details h2 { font-size: 38px; margin: 8px 0; font-weight: 690 }
+    .meta { font-size: 16px; color: #dedde7; gap: 12px; font-weight: 500 }
+    .meta i { width: 3px; height: 3px; background: #a6a4bd; border-radius: 50% }
+    .time { margin-top: 13px; font-size: 15px; color: #abaabd }
+    .button {
+      justify-content: center;
+      background: linear-gradient(#ffce36, #ffba08);
+      box-shadow: inset 0 1px 1px #fff7, inset 0 0 0 1px #d68e0029, 0 2px 3px #9662080f;
+      color: #2c2212;
+      font-weight: 680;
+    }
+    .play {
+      position: absolute;
+      bottom: 23px;
+      right: 24px;
+      gap: 9px;
+      width: 128px;
+      height: 47px;
+      font-size: 20px;
+      border-radius: 13px;
+      box-shadow: inset 0 1px 1px #fffa, 0 3px 9px #140f2444, 0 0 22px #ffc72e21;
+    }
+    .play svg { width: 22px; height: 22px; stroke-width: 2 }
+
+    .setup {
+      position: absolute;
+      top: 211px;
+      left: 560px;
+      width: 602px;
+      padding: 18px 26px 9px;
+      color: #23242c;
+      background: linear-gradient(125deg, #ffffffda, #fcfcffad);
+      backdrop-filter: blur(20px);
+      border: 1px solid #28283e26;
+      border-radius: 23px;
+      box-shadow: inset 0 1px 2px #fff, 0 3px 5px #21223e09, 0 19px 42px -8px #20214229;
+    }
+    .setup h2 { font-size: 26px; font-weight: 685 }
+    .options { margin-top: 11px; gap: 10px }
+    .version, .loader { padding: 7px 15px; border-radius: 12px; height: 60px; background: #37364c12; font-size: 20px; font-weight: 580 }
+    .version { min-width: 148px; background: #ffefd0; box-shadow: inset 4px 0 #ffbb18 }
+    .options small { display: block; font-size: 14px; color: #70717e; margin-bottom: 1px; font-weight: 500 }
+    .version small { color: #a66704 }
+    .loader { padding-right: 6px; gap: 16px }
+    .edit { display: grid; place-items: center; width: 45px; height: 48px; border-radius: 9px; background: #34344312; color: #44454f }
+    .edit svg { width: 25px; height: 25px; stroke-width: 1.7 }
+    .toolbar { margin: 15px 0 12px; gap: 10px; font-size: 15px; color: #6b6d78; font-weight: 500 }
+    .filter, .rules, .more { height: 40px; border-radius: 11px }
+    .filter { width: 195px; padding: 0 11px; gap: 8px; border: 1px solid #d8d9e0; background: #ffffffb8; color: #888b97; font-weight: 440 }
+    .filter svg:last-child { margin-left: auto; color: #51535e }
+    .count { margin-right: auto; font-variant-numeric: tabular-nums }
+    .rules { background: #38374c0e; padding: 0 4px 0 11px; gap: 8px }
+    .rules b { color: #292932; font-weight: 610 }
+    .rules .edit { width: 32px; height: 32px; border-radius: 8px }
+    .rules svg { width: 20px; height: 20px }
+    .more { padding-left: 12px; gap: 7px; font-size: 16px; width: 146px }
+    .more .drop { display: grid; place-items: center; margin-left: auto; height: 100%; width: 33px; border-left: 1px solid #fff9 }
+    .package { height: 59px; gap: 13px; border-top: 1px solid #25264216 }
+    .packages { border-top: 1px solid #2526421a; margin: 0 -26px; padding: 0 26px }
+    .package:first-child { border: 0 }
+    .package > svg { width: 43px; height: 43px; border-radius: 11px }
+    .name { font-size: 18px; font-weight: 655; line-height: 1.25; margin-right: auto }
+    .name small { display: block; margin-top: 2px; font-size: 14px; color: #818490; font-weight: 470 }
+    .release { font-size: 15px; color: #767986; font-weight: 500; font-variant-numeric: tabular-nums; margin-right: 7px }
+    .switch { background: linear-gradient(#ffc72b, #ffb600); border-radius: 14px; padding: 3px 3px 3px 23px; box-shadow: inset 0 1px 2px #b276002b }
+    .switch::after { content: ""; display: block; width: 18px; height: 18px; border-radius: 50%; background: white; box-shadow: 0 1px 3px #764c0038 }
+  </style>
+</head>
+<body>
+  <main>
+    <nav aria-label="预览设置">
+      <span class="size">Open Graph　1200 × 630</span>
+      <fieldset aria-label="预览尺寸">
+        <label><input type="radio" name="size" checked>适应窗口</label>
+        <label><input type="radio" name="size" id="small">缩略图</label>
+      </fieldset>
+      <fieldset aria-label="语言">
+        <label><input type="radio" name="language" value="zh-Hans" checked>中文</label>
+        <label><input type="radio" name="language" value="en">English</label>
+      </fieldset>
+    </nav>
+    <div class="frame">
+      <article lang="zh-Hans">
+        <div class="brand">
+          <svg viewBox="0 0 128 128" width="50" height="50" aria-hidden="true">
+            <defs>
+              <rect id="link" x="-30" y="-30" width="60" height="60" rx="16" fill="none" stroke-width="12"/>
+              <clipPath id="weave"><rect x="24" y="-10" width="12" height="12"/></clipPath>
+            </defs>
+            <g transform="translate(64 64) rotate(45) scale(.95)">
+              <use href="#link" x="-17" y="17" stroke="#3a2e1c"/>
+              <use href="#link" x="17" y="-17" stroke="#eea93b"/>
+              <g transform="translate(-17 17)" clip-path="url(#weave)"><use href="#link" stroke="#3a2e1c"/></g>
+            </g>
+          </svg>
+          Polymerium
+        </div>
+        <h1 lang="zh-Hans">
+          <span class="line">组装<em>。</em><small>BUILD</small></span>
+          <span class="line">打包<em>。</em><small>PACK</small></span>
+          <span class="line">分享<em>。</em><small>SHARE</small></span>
+        </h1>
+        <h1 lang="en">
+          <span class="line">Build<em>it.</em><small>INSTANCES</small></span>
+          <span class="line">Pack<em>it.</em><small>MODPACKS</small></span>
+          <span class="line">Share<em>it.</em><small>RECIPES</small></span>
+        </h1>
+        <div class="tagline" lang="zh-Hans">你的开源跨平台 Minecraft 启动器。</div>
+        <div class="tagline" lang="en">Your open-source Minecraft launcher.</div>
+        <footer>
+          <span class="site">polymerium<span>.</span>dearain.dev</span>
+          <div class="systems" role="img" aria-label="Windows, macOS, Linux">
+            <svg viewBox="0 0 24 24"><path d="M1 1h10.3v10.3H1zm11.7 0H23v10.3H12.7zM1 12.7h10.3V23H1zm11.7 0H23V23H12.7z"/></svg>
+            <svg viewBox="0 0 24 26" style="width:24px">
+              <path d="M12 6C11.8 3.1 14.2.7 17.1.3 17.2 3 15.1 5.9 12 6ZM21.8 18.3C21.3 20 19 24.6 16.8 24.7 15.3 24.8 14.5 23.7 12.3 23.7S9.3 24.8 7.9 24.8C5.6 24.8 1.8 19.4 1.8 13.8 1.8 9.6 4.5 6.6 8.1 6.6 9.8 6.6 11.3 7.7 12.3 7.7S15.1 6.4 17 6.5C18.9 6.6 20.4 7.3 21.5 8.9 17.4 11.1 17.6 16.4 21.8 18.3Z"/>
+            </svg>
+            <svg viewBox="0 0 32 34" style="width:27px">
+              <path d="M16 1c-5 0-6 3.9-6.1 8.1C9.8 14 4.4 17 4.3 22.4l4 5.6q6.9 3 15 0l4.2-5.6C27.2 17 22 14.4 22 9 22 4 20.6 1 16 1Z"/>
+              <g fill="#f5f6f8">
+                <path d="M12.6 13q3.4 3.6 7 0C20 17 24 19.5 22 24.4c-1.6 4.6-10.6 4.5-12.3-.3C8 20.1 12 17.6 12.6 13Z"/>
+                <ellipse cx="13.2" cy="9.6" rx="1.6" ry="2.6"/><ellipse cx="18.5" cy="9.6" rx="1.8" ry="2.6"/><path d="M11.6 13q4-5 9 0l-4.5 2.7z"/>
+              </g>
+              <path stroke="#f5f6f8" stroke-width="1.2" d="M2 25q3 .1 4-3 3-1 8 8-1 4-7 1l-6-1zM30 25q-3 .1-4-3-3-1-8 8 1 4 7 1l6-1z"/>
+            </svg>
+          </div>
+        </footer>
+
+        <section class="recent">
+          <svg class="landscape" viewBox="0 0 545 180" aria-hidden="true" shape-rendering="crispEdges">
+            <defs>
+              <linearGradient id="night" x2="0" y2="1">
+                <stop stop-color="#1c1f3d"/>
+                <stop offset=".32" stop-color="#514870"/>
+                <stop offset=".57" stop-color="#c17e97"/>
+                <stop offset=".76" stop-color="#ffbe98"/>
+              </linearGradient>
+              <radialGradient id="glow">
+                <stop stop-color="#ffe0a9" stop-opacity=".52"/>
+                <stop offset="1" stop-color="#ffada4" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="lake" x2="0" y2="1">
+                <stop stop-color="#846782"/>
+                <stop offset="1" stop-color="#232642"/>
+              </linearGradient>
+              <g id="cherry">
+                <path fill="#271e32" d="M-7 0h16v-23h9v-10h8v-12H12v9H5v-19H-9v14h-13v-8h-12v15h13v5h14z"/>
+                <path fill="#65364d" d="M-7 0h4v-36h-19v-5h-7v7h8v5h14zm0-48h6v7h-6zm16 16h5v-5h8v4h-4v6H9z"/>
+                <path fill="#7b405d" d="M-60-42v-19h11v-10h10v-9h25v-7h25v7h23v10h15v13h10v16H46v9H27v-8H13v-7h-23v6h-17v-5h-10v9h-16v-5z"/>
+                <path fill="#b85c79" d="M-60-61h11v-10h10v-9h25v-7h25v7h23v10h15v12H33v7H19v-7H2v8h-11v-6h-17v7h-13v-5h-13v9h-8z"/>
+                <path fill="#ec88a0" d="M-60-61h11v-10h10v-9h25v-7h25v7h12v6H6v6h-9v-5h-17v6h-13v9h-11v-4h-8v8h-8zm42 2v-5h12v5zm49-15h-7v7h7z"/>
+                <path fill="#ffd1b6" d="M-49-70h10v5h-10zm10-10h22v5h-17v4h-5zm25-7H3v5h-17zm-46 26h5v6h-5zm31-6h5v4h-5z"/>
+                <path fill="#d5748f" d="M-54-42h5v10h-5zm17-6h6v5h-6zm47-12h6v4h-6zm12 11h6v5h-6zm-20 2h4v8H2zm-29 9h5v5h-5z"/>
+              </g>
+            </defs>
+            <path fill="url(#night)" d="M0 0h545v180H0z"/>
+            <circle cx="393" cy="43" r="76" fill="url(#glow)"/>
+            <path fill="#fff1c9" d="M377 27h32v32h-32z"/>
+            <path fill="#ffdfb1" d="M377 48h6v5h7v6h-13zm23-21h9v9h-5v-4h-4z"/>
+            <path fill="#fff8d8" d="M262 22h2v2h-2zm40 20h2v2h-2zm49-26h2v2h-2zm66 39h2v2h-2zm-54 5h2v2h-2zm69-48h3v3h-3zm-48-4h1v1h-1zm-85 6h2v2h-2zm6 47h3v3h-3zm11-32h3v2h-3zm11 19h2v8h-2zm-3 3h8v2h-8z"/>
+            <path fill="#ffd7d7" opacity=".27" d="M252 37h23v-6h36v6h14v3h-73zm94 21h23v-3h17v3h13v3h-53zm56-38h19v-4h26v7h-45z"/>
+            <path fill="#775779" d="M211 109V83h47V68h23v9h20V63h19v11h14v9h19v14h12v7h16v-8h21v-9h12V72h26v-8h22v40h83v76H211z"/>
+            <path fill="#4c405f" d="M0 66h237v12h18v10h21V75h18v8h10v11h13v-7h20v10h10v8h18v8h24v-6h18v-9h12V87h17V74h33v36h76v70H0z"/>
+            <path fill="#2b2944" d="M0 125V90h272v7h28v7h27v8h21v6h19v7zm386 0v-6h17v-7h12v-6h12v-6h13V88h20v40z"/>
+            <path fill="url(#lake)" d="M0 125h545v55H0z"/>
+            <path fill="#ffbba9" opacity=".68" d="M356 125h42v2h-42zm15 4h35v2h-35zm-11 5h36v2h-36zm19 6h28v2h-28zm-10 7h24v2h-24zm12 7h9v2h-9z"/>
+            <path fill="#b791a7" opacity=".5" d="M305 127h37v2h-37zm23 9h19v2h-19zm20 5h18v2h-18zm-43 9h34v2h-34zm43 11h26v2h-26z"/>
+            <use href="#cherry" transform="translate(447 111) scale(.49)"/>
+            <use href="#cherry" transform="translate(501 100) scale(1.03)"/>
+            <use href="#cherry" transform="translate(565 73) scale(1.18)"/>
+            <path fill="#271f35" d="M309 180v-9h38v-11h33v-14h23v-18h21v-18h35V98h55V83h31v97z"/>
+            <path fill="#995276" d="M347 160h33v6h-33zm33-14h23v7h-23zm23-18h21v7h-21zm21-18h35v7h-35zm35-12h55v7h-55zm55-15h31v7h-31z"/>
+            <path fill="#ef94a3" d="M424 110h17v4h-17zm35-12h24v4h-24zm44-4h5v5h-5zm-82-30h5v4h-5zm23-6h3v4h-3zm17 16h4v4h-4zm29 12h3v3h-3zm34-14h5v5h-5zm-117 6h4v4h-4zm-11 23h4v4h-4zm-51-37h4v3h-4zm54 53h4v4h-4z"/>
+          </svg>
+          <div class="details">
+            <div class="eyebrow"><span lang="zh-Hans">继续游戏</span><span lang="en">CONTINUE PLAYING</span></div>
+            <h2>Cherry Picks</h2>
+            <div class="meta">1.21.1<i></i>NeoForge<i></i><span lang="zh-Hans">625 个包</span><span lang="en">625 packages</span></div>
+            <div class="time"><span lang="zh-Hans">上次游玩于 2 小时前</span><span lang="en">Last played 2 hours ago</span></div>
+            <div class="button play">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M6 4.9q0-2.4 2.2-1.1l12 7q1.9 1.2 0 2.4l-12 7Q6 21.5 6 19.1Z"/></svg>
+              <span lang="zh-Hans">开始</span><span lang="en">Play</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="setup">
+          <h2>Cherry Picks</h2>
+          <div class="options">
+            <div class="version">
+              <small lang="zh-Hans">游戏版本</small><small lang="en">Game Version</small>
+              1.21.1
+            </div>
+            <div class="loader">
+              <div>
+                <small lang="zh-Hans">模组加载器</small><small lang="en">Mod Loader</small>
+                NeoForge 21.1.234
+              </div>
+              <div class="edit">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <path d="M9 20H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3v3M10 8h6m-6 4h3M7 8h.1M7 12h.1M7 16h.1"/>
+                  <path d="m13 18 6.7-6.7a1.8 1.8 0 0 1 2.5 2.5l-6.7 6.7-3.4.9zM18 13l2.5 2.5"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="toolbar">
+            <div class="filter">
+              <svg class="icon" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.3"/><path d="m16 16 5 5"/></svg>
+              <span lang="zh-Hans">筛选包…</span><span lang="en">Filter packages…</span>
+              <svg class="icon" viewBox="0 0 24 24"><path d="M3 6h18M6 12h12M9 18h6"/></svg>
+            </div>
+            <span class="count">625 / 625</span>
+            <div class="rules">
+              <span><span lang="zh-Hans">规则数：</span><span lang="en">Rules: </span><b>1</b></span>
+              <div class="edit">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <path d="M9 20H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3v3M7 8h9M7 12h4M7 16h1"/>
+                  <path d="m15.7 12.9.5-1.3h2.3l.5 1.3 1.3.8 1.4-.3 1.1 2-1 1.1v1.6l1 1.1-1.1 2-1.4-.3-1.3.8-.5 1.3h-2.3l-.5-1.3-1.3-.8-1.4.3-1.1-2 1-1.1v-1.6l-1-1.1 1.1-2 1.4.3z"/>
+                  <circle cx="17.35" cy="17.3" r="1.5"/>
+                </svg>
+              </div>
+            </div>
+            <div class="button more">
+              <svg class="icon" viewBox="0 0 24 24"><path d="m3 18 12-12 3 3L6 21H3zM12 9l3 3M6 2v5M3.5 4.5h5M20 1v4m-2-2h4m-3 11v5m-2.5-2.5h5"/></svg>
+              <span lang="zh-Hans">获取更多</span><span lang="en">Get More</span>
+              <span class="drop"><svg class="icon" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
+            </div>
+          </div>
+          <div class="packages">
+            <div class="package">
+              <svg viewBox="0 0 44 44">
+                <rect width="44" height="44" fill="#e2e4eb"/>
+                <rect x="8" y="6" width="22" height="31" rx="10.5" fill="#515965"/>
+                <path d="M19 6v13M8 19h22" stroke="#aeb3c1" stroke-width="1.6"/>
+                <rect x="17.5" y="10" width="3" height="6" rx="1.5" fill="#f5f5f8"/>
+                <path d="M22 18v18l5-4 4 8 4-2-4-8h7z" stroke-width="1.7" stroke-linejoin="round" stroke="#343941" fill="white"/>
+              </svg>
+              <div class="name">Mouse Tweaks<small>@YaLTeR</small></div>
+              <span class="release">2.26.1</span><span class="switch"></span>
+            </div>
+            <div class="package">
+              <svg viewBox="0 0 44 44">
+                <rect width="44" height="44" fill="#ffede6"/>
+                <path fill="#753626" d="M20 15V9h3V6h4v4h-3v5z"/>
+                <path fill="#7b9c44" d="M12 7h6v2h3v3h-6v-2h-3z"/>
+                <path fill="#9a1f28" d="M8 17h4v-3h7v2h6v-2h7v3h4v6h-4v4h3v4h-4v4h-5v3h-8v-3h-5v-3h-3v-5h3v-4H8z"/>
+                <path fill="#ec4033" d="M9 18h5v-3h5v2h7v-2h4v3h4v4H9zm3 10h16v4H16v-2h-4z"/>
+                <path fill="#ffd784" d="M8 21h28v3h-5v3h4v2H10v-3h4v-2H8z"/>
+                <path fill="#fff4c8" d="M10 21h24v2H10zm6 3h12v3H16zm-3-7h5v2h-5z"/>
+              </svg>
+              <div class="name">AppleSkin<small>@squeek502</small></div>
+              <span class="release">3.0.8</span><span class="switch"></span>
+            </div>
+            <div class="package">
+              <svg viewBox="0 0 44 44">
+                <rect width="44" height="44" fill="#2f3936"/>
+                <path fill="#82b5a4" d="M16 7h12v3h6v6h3v12h-3v6h-6v3H16v-3h-6v-6H7V16h3v-6h6z"/>
+                <path fill="#bce0ce" d="M16 7h12v3h6v6h-5v-3H16v4h-4v11H7V16h3v-6h6z"/>
+                <path fill="#dff3d9" d="M13 12h6v3h-3v3h-4v-3h1zm12 16h5v3h-5z"/>
+                <path fill="#273936" d="M18 17h8v3h2v6h-3v2h-7v-3h-2v-5h2z"/>
+              </svg>
+              <div class="name">Jade<small>@Snownee</small></div>
+              <span class="release">15.10.5</span><span class="switch"></span>
+            </div>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+  <script>
+    const card = document.querySelector('article');
+    const observer = new ResizeObserver(([entry]) => {
+      card.style.transform = `scale(${entry.contentRect.width / 1200})`;
+    });
+    observer.observe(card.parentElement);
+    document.querySelector('nav').addEventListener('change', () => {
+      card.lang = document.querySelector('input[name="language"]:checked').value;
+    });
+  </script>
+</body>
+</html>
