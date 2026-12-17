@@ -1,8 +1,7 @@
 <a href="https://polymerium.dearain.dev">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/brand/banner-light.svg">
-    <img alt="Polymerium" src="assets/brand/banner-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-dark.en.webp">
+    <img alt="Polymerium — An open-source Minecraft launcher for Windows, macOS and Linux" src="assets/brand/banner-light.en.webp">
   </picture>
 </a>
 

@@ -1,8 +1,7 @@
 ﻿<a href="https://polymerium.dearain.dev">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-dark.zh.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/brand/banner-light.zh.svg">
-    <img alt="Polymerium" src="assets/brand/banner-light.zh.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-dark.zh.webp">
+    <img alt="Polymerium — 支持 Windows、macOS 和 Linux 的开源 Minecraft 启动器" src="assets/brand/banner-light.zh.webp">
   </picture>
 </a>
 

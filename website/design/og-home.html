@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Polymerium · Open Graph</title>
+  <title>Polymerium · Open Graph &amp; README</title>
   <style>
     * { box-sizing: border-box }
     body {
@@ -19,7 +19,7 @@
     main { width: min(1200px, 96vw, 169vh); padding: 16px 0 }
     nav, fieldset, .brand, .line, footer, .systems, .button, .toolbar, .filter,
     .options, .loader, .rules, .package, .meta { display: flex; align-items: center }
-    nav { justify-content: space-between; gap: 8px; margin-bottom: 12px; color: #626672; font-size: 12px }
+    nav { justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; color: #626672; font-size: 12px }
     fieldset { border: none; padding: 3px; margin: 0; border-radius: 10px; background: #d4d6db }
     label { padding: 5px 13px; border-radius: 7px; cursor: pointer; font-weight: 600 }
     label:has(:checked) { background: white; color: #171820; box-shadow: 0 1px 3px #0001 }
@@ -28,8 +28,8 @@
     .size { margin-right: auto; font-variant-numeric: tabular-nums }
     .frame { width: 100%; aspect-ratio: 1200 / 630; margin: auto; overflow: hidden; box-shadow: 0 6px 25px #37334714 }
     main:has(#small:checked) .frame { max-width: 360px }
-    @media (max-width: 490px) { .size { display: none } }
-    @media (max-width: 380px) { label { padding: 5px 8px } }
+    @media (max-width: 650px) { .size { display: none } }
+    @media (max-width: 470px) { label { padding: 5px 7px } }
 
     article {
       width: 1200px;
@@ -56,6 +56,7 @@
       stroke-linejoin: round;
     }
     .brand { position: absolute; left: 63px; top: 39px; gap: 11px; font-size: 31px; font-weight: 710; letter-spacing: -.025em }
+    .brand svg { color: #3a2e1c }
     h1 { position: absolute; top: 160px; left: 63px; margin: 0; font-weight: 760 }
     .line { height: 83px; font-size: 80px; line-height: 1; letter-spacing: -.026em; align-items: baseline }
     .line em { color: #a3a7b2; font-style: normal; margin-left: .18em }
@@ -67,7 +68,7 @@
     footer { position: absolute; left: 66px; bottom: 50px; height: 44px; gap: 22px }
     .site { font-size: 23px; font-weight: 650; letter-spacing: -.023em }
     .site span { color: #e5a327 }
-    .systems { color: #343840; gap: 20px; padding-left: 22px; border-left: 1px solid #b9bcc4 }
+    .systems { --cutout: #f5f6f8; color: #343840; gap: 20px; padding-left: 22px; border-left: 1px solid #b9bcc4 }
     .systems svg { fill: currentColor; width: 22px }
 
     .recent {
@@ -157,15 +158,53 @@
     .release { font-size: 15px; color: #767986; font-weight: 500; font-variant-numeric: tabular-nums; margin-right: 7px }
     .switch { background: linear-gradient(#ffc72b, #ffb600); border-radius: 14px; padding: 3px 3px 3px 23px; box-shadow: inset 0 1px 2px #b276002b }
     .switch::after { content: ""; display: block; width: 18px; height: 18px; border-radius: 50%; background: white; box-shadow: 0 1px 3px #764c0038 }
+
+    body:has(#dark:checked) {
+      background: #0d1117;
+      color: #f5f6fa;
+      nav { color: #b9beca }
+      fieldset { background: #21262d }
+      label:has(:checked) { background: #414855; color: #fff }
+      article {
+        background:
+          radial-gradient(ellipse 430px 280px at 86% 30%, #ce815532, transparent),
+          radial-gradient(ellipse 490px 480px at 69% 5%, #776fb239, transparent),
+          linear-gradient(115deg, #101318, #151922 65%, #11141a);
+      }
+      .brand svg { color: #e9e4d8 }
+      .line em { color: #848b9e }
+      .line small { color: #a1a9bc }
+      .tagline { color: #bdc4d3 }
+      .systems { --cutout: #12161c; color: #d6dbe5; border-color: #505563 }
+      .recent { outline: 1px solid #ffffff24; outline-offset: -1px; box-shadow: 0 12px 30px #0005 }
+      .setup {
+        color: #f2f3f7;
+        background: linear-gradient(125deg, #303442d9, #222630cc);
+        border-color: #ffffff24;
+        box-shadow: inset 0 1px 1px #ffffff0a, 0 16px 40px -8px #0007;
+      }
+      .version { background: #ffb91721 }
+      .version small { color: #ffd06a }
+      .loader, .rules { background: #ffffff10 }
+      .edit { background: #ffffff12; color: #e0e3ec }
+      .loader small, .toolbar, .name small, .release { color: #b6bbca }
+      .filter { background: #11141c73; color: #a9afbf; border-color: #ffffff26 }
+      .filter svg:last-child, .rules b { color: #e0e3ec }
+      .packages, .package { border-color: #ffffff17 }
+    }
   </style>
 </head>
 <body>
   <main>
     <nav aria-label="预览设置">
-      <span class="size">Open Graph　1200 × 630</span>
+      <span class="size">Open Graph / README　1200 × 630</span>
       <fieldset aria-label="预览尺寸">
         <label><input type="radio" name="size" checked>适应窗口</label>
         <label><input type="radio" name="size" id="small">缩略图</label>
+      </fieldset>
+      <fieldset aria-label="主题">
+        <label><input type="radio" name="theme" id="light" checked>浅色</label>
+        <label><input type="radio" name="theme" id="dark">深色</label>
       </fieldset>
       <fieldset aria-label="语言">
         <label><input type="radio" name="language" value="zh-Hans" checked>中文</label>
@@ -181,9 +220,9 @@
               <clipPath id="weave"><rect x="24" y="-10" width="12" height="12"/></clipPath>
             </defs>
             <g transform="translate(64 64) rotate(45) scale(.95)">
-              <use href="#link" x="-17" y="17" stroke="#3a2e1c"/>
+              <use href="#link" x="-17" y="17" stroke="currentColor"/>
               <use href="#link" x="17" y="-17" stroke="#eea93b"/>
-              <g transform="translate(-17 17)" clip-path="url(#weave)"><use href="#link" stroke="#3a2e1c"/></g>
+              <g transform="translate(-17 17)" clip-path="url(#weave)"><use href="#link" stroke="currentColor"/></g>
             </g>
           </svg>
           Polymerium
@@ -209,11 +248,11 @@
             </svg>
             <svg viewBox="0 0 32 34" style="width:27px">
               <path d="M16 1c-5 0-6 3.9-6.1 8.1C9.8 14 4.4 17 4.3 22.4l4 5.6q6.9 3 15 0l4.2-5.6C27.2 17 22 14.4 22 9 22 4 20.6 1 16 1Z"/>
-              <g fill="#f5f6f8">
+              <g fill="var(--cutout)">
                 <path d="M12.6 13q3.4 3.6 7 0C20 17 24 19.5 22 24.4c-1.6 4.6-10.6 4.5-12.3-.3C8 20.1 12 17.6 12.6 13Z"/>
                 <ellipse cx="13.2" cy="9.6" rx="1.6" ry="2.6"/><ellipse cx="18.5" cy="9.6" rx="1.8" ry="2.6"/><path d="M11.6 13q4-5 9 0l-4.5 2.7z"/>
               </g>
-              <path stroke="#f5f6f8" stroke-width="1.2" d="M2 25q3 .1 4-3 3-1 8 8-1 4-7 1l-6-1zM30 25q-3 .1-4-3-3-1-8 8 1 4 7 1l6-1z"/>
+              <path stroke="var(--cutout)" stroke-width="1.2" d="M2 25q3 .1 4-3 3-1 8 8-1 4-7 1l-6-1zM30 25q-3 .1-4-3-3-1-8 8 1 4 7 1l6-1z"/>
             </svg>
           </div>
         </footer>
