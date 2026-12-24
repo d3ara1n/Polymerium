@@ -23,8 +23,8 @@ using TridentCore.Core.Utilities;
 
 namespace Polymerium.Avalonia.PageModels;
 
-public partial class InstanceFilesPageModel(
-    ILogger<InstanceFilesPageModel> logger,
+public partial class PlayFilesPageModel(
+    ILogger<PlayFilesPageModel> logger,
     IViewContext<InstancePageModelBase.InstanceContextParameter> context,
     InstanceStateAggregator aggregator,
     InstanceManager instanceManager,

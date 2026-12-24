@@ -85,8 +85,7 @@ public partial class MaintenanceStoragePageModel(
     {
         if (model != null)
         {
-            navigationService.Navigate<InstancePage>(new InstancePageModel.CompositeParameter(model.Key,
-                                                         typeof(InstanceStoragePage)));
+            navigationService.OpenPlay(model.Key, typeof(InstanceStoragePage));
         }
     }
 

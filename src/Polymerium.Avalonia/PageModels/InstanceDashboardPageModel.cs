@@ -34,19 +34,29 @@ public partial class InstanceDashboardPageModel(
     PersistenceService persistenceService,
     ConfigurationService configurationService) : InstancePageModelBase(context, aggregator, instanceManager, profileManager)
 {
+    public sealed record LogPanelContext(InstanceContextParameter Context)
+        : InstanceContextParameter(Context.Basic, Context.Widgets, Context.Session);
+
+    public bool LogsOnly { get; } = context.Parameter is LogPanelContext;
+
     #region Instance State
 
     protected override void OnActivityStarted(InstanceActivity activity)
     {
         base.OnActivityStarted(activity);
 
-        if (activity is not InstanceActivity.Running running)
+        if (_isDisposed || activity is not InstanceActivity.Running running)
         {
             return;
         }
 
         StopMonitoring();
         IsOnAir = false;
+        if (LogsOnly)
+        {
+            ClearLogView();
+        }
+
         AttachProcess(running);
     }
 
@@ -64,21 +74,34 @@ public partial class InstanceDashboardPageModel(
     {
         base.OnActivityCompleted(activity);
 
-        if (activity is not InstanceActivity.Running)
+        if (_isDisposed || activity is not InstanceActivity.Running)
         {
             return;
         }
 
         IsOnAir = false;
         StopMonitoring();
+        if (LogsOnly)
+        {
+            // Keep the last live output in the open panel and offer log files created during this run.
+            AddLogFiles();
+            if (SelectedSource is LiveLogSourceModel)
+            {
+                return;
+            }
+        }
+
         UpdateLogSource(SelectedSource);
-        SessionCount = persistenceService.GetSessionCount(Basic.Key);
-        CrashCount = persistenceService.GetCrashCount(Basic.Key);
+        if (!LogsOnly)
+        {
+            SessionCount = persistenceService.GetSessionCount(Basic.Key);
+            CrashCount = persistenceService.GetCrashCount(Basic.Key);
+        }
     }
 
     private void AttachProcess(InstanceActivity.Running running)
     {
-        if (running.IsCompleted || running.Outcome is not null
+        if (_isDisposed || IsOnAir || running.IsCompleted || running.Outcome is not null
             || running is not { ProcessId: { } processId, RunStartedAt: { } startedAt }
             || _monitoringTokenSource is not null)
         {
@@ -86,8 +109,17 @@ public partial class InstanceDashboardPageModel(
         }
 
         IsOnAir = true;
-        MemoryAssigned = running.MaxMemory;
-        StartMonitoring(processId, startedAt);
+        if (!LogsOnly)
+        {
+            MemoryAssigned = running.MaxMemory;
+            StartMonitoring(processId, startedAt);
+        }
+        else if (SelectedSource is not LiveLogSourceModel)
+        {
+            SelectedSource = Sources[0];
+            return;
+        }
+
         UpdateLogSource(SelectedSource);
     }
 
@@ -181,10 +213,13 @@ public partial class InstanceDashboardPageModel(
     {
         configurationService.Value.PropertyChanged += OnConfigurationChanged;
         InitializeLogSources();
-        SelectedSource = Sources?.FirstOrDefault();
+        SelectedSource = Sources[0];
 
-        SessionCount = persistenceService.GetSessionCount(Basic.Key);
-        CrashCount = persistenceService.GetCrashCount(Basic.Key);
+        if (!LogsOnly)
+        {
+            SessionCount = persistenceService.GetSessionCount(Basic.Key);
+            CrashCount = persistenceService.GetCrashCount(Basic.Key);
+        }
 
         return Task.CompletedTask;
     }
@@ -215,14 +250,19 @@ public partial class InstanceDashboardPageModel(
     {
         // Live 源内容不变，只需添加一次；不关心具体目录，日志最终都会落在 build/logs。
         Sources.Clear();
-        var live = new LiveLogSourceModel();
-        Sources.Add(live);
+        Sources.Add(new LiveLogSourceModel());
+        AddLogFiles();
+    }
+
+    private void AddLogFiles()
+    {
         var dir = Path.Combine(PathDef.Default.DirectoryOfBuild(Basic.Key), "logs");
         if (Directory.Exists(dir))
         {
             var files = Directory.GetFiles(dir, "*.log", SearchOption.TopDirectoryOnly);
 
-            foreach (var file in files)
+            var existing = Sources.OfType<FileLogSourceModel>().Select(x => x.Path).ToHashSet();
+            foreach (var file in files.Where(path => !existing.Contains(path)))
             {
                 Sources.Add(new FileLogSourceModel { Path = file });
             }

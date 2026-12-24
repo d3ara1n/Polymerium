@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
+using System.ComponentModel;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
@@ -16,6 +17,7 @@ using Polymerium.Avalonia.Services;
 using Polymerium.Avalonia.Utilities;
 using TridentCore.Abstractions;
 using TridentCore.Abstractions.FileModels;
+using static TridentCore.Abstractions.Exporters.ExportManifest;
 using TridentCore.Core.Services;
 using TridentCore.Core.Utilities;
 
@@ -41,7 +43,7 @@ public partial class ModpackExporterDialogModel : ViewModelBase
         [
             new()
             {
-                Label = "curseforge",
+                Label = CurseForgeHelper.LABEL,
                 DisplayName = "CurseForge",
                 SupportsOnline = true,
                 SupportsOffline = true,
@@ -51,7 +53,7 @@ public partial class ModpackExporterDialogModel : ViewModelBase
             },
             new()
             {
-                Label = "modrinth",
+                Label = ModrinthHelper.LABEL,
                 DisplayName = "Modrinth",
                 SupportsOnline = true,
                 SupportsOffline = true,
@@ -61,7 +63,7 @@ public partial class ModpackExporterDialogModel : ViewModelBase
             },
             new()
             {
-                Label = "multimc",
+                Label = MultiMcHelper.LABEL,
                 DisplayName = "MultiMC",
                 SupportsOnline = false,
                 SupportsOffline = true,
@@ -110,22 +112,90 @@ public partial class ModpackExporterDialogModel : ViewModelBase
     public partial IReadOnlyList<PresetMenuItem> PresetMenu { get; private set; } = [];
 
     [ObservableProperty]
-    public partial IReadOnlyList<string> ExcludedPackages { get; set; } = [];
-
-    [ObservableProperty]
     public partial bool IsManagingPresets { get; set; }
 
     partial void OnPackDataChanged(PackDataModel oldValue, PackDataModel newValue)
     {
-        if (oldValue is not null) oldValue.ExcludedTags.CollectionChanged -= OnExcludedTagsChanged;
+        if (oldValue is not null)
+        {
+            oldValue.ExcludedTags.CollectionChanged -= OnExcludedTagsChanged;
+            oldValue.PropertyChanged -= OnSettingsChanged;
+        }
+
         newValue.ExcludedTags.CollectionChanged += OnExcludedTagsChanged;
-        RefreshExcludedPackages();
+        newValue.PropertyChanged += OnSettingsChanged;
+        OnPropertyChanged(nameof(IncludedSettings));
+        OnPropertyChanged(nameof(PackageGroups));
     }
 
-    private void OnExcludedTagsChanged(object? sender, NotifyCollectionChangedEventArgs args) => RefreshExcludedPackages();
+    public IReadOnlyList<ModpackExportSettingModel> IncludedSettings =>
+        [.. PackData.Options.IncludedOverrides
+                    .Where(x => x.Enabled && !x.Key.StartsWith("modpack.", StringComparison.Ordinal))
+                    .Select(x => x.Key)
+                    .Distinct()
+                    .Select(key => new ModpackExportSettingModel(key switch
+                    {
+                        Profile.OVERRIDE_JAVA_MAX_MEMORY => nameof(LanguageManager.Keys.ModpackExporterDialog_MemoryInMB),
+                        Profile.OVERRIDE_JAVA_ADDITIONAL_ARGUMENTS => nameof(LanguageManager.Keys.InstanceRuntimeSettingsModal_JavaAdditionalArgumentsLabelText),
+                        Profile.OVERRIDE_BEHAVIOR_CONNECT_SERVER => nameof(LanguageManager.Keys.InstanceRuntimeSettingsModal_QuickConnectLabelText),
+                        _ => key
+                    }, Source.InstanceOverrides.GetValueOrDefault(key)))];
 
-    private void RefreshExcludedPackages() =>
-        ExcludedPackages = [.. Source.Packages.Where(PackData.Options.Excludes).Select(x => x.Pref).Distinct()];
+    private void OnSettingsChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(PackDataModel.OfflineMode))
+        {
+            OnPropertyChanged(nameof(PackageGroups));
+        }
+        else if (e.PropertyName is nameof(PackDataModel.JavaMaxMemory) or nameof(PackDataModel.JavaAdditionalArguments)
+            or nameof(PackDataModel.ConnectServer))
+        {
+            OnPropertyChanged(nameof(IncludedSettings));
+        }
+    }
+
+    private void OnExcludedTagsChanged(object? sender, NotifyCollectionChangedEventArgs args) =>
+        OnPropertyChanged(nameof(PackageGroups));
+
+    private string? SelectedExporterLabel => SelectedOption switch
+    {
+        NativeExportOptionModel => "trident",
+        ExternalExportOptionModel => SelectedFormat?.Label,
+        _ => null
+    };
+
+    public IReadOnlyList<ModpackExportGroupModel> PackageGroups
+    {
+        get
+        {
+            if (SelectedExporterLabel is not { } label) return [];
+
+            var groups = Source.Packages.ToLookup(x => ExportPackageHelper.Classify(label, PackData.Options, x),
+                                                  x => x.Pref);
+            var result = new List<ModpackExportGroupModel>();
+            var warnings = groups[ExportPackageKind.MissingIds].Concat(groups[ExportPackageKind.ForeignIds]).ToList();
+            if (warnings.Count > 0)
+            {
+                result.Add(new(nameof(LanguageManager.Keys.ModpackExporterDialog_CheckOnlinePackages), warnings,
+                    nameof(LanguageManager.Keys.ModpackExporterDialog_CheckOnlinePackagesHint)));
+            }
+
+            Add(ExportPackageKind.Bundled, nameof(LanguageManager.Keys.ModpackExporterDialog_BundledInputs));
+            Add(ExportPackageKind.Reference, label == "trident"
+                ? nameof(LanguageManager.Keys.ModpackExporterDialog_EnabledReferences)
+                : nameof(LanguageManager.Keys.ModpackExporterDialog_OnlineInputs));
+            Add(ExportPackageKind.Download, nameof(LanguageManager.Keys.ModpackExporterDialog_OnlineInputs));
+            Add(ExportPackageKind.Disabled, nameof(LanguageManager.Keys.ModpackExporterDialog_RetainedDisabled));
+            Add(ExportPackageKind.Omitted, nameof(LanguageManager.Keys.ModpackExporterDialog_OmittedDisabled));
+            Add(ExportPackageKind.Excluded, nameof(LanguageManager.Keys.ModpackExporterDialog_ExcludedPackagesText));
+            return result;
+
+            void Add(ExportPackageKind kind, string title)
+            {
+                if (groups.Contains(kind)) result.Add(new(title, [.. groups[kind]]));
+            }
+        }
+    }
 
     private void RefreshPresetMenu()
     {
@@ -252,11 +322,12 @@ public partial class ModpackExporterDialogModel : ViewModelBase
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsAuthorVisible), nameof(IsVersionVisible), nameof(IsOfflineModeVisible),
-        nameof(IsPatchesWarningVisible), nameof(Result))]
+        nameof(IsPatchesWarningVisible), nameof(PackageGroups), nameof(Result))]
     public partial ExportOptionModel? SelectedOption { get; set; }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsAuthorVisible), nameof(IsVersionVisible), nameof(IsOfflineModeVisible), nameof(Result))]
+    [NotifyPropertyChangedFor(nameof(IsAuthorVisible), nameof(IsVersionVisible), nameof(IsOfflineModeVisible),
+        nameof(PackageGroups), nameof(Result))]
     public partial ModpackExporterFormatModel? SelectedFormat { get; set; }
 
     [ObservableProperty]
@@ -281,12 +352,7 @@ public partial class ModpackExporterDialogModel : ViewModelBase
     {
         get
         {
-            var label = SelectedOption switch
-            {
-                NativeExportOptionModel => "trident",
-                ExternalExportOptionModel => SelectedFormat?.Label,
-                _ => null
-            };
+            var label = SelectedExporterLabel;
             return label is null
                        ? null
                        : new(Source.Key,
@@ -334,5 +400,6 @@ public partial class ModpackExporterDialogModel : ViewModelBase
         bool HasPatches,
         string Name,
         string Author,
-        string Version);
+        string Version,
+        IReadOnlyDictionary<string, object> InstanceOverrides);
 }

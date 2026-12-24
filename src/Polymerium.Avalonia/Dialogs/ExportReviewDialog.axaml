@@ -1,0 +1,129 @@
+<husk:Dialog
+    x:Class="Polymerium.Avalonia.Dialogs.ExportReviewDialog"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:app="https://github.com/d3ara1n/Polymerium"
+    xmlns:export="clr-namespace:TridentCore.Abstractions.Exporters;assembly=TridentCore.Abstractions"
+    xmlns:husk="https://github.com/d3ara1n/Huskui.Avalonia"
+    Width="520"
+    x:DataType="app:ExportReviewDialogModel"
+    Title="{Translate {x:Static app:LanguageManager+Keys.ExportReviewDialog_Title}}"
+    IsPrimaryButtonVisible="True"
+    PrimaryText="{Translate {x:Static app:LanguageManager+Keys.ExportReviewDialog_Confirm}}"
+    Result="{Binding Manifest, Mode=OneWay}"
+    ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+    ScrollViewer.VerticalScrollBarVisibility="Auto">
+    <StackPanel Spacing="12">
+        <StackPanel Spacing="4">
+            <TextBlock FontWeight="{StaticResource ControlStrongFontWeight}" TextWrapping="Wrap">
+                <Run Text="{Binding Manifest.Name}" />
+                <Run Text=" · " />
+                <Run Text="{Binding Manifest.Version}" />
+            </TextBlock>
+            <WrapPanel ItemSpacing="8" LineSpacing="4">
+                <husk:Tag Content="{Binding Manifest.Format}" />
+                <husk:SwitchContainer TargetType="x:Boolean" Value="{Binding Manifest.Offline}">
+                    <husk:SwitchCase Value="True">
+                        <husk:Tag Content="{Translate {x:Static app:LanguageManager+Keys.ModpackExporterDialog_OfflineTagText}}" />
+                    </husk:SwitchCase>
+                    <husk:SwitchCase Value="False">
+                        <husk:Tag Content="{Translate {x:Static app:LanguageManager+Keys.ModpackExporterDialog_OnlineTagText}}" />
+                    </husk:SwitchCase>
+                </husk:SwitchContainer>
+                <TextBlock VerticalAlignment="Center" Text="{Binding Manifest.Minecraft}" />
+                <TextBlock VerticalAlignment="Center" Text="{Binding Manifest.Loader}" TextWrapping="Wrap" />
+            </WrapPanel>
+        </StackPanel>
+        <TextBlock
+            Foreground="{StaticResource ControlSecondaryForegroundBrush}"
+            Text="{Translate {x:Static app:LanguageManager+Keys.ExportReviewDialog_Description}}"
+            TextWrapping="Wrap" />
+        <husk:InfoBar Classes="Warning" IsVisible="{Binding HasPackageWarnings}">
+            <TextBlock Text="{Translate {x:Static app:LanguageManager+Keys.ExportReviewDialog_Warning}}" TextWrapping="Wrap" />
+        </husk:InfoBar>
+        <TextBox
+            PlaceholderText="{Translate {x:Static app:LanguageManager+Keys.ExportReviewDialog_Search}}"
+            Text="{Binding Filter, Mode=TwoWay}" />
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+            <TextBlock FontWeight="{StaticResource ControlStrongFontWeight}">
+                <Run Text="{Translate {x:Static app:LanguageManager+Keys.ExportReviewDialog_Entries}}" />
+                <Run Text=" " />
+                <Run Text="{Binding Entries.Count}" />
+                <Run Text="/" />
+                <Run Text="{Binding Manifest.Entries.Count}" />
+            </TextBlock>
+            <TextBlock Grid.Column="1">
+                <Run Text="{Translate {x:Static app:LanguageManager+Keys.ExportReviewDialog_Uncompressed}}" />
+                <Run Text=" " />
+                <Run Text="{Binding TotalSize, Converter={x:Static app:HumanizerConverters.ByteSize}}" />
+            </TextBlock>
+        </Grid>
+        <ScrollViewer MaxHeight="210" HorizontalScrollBarVisibility="Disabled">
+            <ItemsControl ItemsSource="{Binding Entries}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <VirtualizingStackPanel />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="export:ExportManifest+Entry">
+                        <Border Padding="0,6">
+                            <StackPanel Spacing="3">
+                                <TextBlock Text="{Binding Path}" TextWrapping="Wrap" />
+                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                                    <TextBlock
+                                        Foreground="{StaticResource ControlSecondaryForegroundBrush}"
+                                        Text="{app:LocalizedEnum {Binding Kind}}" />
+                                    <TextBlock
+                                        Grid.Column="1"
+                                        FontFamily="{DynamicResource CodeFontFamily}"
+                                        FontSize="{StaticResource SmallFontSize}"
+                                        Text="{Binding Sha256}"
+                                        TextTrimming="CharacterEllipsis"
+                                        ToolTip.Tip="{Binding Sha256}" />
+                                    <TextBlock Grid.Column="2" Text="{Binding Size, Converter={x:Static app:HumanizerConverters.ByteSize}}" />
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+        <StackPanel Spacing="6" IsVisible="{Binding Manifest.Packages.Count, Converter={x:Static husk:NumberConverters.IsNonZero}}">
+            <husk:Divider />
+            <TextBlock FontWeight="{StaticResource ControlStrongFontWeight}">
+                <Run Text="{Translate {x:Static app:LanguageManager+Keys.ExportReviewDialog_Packages}}" />
+                <Run Text=" " />
+                <Run Text="{Binding Packages.Count}" />
+                <Run Text="/" />
+                <Run Text="{Binding Manifest.Packages.Count}" />
+            </TextBlock>
+            <ScrollViewer MaxHeight="170" HorizontalScrollBarVisibility="Disabled">
+                <ItemsControl ItemsSource="{Binding Packages}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <VirtualizingStackPanel />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="export:ExportManifest+Package">
+                            <Border Padding="0,6">
+                                <StackPanel Spacing="3">
+                                    <TextBlock Text="{Binding Pref}" TextWrapping="Wrap" />
+                                    <TextBlock
+                                        Foreground="{StaticResource ControlSecondaryForegroundBrush}"
+                                        Text="{app:LocalizedEnum {Binding Kind}}"
+                                        TextWrapping="Wrap" />
+                                    <TextBlock
+                                        IsVisible="{Binding Target, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                        Text="{Binding Target}"
+                                        TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </StackPanel>
+    </StackPanel>
+</husk:Dialog>

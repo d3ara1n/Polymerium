@@ -44,15 +44,29 @@ public class InstanceCommandPaletteSource(
             keywords.AddRange(persistenceService.GetInstanceTags(key));
 
             var capturedKey = key;
+            var thumbnail = ThumbnailHelper.ForInstance(key);
             items.Add((pinned.Contains(key),
                        new($"instance:{key}",
                            CommandPaletteCategory.Instances,
                            profile.Name,
                            Symbol.Cube,
-                           () => navigationService.Navigate<InstancePage>(capturedKey),
+                           () => navigationService.OpenPlay(capturedKey),
                            subtitle,
-                           ThumbnailHelper.ForInstance(key),
+                           thumbnail,
                            keywords: keywords)));
+
+            items.Add((pinned.Contains(key),
+                       new($"studio:{key}", Category,
+                           $"{profile.Name} · {LanguageManager.Instance.StudioPage_OpenMenu.Current()}",
+                           Symbol.Wrench,
+                           () => navigationService.OpenStudio(capturedKey),
+                           subtitle, thumbnail, keywords: keywords, searchOnly: true)));
+            items.Add((pinned.Contains(key),
+                       new($"build:{key}", Category,
+                           $"{profile.Name} · {LanguageManager.Instance.StudioPage_Build.Current()}",
+                           Symbol.FolderZip,
+                           () => navigationService.OpenStudio(capturedKey, typeof(StudioBuildPage)),
+                           subtitle, thumbnail, keywords: [.. keywords, "Studio", "build", "export", "构建", "导出"], searchOnly: true)));
         }
 
         return items

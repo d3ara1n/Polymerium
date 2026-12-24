@@ -1,0 +1,28 @@
+<app:InstanceEnvironmentPage
+    x:Class="Polymerium.Avalonia.Pages.PlayPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:app="https://github.com/d3ara1n/Polymerium"
+    xmlns:husk="https://github.com/d3ara1n/Huskui.Avalonia"
+    Padding="0"
+    x:DataType="app:PlayPageModel"
+    ScrollViewer.VerticalScrollBarVisibility="Disabled">
+    <Grid RowDefinitions="Auto,*">
+        <ScrollViewer
+            Margin="12,0"
+            HorizontalScrollBarVisibility="Auto"
+            VerticalScrollBarVisibility="Disabled">
+            <TabStrip x:Name="Sections">
+                <TabStrip.ItemTemplate>
+                    <DataTemplate x:DataType="app:InstanceSubpageEntryModel">
+                        <husk:IconLabel
+                            Icon="{Binding Icon}"
+                            Spacing="6"
+                            Text="{app:LocalizedKey {Binding Label}}" />
+                    </DataTemplate>
+                </TabStrip.ItemTemplate>
+            </TabStrip>
+        </ScrollViewer>
+        <husk:Frame x:Name="ContentFrame" Grid.Row="1" />
+    </Grid>
+</app:InstanceEnvironmentPage>

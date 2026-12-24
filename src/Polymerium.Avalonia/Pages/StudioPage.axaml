@@ -1,0 +1,97 @@
+<app:InstanceEnvironmentPage
+    x:Class="Polymerium.Avalonia.Pages.StudioPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:app="https://github.com/d3ara1n/Polymerium"
+    xmlns:fi="using:FluentIcons.Avalonia"
+    xmlns:husk="https://github.com/d3ara1n/Huskui.Avalonia"
+    Padding="0"
+    x:DataType="app:StudioPageModel"
+    ScrollViewer.VerticalScrollBarVisibility="Disabled">
+    <Grid x:Name="Layout" ColumnDefinitions="Auto,*" RowDefinitions="3*,Auto,0">
+        <Border
+            Width="{Binding Session.IsStudioSidebarExpanded, Converter={x:Static app:InternalConverters.SidebarExpandedToWidth}}"
+            Margin="12,0,0,0"
+            Padding="8"
+            Background="{StaticResource CardBackgroundBrush}"
+            CornerRadius="{StaticResource MediumCornerRadius}">
+            <Grid RowDefinitions="Auto,*" RowSpacing="8">
+                <Button
+                    HorizontalContentAlignment="Stretch"
+                    Command="{Binding ToggleSidebarCommand}"
+                    Theme="{StaticResource GhostButtonTheme}">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                        <fi:SymbolIcon VerticalAlignment="Center" Symbol="PanelLeft" />
+                        <TextBlock
+                            Grid.Column="1"
+                            IsVisible="{Binding Session.IsStudioSidebarExpanded}"
+                            FontWeight="{StaticResource ControlStrongFontWeight}"
+                            Text="{Translate {x:Static app:LanguageManager+Keys.StudioPage_Title}}" />
+                    </Grid>
+                </Button>
+                <ListBox
+                    x:Name="Sections"
+                    Grid.Row="1"
+                    Padding="0"
+                    SelectionMode="Single"
+                    Theme="{StaticResource CleanListBoxTheme}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="app:InstanceSubpageEntryModel">
+                            <Grid
+                                ColumnDefinitions="Auto,*"
+                                ColumnSpacing="8"
+                                ToolTip.Tip="{app:LocalizedKey {Binding Label}}">
+                                <fi:SymbolIcon
+                                    VerticalAlignment="Center"
+                                    FontSize="{StaticResource MediumFontSize}"
+                                    Symbol="{Binding Icon}" />
+                                <TextBlock
+                                    Grid.Column="1"
+                                    VerticalAlignment="Center"
+                                    IsVisible="{Binding $parent[app:StudioPage].((app:StudioPageModel)DataContext).Session.IsStudioSidebarExpanded}"
+                                    Text="{app:LocalizedKey {Binding Label}}"
+                                    TextTrimming="CharacterEllipsis" />
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Grid>
+        </Border>
+        <husk:Frame x:Name="ContentFrame" Grid.Column="1" />
+        <Grid
+            Grid.Row="1"
+            Grid.ColumnSpan="2"
+            Margin="12,8"
+            ColumnDefinitions="Auto,*,Auto"
+            ColumnSpacing="8">
+            <ToggleButton
+                x:Name="LogToggle"
+                IsChecked="{Binding Session.IsStudioLogOpen, Mode=TwoWay}">
+                <husk:IconLabel
+                    Icon="PulseSquare"
+                    Spacing="6"
+                    Text="{Translate {x:Static app:LanguageManager+Keys.StudioPage_Logs}}" />
+            </ToggleButton>
+            <StackPanel
+                Grid.Column="2"
+                IsEnabled="{Binding $parent[app:InstanceShellPage].((app:InstanceShellPageModel)DataContext).State, Converter={x:Static husk:ObjectConverters.Match}, ConverterParameter=Idle}"
+                Orientation="Horizontal"
+                Spacing="8">
+                <Button Command="{Binding ConfigureRunCommand}"
+                        Content="{Translate {x:Static app:LanguageManager+Keys.StudioRunDialog_Title}}" />
+                <Button Classes="Primary" Command="{Binding RunCommand}">
+                    <husk:IconLabel
+                        Icon="Rocket"
+                        Spacing="6"
+                        Text="{Translate {x:Static app:LanguageManager+Keys.StudioPage_Run}}" />
+                </Button>
+            </StackPanel>
+        </Grid>
+        <ContentControl
+            x:Name="LogHost"
+            Grid.Row="2"
+            Grid.ColumnSpan="2"
+            HorizontalContentAlignment="Stretch"
+            VerticalContentAlignment="Stretch" />
+    </Grid>
+</app:InstanceEnvironmentPage>

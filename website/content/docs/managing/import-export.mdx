@@ -43,10 +43,25 @@ Right-click an idle instance and select **Duplicate Instance** to create a separ
 
 Open **Presets** at the bottom left of the export dialog. Choose **Save As…** to save the current settings as a new preset. Each preset has a submenu to load it, replace it with the current settings, or delete it. Loading fills in the form without changing the saved preset. Presets remember the export format and options such as tag exclusions, but not the version or output path. Open **Packages excluded by tags** to review the filtering before you export. Presets are not included in exported archives.
 
-1. Select an instance.
-2. Open the instance menu and choose **Export**.
-3. Choose **Trident** or an external format, then review the format-specific options and pack metadata.
-4. Review source association, offline mode, and excluded tags where available, then save the modpack archive. Pack Source files are included in the export.
+1. Choose **Build and export** from the instance menu to open Studio.
+2. Review the Pack Source and working copy differences. A file ignored in Workspace can still be exported from Pack Source. Save release details if you want them to be the defaults for future exports.
+3. Choose **Export Modpack** and select a format and options. Edits to the name, author and version here apply only to this export.
+4. Choose **Prepare build for review**. Preparing the file list can require package downloads. Check the archive paths, package versions and any omissions. Searching the list does not change the output.
+5. Confirm and choose a destination. If inputs change, review a new build instead of reusing the old confirmation.
+
+After a successful export, choose **Save build record** to keep a separate JSON file with the archive SHA-256, file hashes and package details. The page shows the latest successful build for this instance in the current session. A matching archive hash identifies the file you reviewed. It does not verify that the modpack launches or pin future online downloads.
+
+### Checking an exported modpack
+
+In **Studio → Build and export**, use the latest successful build from this session. If you moved the archive, select it again. A checksum mismatch stops the check before import.
+
+- **Check import** reads the archive into a temporary instance and checks the extracted files. Some formats contact package repositories.
+- **Verify deployment** also deploys the instance without starting the game.
+- **Deploy and test run** starts the game with a temporary trial account and bundled Java. A normal exit does not verify in-game behavior.
+
+Only run trusted modpacks. The temporary instance shares the download cache and is **not a security sandbox**. It does not copy your saves, personal launch settings or user patches. Aborting stops the validation game. Temporary saves are removed after exit. If the directory is retained, wait for all game processes to exit before removing it manually.
+
+Save the build record again to include the latest check. Previously saved JSON files do not change.
 
 ### What Gets Exported
 
@@ -69,9 +84,7 @@ Open **Presets** at the bottom left of the export dialog. Choose **Save As…** 
 
 Not all modpack formats work the same way under the hood:
 
-- **CurseForge and Modrinth** formats are **online** — they contain references (package URLs) to mods hosted on those platforms, not the actual mod files. When you import one, the launcher resolves those references and downloads the mods.
-
-  This means a CurseForge modpack should ideally only reference CurseForge mods, and a Modrinth modpack should only reference Modrinth mods. If you mix sources, the modpack won't pass platform review when publishing.
+- **CurseForge and Modrinth** can use an online manifest or bundle files offline. Online CurseForge manifests require numeric project and file IDs from CurseForge. Online Modrinth manifests use resolved download links. Check the package details before exporting.
 
 - **MultiMC** exports bundle files for offline use. Files supplied by a pack still need a suitable Minecraft version and loader when the instance is deployed.
 

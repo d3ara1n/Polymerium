@@ -1,5 +1,5 @@
 ﻿<app:Subpage
-    x:Class="Polymerium.Avalonia.Pages.InstanceWorkspacePage"
+    x:Class="Polymerium.Avalonia.Pages.StudioWorkspacePage"
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:app="https://github.com/d3ara1n/Polymerium"
@@ -11,7 +11,7 @@
     xmlns:trident="clr-namespace:TridentCore.Core.Services;assembly=TridentCore.Core"
     d:DesignHeight="680"
     d:DesignWidth="1040"
-    x:DataType="app:InstanceWorkspacePageModel"
+    x:DataType="app:StudioWorkspacePageModel"
     ScrollViewer.VerticalScrollBarVisibility="Disabled"
     mc:Ignorable="d">
     <app:Subpage.Styles>
@@ -72,7 +72,7 @@
         <!--  Shared Dual-Layer Explorer Template (Pack Source import/ and Local Data persist/)  -->
         <DataTemplate
             x:Key="LayerExplorerTemplate"
-            x:DataType="app:InstanceWorkspacePageModel">
+            x:DataType="app:StudioWorkspacePageModel">
             <husk:DropContainer
                 DragOver="LayerDropContainer_OnDragOver"
                 Drop="LayerDropContainer_OnDrop">
@@ -253,7 +253,7 @@
                                                                 BasedOn="{StaticResource {x:Type MenuItem}}"
                                                                 TargetType="MenuItem">
                                                                 <Setter Property="Header" Value="{Binding Label}" />
-                                                                <Setter Property="Command" Value="{Binding $parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).OpenLayerBreadcrumbCommand, FallbackValue={x:Null}}" />
+                                                                <Setter Property="Command" Value="{Binding $parent[app:StudioWorkspacePage].((app:StudioWorkspacePageModel)DataContext).OpenLayerBreadcrumbCommand, FallbackValue={x:Null}}" />
                                                                 <Setter Property="CommandParameter" Value="{Binding}" />
                                                             </ControlTheme>
                                                         </MenuFlyout.ItemContainerTheme>
@@ -284,7 +284,7 @@
                                                             Classes="Small"
                                                             Padding="4,2"
                                                             IsEnabled="{Binding !IsCurrent}"
-                                                            Command="{Binding $parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).OpenLayerBreadcrumbCommand, FallbackValue={x:Null}}"
+                                                            Command="{Binding $parent[app:StudioWorkspacePage].((app:StudioWorkspacePageModel)DataContext).OpenLayerBreadcrumbCommand, FallbackValue={x:Null}}"
                                                             CommandParameter="{Binding}"
                                                             Theme="{StaticResource GhostButtonTheme}"
                                                             ToolTip.Tip="{Binding RelativePath}">
@@ -354,13 +354,13 @@
                                                     <MenuFlyout>
                                                         <MenuItem
                                                             IsVisible="{Binding IsDirectory}"
-                                                            Command="{Binding $parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).EnterLayerDirectoryCommand, FallbackValue={x:Null}}"
+                                                            Command="{Binding $parent[app:StudioWorkspacePage].((app:StudioWorkspacePageModel)DataContext).EnterLayerDirectoryCommand, FallbackValue={x:Null}}"
                                                             CommandParameter="{Binding}"
                                                             Header="{Translate {x:Static app:LanguageManager+Keys.InstanceWorkspacePage_EnterFolderButtonText}}"
                                                             Icon="{fie:SymbolIcon Symbol=FolderOpen,
                                                                                   FontSize={StaticResource MediumFontSize}}" />
                                                         <MenuItem
-                                                            Command="{Binding $parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).TogglePersistKeepCommand, FallbackValue={x:Null}}"
+                                                            Command="{Binding $parent[app:StudioWorkspacePage].((app:StudioWorkspacePageModel)DataContext).TogglePersistKeepCommand, FallbackValue={x:Null}}"
                                                             CommandParameter="{Binding}"
                                                             Header="{Translate {x:Static app:LanguageManager+Keys.InstanceWorkspacePage_ToggleKeepButtonText}}"
                                                             Icon="{fie:SymbolIcon Symbol=Pin,
@@ -376,15 +376,15 @@
                                                             </MenuItem.IsVisible>
                                                         </MenuItem>
                                                         <MenuItem
-                                                            Command="{Binding $parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).TransferLayerEntryCommand, FallbackValue={x:Null}}"
+                                                            Command="{Binding $parent[app:StudioWorkspacePage].((app:StudioWorkspacePageModel)DataContext).TransferLayerEntryCommand, FallbackValue={x:Null}}"
                                                             CommandParameter="{Binding}"
                                                             Header="{Translate {x:Static app:LanguageManager+Keys.InstanceWorkspacePage_CopyToPersistButtonText}}"
                                                             IsVisible="{Binding Layer, Converter={x:Static husk:ObjectConverters.Match}, ConverterParameter=Import}"
                                                             Icon="{fie:SymbolIcon Symbol=ShieldCheckmark,
                                                                                   FontSize={StaticResource MediumFontSize}}" />
                                                         <MenuItem
-                                                            IsEnabled="{Binding !$parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).IsLocked, FallbackValue={x:False}}"
-                                                            Command="{Binding $parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).TransferLayerEntryCommand, FallbackValue={x:Null}}"
+                                                            IsEnabled="{Binding !$parent[app:StudioWorkspacePage].((app:StudioWorkspacePageModel)DataContext).IsLocked, FallbackValue={x:False}}"
+                                                            Command="{Binding $parent[app:StudioWorkspacePage].((app:StudioWorkspacePageModel)DataContext).TransferLayerEntryCommand, FallbackValue={x:Null}}"
                                                             CommandParameter="{Binding}"
                                                             Header="{Translate {x:Static app:LanguageManager+Keys.InstanceWorkspacePage_CopyToImportButtonText}}"
                                                             IsVisible="{Binding Layer, Converter={x:Static husk:ObjectConverters.Match}, ConverterParameter=Persist}"
@@ -405,8 +405,8 @@
                                                             Icon="{fie:SymbolIcon Symbol=FolderOpen,
                                                                                   FontSize={StaticResource MediumFontSize}}" />
                                                         <MenuItem
-                                                            IsVisible="{Binding $parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).CanModifyCurrentLayer, FallbackValue={x:False}}"
-                                                            Command="{Binding $parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).RemoveLayerEntryCommand, FallbackValue={x:Null}}"
+                                                            IsVisible="{Binding $parent[app:StudioWorkspacePage].((app:StudioWorkspacePageModel)DataContext).CanModifyCurrentLayer, FallbackValue={x:False}}"
+                                                            Command="{Binding $parent[app:StudioWorkspacePage].((app:StudioWorkspacePageModel)DataContext).RemoveLayerEntryCommand, FallbackValue={x:Null}}"
                                                             CommandParameter="{Binding}"
                                                             Header="{Translate {x:Static app:LanguageManager+Keys.InstanceWorkspacePage_DeleteEntryToolTip}}"
                                                             Icon="{fie:SymbolIcon Symbol=Delete,
@@ -593,7 +593,7 @@
                                                     <!--  Toggle .keep for Persist Directories  -->
                                                     <Button
                                                         Classes="Small Primary"
-                                                        Command="{Binding $parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).TogglePersistKeepCommand, FallbackValue={x:Null}}"
+                                                        Command="{Binding $parent[app:StudioWorkspacePage].((app:StudioWorkspacePageModel)DataContext).TogglePersistKeepCommand, FallbackValue={x:Null}}"
                                                         CommandParameter="{Binding}">
                                                         <Button.IsVisible>
                                                             <MultiBinding Converter="{x:Static BoolConverters.And}">
@@ -612,7 +612,7 @@
                                                     <!--  Copy Across Layer  -->
                                                     <Button
                                                         Classes="Small"
-                                                        Command="{Binding $parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).TransferLayerEntryCommand, FallbackValue={x:Null}}"
+                                                        Command="{Binding $parent[app:StudioWorkspacePage].((app:StudioWorkspacePageModel)DataContext).TransferLayerEntryCommand, FallbackValue={x:Null}}"
                                                         CommandParameter="{Binding}">
                                                         <husk:SwitchContainer
                                                             TargetType="trident:WorkspaceService+LayerKind"
@@ -651,8 +651,8 @@
                                                     </Button>
                                                     <Button
                                                         Classes="Small"
-                                                        IsVisible="{Binding $parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).CanModifyCurrentLayer, FallbackValue={x:False}}"
-                                                        Command="{Binding $parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).RemoveLayerEntryCommand, FallbackValue={x:Null}}"
+                                                        IsVisible="{Binding $parent[app:StudioWorkspacePage].((app:StudioWorkspacePageModel)DataContext).CanModifyCurrentLayer, FallbackValue={x:False}}"
+                                                        Command="{Binding $parent[app:StudioWorkspacePage].((app:StudioWorkspacePageModel)DataContext).RemoveLayerEntryCommand, FallbackValue={x:Null}}"
                                                         CommandParameter="{Binding}"
                                                         ToolTip.Tip="{Translate {x:Static app:LanguageManager+Keys.InstanceWorkspacePage_DeleteEntryToolTip}}">
                                                         <fi:SymbolIcon
@@ -669,9 +669,9 @@
                                         <Panel Grid.Row="1">
                                             <app:WorkspacePreviewHost
                                                 IsVisible="{Binding !IsDirectory}"
-                                                ForceLoadCommand="{Binding $parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).ForceLoadLayerPreviewCommand, FallbackValue={x:Null}}"
-                                                IsLoading="{Binding $parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).IsLayerPreviewLoading, FallbackValue={x:False}}"
-                                                Preview="{Binding $parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).SelectedLayerPreview, FallbackValue={x:Null}}" />
+                                                ForceLoadCommand="{Binding $parent[app:StudioWorkspacePage].((app:StudioWorkspacePageModel)DataContext).ForceLoadLayerPreviewCommand, FallbackValue={x:Null}}"
+                                                IsLoading="{Binding $parent[app:StudioWorkspacePage].((app:StudioWorkspacePageModel)DataContext).IsLayerPreviewLoading, FallbackValue={x:False}}"
+                                                Preview="{Binding $parent[app:StudioWorkspacePage].((app:StudioWorkspacePageModel)DataContext).SelectedLayerPreview, FallbackValue={x:Null}}" />
                                             <StackPanel
                                                 MaxWidth="420"
                                                 HorizontalAlignment="Center"
@@ -699,7 +699,7 @@
                                                 <Button
                                                     HorizontalAlignment="Center"
                                                     Classes="Primary"
-                                                    Command="{Binding $parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).EnterLayerDirectoryCommand, FallbackValue={x:Null}}"
+                                                    Command="{Binding $parent[app:StudioWorkspacePage].((app:StudioWorkspacePageModel)DataContext).EnterLayerDirectoryCommand, FallbackValue={x:Null}}"
                                                     CommandParameter="{Binding}">
                                                     <husk:IconLabel
                                                         Icon="FolderOpen"
@@ -749,6 +749,23 @@
         IsLocked="{Binding IsLocked}"
         LayerEntries="{Binding LayerEntries}">
         <DockPanel VerticalSpacing="10">
+            <Grid
+                DockPanel.Dock="Top"
+                ColumnDefinitions="*,Auto"
+                ColumnSpacing="8"
+                IsVisible="{Binding Review, Converter={x:Static ObjectConverters.IsNotNull}}">
+                <TextBlock
+                    VerticalAlignment="Center"
+                    Foreground="{StaticResource ControlSecondaryForegroundBrush}"
+                    Text="{Translate {x:Static app:LanguageManager+Keys.StudioBuildPage_ReviewHint}}"
+                    TextWrapping="Wrap" />
+                <Button
+                    Grid.Column="1"
+                    Classes="Small"
+                    Command="{Binding $parent[app:StudioPage].NavigateCommand}"
+                    CommandParameter="{x:Type app:StudioBuildPage}"
+                    Content="{Translate {x:Static app:LanguageManager+Keys.StudioBuildPage_ReturnToBuild}}" />
+            </Grid>
             <!--  Top Command Strip  -->
             <Border
                 DockPanel.Dock="Top"
@@ -1183,13 +1200,13 @@
                                                             <Border.ContextFlyout>
                                                                 <MenuFlyout>
                                                                     <MenuItem
-                                                                        Command="{Binding $parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).ToggleFolderCheckCommand, FallbackValue={x:Null}}"
+                                                                        Command="{Binding $parent[app:StudioWorkspacePage].((app:StudioWorkspacePageModel)DataContext).ToggleFolderCheckCommand, FallbackValue={x:Null}}"
                                                                         CommandParameter="{Binding}"
                                                                         Header="{Translate {x:Static app:LanguageManager+Keys.InstanceWorkspacePage_SelectAllToolTip}}"
                                                                         Icon="{fie:SymbolIcon Symbol=SelectAllOn,
                                                                                               FontSize={StaticResource MediumFontSize}}" />
                                                                     <MenuItem
-                                                                        Command="{Binding $parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).IgnoreFolderCommand, FallbackValue={x:Null}}"
+                                                                        Command="{Binding $parent[app:StudioWorkspacePage].((app:StudioWorkspacePageModel)DataContext).IgnoreFolderCommand, FallbackValue={x:Null}}"
                                                                         CommandParameter="{Binding DirectoryPath}"
                                                                         Header="{Translate {x:Static app:LanguageManager+Keys.InstanceWorkspacePage_IgnoreFolderToolTip}}"
                                                                         Icon="{fie:SymbolIcon Symbol=EyeOff,
@@ -1265,33 +1282,33 @@
                                                                 <Classes.Selected>
                                                                     <MultiBinding Converter="{x:Static app:InternalConverters.AreEqual}">
                                                                         <Binding />
-                                                                        <Binding Path="$parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).SelectedChange" />
+                                                                        <Binding Path="$parent[app:StudioWorkspacePage].((app:StudioWorkspacePageModel)DataContext).SelectedChange" />
                                                                     </MultiBinding>
                                                                 </Classes.Selected>
                                                                 <Border.ContextFlyout>
                                                                     <MenuFlyout>
                                                                         <MenuItem
-                                                                            IsEnabled="{Binding !$parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).IsLocked, FallbackValue={x:False}}"
-                                                                            Command="{Binding $parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).StageSingleCommand, FallbackValue={x:Null}}"
+                                                                            IsEnabled="{Binding !$parent[app:StudioWorkspacePage].((app:StudioWorkspacePageModel)DataContext).IsLocked, FallbackValue={x:False}}"
+                                                                            Command="{Binding $parent[app:StudioWorkspacePage].((app:StudioWorkspacePageModel)DataContext).StageSingleCommand, FallbackValue={x:Null}}"
                                                                             CommandParameter="{Binding}"
                                                                             Header="{Translate {x:Static app:LanguageManager+Keys.InstanceWorkspacePage_ApplyButtonText}}"
                                                                             Icon="{fie:SymbolIcon Symbol=ArrowExport,
                                                                                                   FontSize={StaticResource MediumFontSize}}" />
                                                                         <MenuItem
-                                                                            Command="{Binding $parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).RestoreSingleCommand, FallbackValue={x:Null}}"
+                                                                            Command="{Binding $parent[app:StudioWorkspacePage].((app:StudioWorkspacePageModel)DataContext).RestoreSingleCommand, FallbackValue={x:Null}}"
                                                                             CommandParameter="{Binding}"
                                                                             Header="{Translate {x:Static app:LanguageManager+Keys.InstanceWorkspacePage_DiscardButtonText}}"
                                                                             Icon="{fie:SymbolIcon Symbol=ArrowImport,
                                                                                                   FontSize={StaticResource MediumFontSize}}" />
                                                                         <MenuItem
-                                                                            Command="{Binding $parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).PromoteChangeToPersistCommand, FallbackValue={x:Null}}"
+                                                                            Command="{Binding $parent[app:StudioWorkspacePage].((app:StudioWorkspacePageModel)DataContext).PromoteChangeToPersistCommand, FallbackValue={x:Null}}"
                                                                             CommandParameter="{Binding}"
                                                                             Header="{Translate {x:Static app:LanguageManager+Keys.InstanceWorkspacePage_PromoteToPersistButtonText}}"
                                                                             Icon="{fie:SymbolIcon Symbol=ShieldCheckmark,
                                                                                                   FontSize={StaticResource MediumFontSize}}" />
                                                                         <Separator />
                                                                         <MenuItem
-                                                                            Command="{Binding $parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).IgnoreChangeCommand, FallbackValue={x:Null}}"
+                                                                            Command="{Binding $parent[app:StudioWorkspacePage].((app:StudioWorkspacePageModel)DataContext).IgnoreChangeCommand, FallbackValue={x:Null}}"
                                                                             CommandParameter="{Binding}"
                                                                             Header="{Translate {x:Static app:LanguageManager+Keys.InstanceWorkspacePage_IgnoreFileMenuText}}"
                                                                             Icon="{fie:SymbolIcon Symbol=EyeOff,
@@ -1361,7 +1378,7 @@
                                                                             Text="{Binding FileName}"
                                                                             TextTrimming="CharacterEllipsis" />
                                                                         <TextBlock
-                                                                            IsVisible="{Binding !$parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).IsGroupedView, FallbackValue={x:False}}"
+                                                                            IsVisible="{Binding !$parent[app:StudioWorkspacePage].((app:StudioWorkspacePageModel)DataContext).IsGroupedView, FallbackValue={x:False}}"
                                                                             FontSize="{StaticResource SmallFontSize}"
                                                                             Foreground="{StaticResource ControlSecondaryForegroundBrush}"
                                                                             Text="{Binding RelativePath}"
@@ -1466,13 +1483,13 @@
                                                             <Classes.Selected>
                                                                 <MultiBinding Converter="{x:Static app:InternalConverters.AreEqual}">
                                                                     <Binding />
-                                                                    <Binding Path="$parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).SelectedChange" />
+                                                                    <Binding Path="$parent[app:StudioWorkspacePage].((app:StudioWorkspacePageModel)DataContext).SelectedChange" />
                                                                 </MultiBinding>
                                                             </Classes.Selected>
                                                             <Border.ContextFlyout>
                                                                 <MenuFlyout>
                                                                     <MenuItem
-                                                                        Command="{Binding $parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).UnignoreChangeCommand, FallbackValue={x:Null}}"
+                                                                        Command="{Binding $parent[app:StudioWorkspacePage].((app:StudioWorkspacePageModel)DataContext).UnignoreChangeCommand, FallbackValue={x:Null}}"
                                                                         CommandParameter="{Binding}"
                                                                         Header="{Translate {x:Static app:LanguageManager+Keys.InstanceWorkspacePage_UnignoreFileToolTip}}"
                                                                         Icon="{fie:SymbolIcon Symbol=Eye,
@@ -1801,7 +1818,7 @@
                                                                 <Button
                                                                     Classes="Small Primary"
                                                                     IsVisible="{Binding IsIgnored}"
-                                                                    Command="{Binding $parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).UnignoreChangeCommand, FallbackValue={x:Null}}"
+                                                                    Command="{Binding $parent[app:StudioWorkspacePage].((app:StudioWorkspacePageModel)DataContext).UnignoreChangeCommand, FallbackValue={x:Null}}"
                                                                     CommandParameter="{Binding}">
                                                                     <husk:IconLabel
                                                                         Icon="Eye"
@@ -1809,10 +1826,10 @@
                                                                 </Button>
                                                                 <Button
                                                                     Classes="Small"
-                                                                    Classes.Primary="{Binding !$parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).IsLocked, FallbackValue={x:False}}"
+                                                                    Classes.Primary="{Binding !$parent[app:StudioWorkspacePage].((app:StudioWorkspacePageModel)DataContext).IsLocked, FallbackValue={x:False}}"
                                                                     IsVisible="{Binding Kind, Converter={x:Static husk:ObjectConverters.NotMatch}, ConverterParameter=Deleted}"
-                                                                    IsEnabled="{Binding !$parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).IsLocked, FallbackValue={x:False}}"
-                                                                    Command="{Binding $parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).StageSingleCommand, FallbackValue={x:Null}}"
+                                                                    IsEnabled="{Binding !$parent[app:StudioWorkspacePage].((app:StudioWorkspacePageModel)DataContext).IsLocked, FallbackValue={x:False}}"
+                                                                    Command="{Binding $parent[app:StudioWorkspacePage].((app:StudioWorkspacePageModel)DataContext).StageSingleCommand, FallbackValue={x:Null}}"
                                                                     CommandParameter="{Binding}">
                                                                     <husk:IconLabel
                                                                         Icon="ArrowExport"
@@ -1820,8 +1837,8 @@
                                                                 </Button>
                                                                 <Button
                                                                     Classes="Small"
-                                                                    Classes.Primary="{Binding $parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).IsLocked, FallbackValue={x:False}}"
-                                                                    Command="{Binding $parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).RestoreSingleCommand, FallbackValue={x:Null}}"
+                                                                    Classes.Primary="{Binding $parent[app:StudioWorkspacePage].((app:StudioWorkspacePageModel)DataContext).IsLocked, FallbackValue={x:False}}"
+                                                                    Command="{Binding $parent[app:StudioWorkspacePage].((app:StudioWorkspacePageModel)DataContext).RestoreSingleCommand, FallbackValue={x:Null}}"
                                                                     CommandParameter="{Binding}">
                                                                     <husk:IconLabel
                                                                         Icon="ArrowImport"
@@ -1830,7 +1847,7 @@
                                                                 <Button
                                                                     Classes="Small"
                                                                     Padding="7,5"
-                                                                    Command="{Binding $parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).OpenDifferCommand, FallbackValue={x:Null}}"
+                                                                    Command="{Binding $parent[app:StudioWorkspacePage].((app:StudioWorkspacePageModel)DataContext).OpenDifferCommand, FallbackValue={x:Null}}"
                                                                     CommandParameter="{Binding}"
                                                                     ToolTip.Tip="{Translate {x:Static app:LanguageManager+Keys.InstanceWorkspacePage_FullscreenDiffToolTip}}">
                                                                     <fi:SymbolIcon
@@ -1847,21 +1864,21 @@
                                                                     <Button.Flyout>
                                                                         <MenuFlyout>
                                                                             <MenuItem
-                                                                                Command="{Binding $parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).PromoteChangeToPersistCommand, FallbackValue={x:Null}}"
+                                                                                Command="{Binding $parent[app:StudioWorkspacePage].((app:StudioWorkspacePageModel)DataContext).PromoteChangeToPersistCommand, FallbackValue={x:Null}}"
                                                                                 CommandParameter="{Binding}"
                                                                                 Header="{Translate {x:Static app:LanguageManager+Keys.InstanceWorkspacePage_PromoteToPersistButtonText}}"
                                                                                 Icon="{fie:SymbolIcon Symbol=ShieldCheckmark,
                                                                                                       FontSize={StaticResource MediumFontSize}}" />
                                                                             <MenuItem
                                                                                 IsVisible="{Binding !IsIgnored}"
-                                                                                Command="{Binding $parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).IgnoreChangeCommand, FallbackValue={x:Null}}"
+                                                                                Command="{Binding $parent[app:StudioWorkspacePage].((app:StudioWorkspacePageModel)DataContext).IgnoreChangeCommand, FallbackValue={x:Null}}"
                                                                                 CommandParameter="{Binding}"
                                                                                 Header="{Translate {x:Static app:LanguageManager+Keys.InstanceWorkspacePage_IgnoreFileMenuText}}"
                                                                                 Icon="{fie:SymbolIcon Symbol=EyeOff,
                                                                                                       FontSize={StaticResource MediumFontSize}}" />
                                                                             <MenuItem
                                                                                 IsVisible="{Binding IsIgnored}"
-                                                                                Command="{Binding $parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).UnignoreChangeCommand, FallbackValue={x:Null}}"
+                                                                                Command="{Binding $parent[app:StudioWorkspacePage].((app:StudioWorkspacePageModel)DataContext).UnignoreChangeCommand, FallbackValue={x:Null}}"
                                                                                 CommandParameter="{Binding}"
                                                                                 Header="{Translate {x:Static app:LanguageManager+Keys.InstanceWorkspacePage_UnignoreFileToolTip}}"
                                                                                 Icon="{fie:SymbolIcon Symbol=Eye,
@@ -1929,9 +1946,9 @@
                                                     <!--  Inline Multi-Format Preview Host  -->
                                                     <app:WorkspacePreviewHost
                                                         Grid.Row="1"
-                                                        ForceLoadCommand="{Binding $parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).ForceLoadChangePreviewCommand, FallbackValue={x:Null}}"
-                                                        IsLoading="{Binding $parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).IsChangePreviewLoading, FallbackValue={x:False}}"
-                                                        Preview="{Binding $parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).SelectedChangePreview, FallbackValue={x:Null}}" />
+                                                        ForceLoadCommand="{Binding $parent[app:StudioWorkspacePage].((app:StudioWorkspacePageModel)DataContext).ForceLoadChangePreviewCommand, FallbackValue={x:Null}}"
+                                                        IsLoading="{Binding $parent[app:StudioWorkspacePage].((app:StudioWorkspacePageModel)DataContext).IsChangePreviewLoading, FallbackValue={x:False}}"
+                                                        Preview="{Binding $parent[app:StudioWorkspacePage].((app:StudioWorkspacePageModel)DataContext).SelectedChangePreview, FallbackValue={x:Null}}" />
                                                 </Grid>
                                             </DataTemplate>
                                         </husk:PlaceholderContainer.SourceTemplate>
@@ -2056,12 +2073,12 @@
                                             <DataTemplate x:DataType="x:String">
                                                 <Button
                                                     Classes="FilterPill"
-                                                    Command="{Binding $parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).SelectUntrackedTopDirectoryFilterCommand, FallbackValue={x:Null}}"
+                                                    Command="{Binding $parent[app:StudioWorkspacePage].((app:StudioWorkspacePageModel)DataContext).SelectUntrackedTopDirectoryFilterCommand, FallbackValue={x:Null}}"
                                                     CommandParameter="{Binding}">
                                                     <Classes.Active>
                                                         <MultiBinding Converter="{x:Static app:InternalConverters.AreEqual}">
                                                             <Binding />
-                                                            <Binding Path="$parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).SelectedUntrackedTopDirectory" />
+                                                            <Binding Path="$parent[app:StudioWorkspacePage].((app:StudioWorkspacePageModel)DataContext).SelectedUntrackedTopDirectory" />
                                                         </MultiBinding>
                                                     </Classes.Active>
                                                     <Panel>
@@ -2102,20 +2119,20 @@
                                                             <Classes.Selected>
                                                                 <MultiBinding Converter="{x:Static app:InternalConverters.AreEqual}">
                                                                     <Binding />
-                                                                    <Binding Path="$parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).SelectedUntracked" />
+                                                                    <Binding Path="$parent[app:StudioWorkspacePage].((app:StudioWorkspacePageModel)DataContext).SelectedUntracked" />
                                                                 </MultiBinding>
                                                             </Classes.Selected>
                                                             <Border.ContextFlyout>
                                                                 <MenuFlyout>
                                                                     <MenuItem
-                                                                        IsEnabled="{Binding !$parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).IsLocked, FallbackValue={x:False}}"
-                                                                        Command="{Binding $parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).PromoteUntrackedToImportCommand, FallbackValue={x:Null}}"
+                                                                        IsEnabled="{Binding !$parent[app:StudioWorkspacePage].((app:StudioWorkspacePageModel)DataContext).IsLocked, FallbackValue={x:False}}"
+                                                                        Command="{Binding $parent[app:StudioWorkspacePage].((app:StudioWorkspacePageModel)DataContext).PromoteUntrackedToImportCommand, FallbackValue={x:Null}}"
                                                                         CommandParameter="{Binding}"
                                                                         Header="{Translate {x:Static app:LanguageManager+Keys.InstanceWorkspacePage_PromoteToImportButtonText}}"
                                                                         Icon="{fie:SymbolIcon Symbol=ArrowExport,
                                                                                               FontSize={StaticResource MediumFontSize}}" />
                                                                     <MenuItem
-                                                                        Command="{Binding $parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).PromoteUntrackedToPersistCommand, FallbackValue={x:Null}}"
+                                                                        Command="{Binding $parent[app:StudioWorkspacePage].((app:StudioWorkspacePageModel)DataContext).PromoteUntrackedToPersistCommand, FallbackValue={x:Null}}"
                                                                         CommandParameter="{Binding}"
                                                                         Header="{Translate {x:Static app:LanguageManager+Keys.InstanceWorkspacePage_PromoteToPersistButtonText}}"
                                                                         Icon="{fie:SymbolIcon Symbol=ShieldCheckmark,
@@ -2294,8 +2311,8 @@
                                                         Spacing="6">
                                                         <Button
                                                             Classes="Small Primary"
-                                                            IsVisible="{Binding !$parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).IsLocked, FallbackValue={x:False}}"
-                                                            Command="{Binding $parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).PromoteUntrackedToImportCommand, FallbackValue={x:Null}}"
+                                                            IsVisible="{Binding !$parent[app:StudioWorkspacePage].((app:StudioWorkspacePageModel)DataContext).IsLocked, FallbackValue={x:False}}"
+                                                            Command="{Binding $parent[app:StudioWorkspacePage].((app:StudioWorkspacePageModel)DataContext).PromoteUntrackedToImportCommand, FallbackValue={x:Null}}"
                                                             CommandParameter="{Binding}">
                                                             <husk:IconLabel
                                                                 Icon="ArrowExport"
@@ -2303,8 +2320,8 @@
                                                         </Button>
                                                         <Button
                                                             Classes="Small"
-                                                            Classes.Primary="{Binding $parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).IsLocked, FallbackValue={x:False}}"
-                                                            Command="{Binding $parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).PromoteUntrackedToPersistCommand, FallbackValue={x:Null}}"
+                                                            Classes.Primary="{Binding $parent[app:StudioWorkspacePage].((app:StudioWorkspacePageModel)DataContext).IsLocked, FallbackValue={x:False}}"
+                                                            Command="{Binding $parent[app:StudioWorkspacePage].((app:StudioWorkspacePageModel)DataContext).PromoteUntrackedToPersistCommand, FallbackValue={x:Null}}"
                                                             CommandParameter="{Binding}">
                                                             <husk:IconLabel
                                                                 Icon="ShieldCheckmark"
@@ -2336,9 +2353,9 @@
 
                                             <app:WorkspacePreviewHost
                                                 Grid.Row="1"
-                                                ForceLoadCommand="{Binding $parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).ForceLoadUntrackedPreviewCommand, FallbackValue={x:Null}}"
-                                                IsLoading="{Binding $parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).IsUntrackedPreviewLoading, FallbackValue={x:False}}"
-                                                Preview="{Binding $parent[app:InstanceWorkspacePage].((app:InstanceWorkspacePageModel)DataContext).SelectedUntrackedPreview, FallbackValue={x:Null}}" />
+                                                ForceLoadCommand="{Binding $parent[app:StudioWorkspacePage].((app:StudioWorkspacePageModel)DataContext).ForceLoadUntrackedPreviewCommand, FallbackValue={x:Null}}"
+                                                IsLoading="{Binding $parent[app:StudioWorkspacePage].((app:StudioWorkspacePageModel)DataContext).IsUntrackedPreviewLoading, FallbackValue={x:False}}"
+                                                Preview="{Binding $parent[app:StudioWorkspacePage].((app:StudioWorkspacePageModel)DataContext).SelectedUntrackedPreview, FallbackValue={x:Null}}" />
                                         </Grid>
                                     </DataTemplate>
                                 </husk:PlaceholderContainer.SourceTemplate>

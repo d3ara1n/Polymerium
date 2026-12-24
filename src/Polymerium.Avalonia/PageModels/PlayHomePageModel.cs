@@ -32,7 +32,7 @@ using TridentCore.Core.Utilities;
 
 namespace Polymerium.Avalonia.PageModels;
 
-public partial class InstanceHomePageModel(
+public partial class PlayHomePageModel(
     IViewContext<InstancePageModelBase.InstanceContextParameter> context,
     ProfileManager profileManager,
     OverlayService overlayService,

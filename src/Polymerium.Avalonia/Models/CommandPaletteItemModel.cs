@@ -14,7 +14,8 @@ public partial class CommandPaletteItemModel(
     string? subtitle = null,
     Uri? thumbnail = null,
     string? shortcutHint = null,
-    IReadOnlyList<string>? keywords = null) : ObservableObject
+    IReadOnlyList<string>? keywords = null,
+    bool searchOnly = false) : ObservableObject
 {
     public string Id { get; } = id;
 
@@ -31,6 +32,8 @@ public partial class CommandPaletteItemModel(
     public string? ShortcutHint { get; } = shortcutHint;
 
     public IReadOnlyList<string> Keywords { get; } = keywords ?? [];
+
+    public bool SearchOnly { get; } = searchOnly;
 
     public Action Execute { get; } = execute;
 

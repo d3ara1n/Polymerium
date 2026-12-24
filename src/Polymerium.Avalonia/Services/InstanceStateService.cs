@@ -95,7 +95,7 @@ public class InstanceStateService(
 
     public sealed class PackSourceState : StateBase
     {
-        public int FileCount { get; init; }
+        public IReadOnlyList<string> Paths { get; init; } = [];
     }
 
     #endregion
@@ -508,23 +508,16 @@ public class InstanceStateService(
 
     private static PackSourceState ProbePackSource(string key, CancellationToken token)
     {
-        var root = new DirectoryInfo(PathDef.Default.DirectoryOfImport(key));
-        var count = 0;
-
-        if (root.Exists)
+        var root = PathDef.Default.DirectoryOfImport(key);
+        var paths = new List<string>();
+        foreach (var file in DeploymentFileHelper.EnumerateFilesWithoutLinks(root))
         {
-            foreach (var _ in root.EnumerateFiles("*", SearchOption.AllDirectories))
-            {
-                if (token.IsCancellationRequested)
-                {
-                    break;
-                }
-
-                count++;
-            }
+            token.ThrowIfCancellationRequested();
+            paths.Add(Path.GetRelativePath(root, file));
         }
 
-        return new() { FileCount = count };
+        paths.Sort(FileHelper.PathComparer);
+        return new() { Paths = paths };
     }
 
     #endregion

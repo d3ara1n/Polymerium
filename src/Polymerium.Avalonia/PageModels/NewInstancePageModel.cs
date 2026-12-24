@@ -179,7 +179,7 @@ public partial class NewInstancePageModel(
             New = ImportedPack?.Path
         });
 
-        navigationService.Navigate<InstancePage>(key.Key);
+        navigationService.OpenPlay(key.Key);
     }
 
     #endregion

@@ -165,12 +165,15 @@ public partial class MainWindowContext : ObservableObject
     {
         if (key is not null)
         {
-            _navigationService.Navigate<InstancePage>(key);
+            _navigationService.OpenPlay(key);
         }
     }
 
     [RelayCommand]
-    private Task ExportInstanceAsync(string? key) => _instanceService.ExportInstanceAsync(key);
+    private void OpenStudio(string key) => _navigationService.OpenStudio(key);
+
+    [RelayCommand]
+    private void OpenBuild(string key) => _navigationService.OpenStudio(key, typeof(StudioBuildPage));
 
     [RelayCommand]
     private Task DuplicateInstanceAsync(string? key) => _instanceService.DuplicateInstanceAsync(key);

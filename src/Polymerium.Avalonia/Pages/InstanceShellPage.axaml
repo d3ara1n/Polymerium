@@ -1,0 +1,126 @@
+﻿<app:ScopedPage
+    x:Class="Polymerium.Avalonia.Pages.InstanceShellPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:async="clr-namespace:AsyncImageLoader;assembly=AsyncImageLoader.Avalonia"
+    xmlns:app="https://github.com/d3ara1n/Polymerium"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:fi="using:FluentIcons.Avalonia"
+    xmlns:husk="https://github.com/d3ara1n/Huskui.Avalonia"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Padding="0"
+    d:DesignHeight="600"
+    d:DesignWidth="700"
+    x:DataType="app:InstanceShellPageModel"
+    IsHeaderVisible="False"
+    ScrollViewer.VerticalScrollBarVisibility="Disabled"
+    mc:Ignorable="d">
+    <Panel>
+        <husk:DropContainer
+            DragOver="DropContainer_OnDragOver"
+            Drop="DropContainer_OnDrop">
+            <husk:DropContainer.Overlay>
+                <Panel
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center">
+                    <Rectangle
+                        Fill="{StaticResource ControlInteractiveBackgroundBrush}"
+                        RadiusX="6"
+                        RadiusY="6"
+                        Stroke="{StaticResource ControlInteractiveBorderBrush}"
+                        StrokeDashArray="6,2"
+                        StrokeJoin="Round"
+                        StrokeLineCap="Round"
+                        StrokeThickness="2" />
+                    <StackPanel
+                        Margin="48,36"
+                        Opacity="{StaticResource Overlay1Opacity}"
+                        Spacing="12">
+                        <fi:SymbolIcon
+                            Height="42"
+                            HorizontalAlignment="Center"
+                            Foreground="{StaticResource ControlWhiteForegroundBrush}"
+                            Symbol="DocumentAdd" />
+                    </StackPanel>
+                </Panel>
+            </husk:DropContainer.Overlay>
+            <Grid RowDefinitions="Auto,*">
+                <Grid
+                    Margin="12,10"
+                    ColumnDefinitions="Auto,Auto,*,Auto,Auto"
+                    ColumnSpacing="8">
+                    <Button
+                        Grid.Column="0"
+                        Classes="Small"
+                        Command="{Binding $parent[husk:Frame].GoBackCommand}"
+                        Theme="{StaticResource GhostButtonTheme}">
+                        <fi:SymbolIcon Symbol="ArrowLeft" />
+                    </Button>
+                    <Border Grid.Column="1" Width="32" Height="32" ClipToBounds="True"
+                            CornerRadius="{StaticResource SmallCornerRadius}">
+                        <Image async:ImageLoader.Source="{Binding Basic.Thumbnail}" Stretch="Uniform" />
+                    </Border>
+                    <StackPanel Grid.Column="2" VerticalAlignment="Center" Spacing="1">
+                        <TextBlock
+                            FontWeight="{StaticResource ControlStrongFontWeight}"
+                            Text="{Binding Basic.Name}"
+                            ToolTip.Tip="{Binding Basic.Name}"
+                            TextTrimming="CharacterEllipsis" />
+                        <TextBlock FontSize="{StaticResource SmallFontSize}"
+                                   Foreground="{StaticResource ControlSecondaryForegroundBrush}"
+                                   TextTrimming="CharacterEllipsis">
+                            <Run Text="{Binding Basic.Version}" />
+                            <Run Text=" · " />
+                            <Run Text="{app:LocalizedKey {Binding Basic.LoaderLabel}}" />
+                        </TextBlock>
+                    </StackPanel>
+                    <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center" Spacing="4">
+                        <Button
+                            Classes="Small"
+                            Command="{Binding OpenRuntimeSettingsCommand}"
+                            ToolTip.Tip="{Translate {x:Static app:LanguageManager+Keys.InstanceRuntimeSettingsModal_Title}}"
+                            Theme="{StaticResource GhostButtonTheme}">
+                            <fi:SymbolIcon Symbol="Settings" />
+                        </Button>
+                        <Button Classes="Small" Theme="{StaticResource GhostButtonTheme}">
+                            <fi:SymbolIcon Symbol="MoreHorizontal" />
+                            <Button.Flyout>
+                                <MenuFlyout>
+                                    <MenuItem
+                                        Command="{Binding ImportFromFileCommand}"
+                                        Header="{Translate {x:Static app:LanguageManager+Keys.InstancePage_ImportAssetLabelText}}">
+                                        <MenuItem.IsEnabled>
+                                            <MultiBinding Converter="{x:Static BoolConverters.And}">
+                                                <Binding Path="State" Converter="{x:Static husk:ObjectConverters.NotMatch}" ConverterParameter="Updating" />
+                                                <Binding Path="State" Converter="{x:Static husk:ObjectConverters.NotMatch}" ConverterParameter="Deploying" />
+                                            </MultiBinding>
+                                        </MenuItem.IsEnabled>
+                                    </MenuItem>
+                                    <MenuItem
+                                        Command="{Binding ManageSnapshotsCommand}"
+                                        IsEnabled="{Binding State, Converter={x:Static husk:ObjectConverters.Match}, ConverterParameter=Idle}"
+                                        Header="{Translate {x:Static app:LanguageManager+Keys.InstancePage_ManageSnapshotsLabelText}}" />
+                                    <MenuItem
+                                        Command="{Binding OpenFolderCommand}"
+                                        Header="{Translate {x:Static app:LanguageManager+Keys.InstancePage_OpenFolderLabelText}}" />
+                                </MenuFlyout>
+                            </Button.Flyout>
+                        </Button>
+                    </StackPanel>
+                    <TabStrip
+                        x:Name="Environments"
+                        Grid.Column="4"
+                        VerticalAlignment="Center"
+                        Theme="{StaticResource SegmentedTabStripTheme}">
+                        <TabStrip.ItemTemplate>
+                            <DataTemplate x:DataType="app:InstanceSubpageEntryModel">
+                                <TextBlock Text="{Binding Label}" />
+                            </DataTemplate>
+                        </TabStrip.ItemTemplate>
+                    </TabStrip>
+                </Grid>
+                <husk:Frame x:Name="Workspace" Grid.Row="1" />
+            </Grid>
+        </husk:DropContainer>
+    </Panel>
+</app:ScopedPage>

@@ -3,16 +3,12 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
-using Avalonia.Platform.Storage;
 using CommunityToolkit.Mvvm.Input;
 using DynamicData;
 using Huskui.Avalonia.Models;
-using Polymerium.Avalonia.DialogModels;
-using Polymerium.Avalonia.Dialogs;
 using Polymerium.Avalonia.Exceptions;
 using Polymerium.Avalonia.Models;
 using Polymerium.Avalonia.Modals;
-using Polymerium.Avalonia.PageModels;
 using Polymerium.Avalonia.Pages;
 using Polymerium.Avalonia.Utilities;
 using TridentCore.Abstractions;
@@ -31,7 +27,6 @@ namespace Polymerium.Avalonia.Services;
 public class InstanceService
 {
     private readonly ConfigurationService _configurationService;
-    private readonly ExporterAgent _exporterAgent;
     private readonly InstanceManager _instanceManager;
     private readonly NavigationService _navigationService;
     private readonly NotificationService _notificationService;
@@ -47,7 +42,6 @@ public class InstanceService
         PersistenceService persistenceService,
         OverlayService overlayService,
         NotificationService notificationService,
-        ExporterAgent exporterAgent,
         NavigationService navigationService)
     {
         _instanceManager = instanceManager;
@@ -56,7 +50,6 @@ public class InstanceService
         _persistenceService = persistenceService;
         _overlayService = overlayService;
         _notificationService = notificationService;
-        _exporterAgent = exporterAgent;
         _navigationService = navigationService;
         instanceManager.AccountUpdated += OnAccountUpdated;
 
@@ -85,7 +78,7 @@ public class InstanceService
         _persistenceService.SetPinnedInstance(key, false);
     }
 
-    public void DeployAndLaunch(string key, LaunchMode mode)
+    public void DeployAndLaunch(string key, LaunchMode mode, StudioRunOptions? trial = null)
     {
         var selector = _persistenceService.GetAccountSelector(key);
         var account = selector is null ? null : _persistenceService.GetAccount(selector.Uuid);
@@ -99,28 +92,29 @@ public class InstanceService
         var profile = _profileManager.GetImmutable(key);
         var vault = CreateJavaVault(profile, _configurationService.Value);
         var deploy = new DeployOptions(false);
-        var launch =
-            new LaunchOptions(additionalArguments:
-                              profile.GetOverride(Profile.OVERRIDE_JAVA_ADDITIONAL_ARGUMENTS,
-                                                  _configurationService.Value.GameJavaAdditionalArguments),
-                              maxMemory:
-                              profile.GetOverride(Profile.OVERRIDE_JAVA_MAX_MEMORY,
-                                                  _configurationService.Value.GameJavaMaxMemory),
-                              windowSize:
-                              (profile.GetOverride(Profile.OVERRIDE_WINDOW_WIDTH,
-                                                   _configurationService.Value.GameWindowInitialWidth),
-                               profile.GetOverride(Profile.OVERRIDE_WINDOW_HEIGHT,
-                                                   _configurationService.Value.GameWindowInitialHeight)),
-                              quickConnectAddress:
-                              profile.GetOverride<string>(Profile.OVERRIDE_BEHAVIOR_CONNECT_SERVER),
-                              commandWrapperTemplate:
-                              profile.GetOverride(Profile.OVERRIDE_BEHAVIOR_COMMAND_WRAPPER,
-                                                  _configurationService.Value.GameCommandWrapper),
-                              launchMode: mode,
-                              account: cooked,
-                              brand: Program.Brand);
+        var launch = CreateLaunchOptions(profile, _configurationService.Value, cooked, mode, trial);
         _instanceManager.DeployAndLaunch(key, deploy, launch, vault);
     }
+
+    internal static LaunchOptions CreateLaunchOptions(
+        Profile profile,
+        Configuration defaults,
+        IAccount? account,
+        LaunchMode mode,
+        StudioRunOptions? trial = null) =>
+        new(additionalArguments: trial?.JavaArguments
+                              ?? profile.GetOverride(Profile.OVERRIDE_JAVA_ADDITIONAL_ARGUMENTS,
+                                                     defaults.GameJavaAdditionalArguments),
+            maxMemory: trial?.MaxMemory ?? profile.GetOverride(Profile.OVERRIDE_JAVA_MAX_MEMORY, defaults.GameJavaMaxMemory),
+            windowSize: (profile.GetOverride(Profile.OVERRIDE_WINDOW_WIDTH, defaults.GameWindowInitialWidth),
+                         profile.GetOverride(Profile.OVERRIDE_WINDOW_HEIGHT, defaults.GameWindowInitialHeight)),
+            quickConnectAddress: trial is null
+                                     ? profile.GetOverride<string>(Profile.OVERRIDE_BEHAVIOR_CONNECT_SERVER)
+                                     : trial.QuickConnect,
+            commandWrapperTemplate: profile.GetOverride(Profile.OVERRIDE_BEHAVIOR_COMMAND_WRAPPER, defaults.GameCommandWrapper),
+            launchMode: mode,
+            account: account,
+            brand: Program.Brand);
 
     public void Deploy(string key, bool? fullCheckMode = null)
     {
@@ -166,11 +160,14 @@ public class InstanceService
                                         new GrowlAction(LanguageManager.Instance.InstanceService_ConfigureJavaActionText.Current(),
                                                         new RelayCommand(() => _navigationService.Navigate<SettingsPage>())));
 
-    public void Play(string key)
+    public void Play(string key) => TryLaunchManaged(key);
+
+    public bool TryLaunchManaged(string key, StudioRunOptions? trial = null)
     {
         try
         {
-            DeployAndLaunch(key, LaunchMode.Managed);
+            DeployAndLaunch(key, LaunchMode.Managed, trial);
+            return true;
         }
         catch (NoCompatibleJavaException ex)
         {
@@ -187,6 +184,8 @@ public class InstanceService
                                                      .Replace("{0}", key),
                                             thumbnail: ThumbnailHelper.ForInstance(key));
         }
+
+        return false;
     }
 
     // WARNING: explicit nulls bind to the configurable Deploy overload instead of recursing into this one-arg wrapper
@@ -276,8 +275,7 @@ public class InstanceService
     {
         if (key != null)
         {
-            _navigationService.Navigate<InstancePage>(new InstancePageModel.CompositeParameter(key,
-                                                          typeof(InstancePropertiesPage)));
+            _navigationService.OpenPlay(key, typeof(InstancePropertiesPage));
         }
     }
 
@@ -285,8 +283,7 @@ public class InstanceService
     {
         if (key != null)
         {
-            _navigationService.Navigate<InstancePage>(new InstancePageModel.CompositeParameter(key,
-                                                          typeof(InstanceSetupPage)));
+            _navigationService.OpenPlay(key, typeof(InstanceSetupPage));
         }
     }
 
@@ -325,155 +322,6 @@ public class InstanceService
         finally
         {
             progress.Dismiss();
-        }
-    }
-
-    public async Task ExportInstanceAsync(string? key)
-    {
-        if (key is not null && _profileManager.TryGetImmutable(key, out var profile))
-        {
-            var loaderLabel = "None";
-            if (profile.Setup.Loader is not null && LoaderHelper.TryParse(profile.Setup.Loader, out var loader))
-            {
-                loaderLabel = LoaderHelper.ToDisplayLabel(loader.Identity, loader.Version);
-            }
-
-            var overrideName = profile.GetOverride<string>(Profile.OVERRIDE_MODPACK_NAME);
-            var overrideAuthor = profile.GetOverride<string>(Profile.OVERRIDE_MODPACK_AUTHOR);
-            var overrideVersion = profile.GetOverride<string>(Profile.OVERRIDE_MODPACK_VERSION);
-
-            var user = string.Empty;
-            var account = _persistenceService.GetAccounts().FirstOrDefault(x => x.IsDefault);
-            if (account != null)
-            {
-                user = AccountHelper.ToCooked(account).Username;
-            }
-
-            PackExportSettings settings;
-            try
-            {
-                settings = await _exporterAgent.ReadSettingsAsync(key);
-            }
-            catch (Exception ex)
-            {
-                _notificationService.PopMessage(ex,
-                                                LanguageManager.Instance.MainWindow_ReadPackConfigDangerNotificationTitle.Current(),
-                                                GrowlLevel.Warning,
-                                                ThumbnailHelper.ForInstance(key));
-                return;
-            }
-
-            var availableTags = profile.Setup.Packages.SelectMany(x => x.Tags).Distinct().OrderBy(x => x).ToList();
-
-            var patchIndex = await PatchStorageHelper.ReadIndexAtAsync(PathDef.Default.DirectoryOfPatches(key));
-            var dialog = _overlayService.CreateDialog<ModpackExporterDialog>(
-                new ModpackExporterDialogModel.Parameter(key,
-                    profile.Name,
-                    settings,
-                    availableTags,
-                    [.. profile.Setup.Packages],
-                    loaderLabel,
-                    patchIndex.Import.Count > 0,
-                    !string.IsNullOrEmpty(overrideName) ? overrideName : profile.Name,
-                    !string.IsNullOrEmpty(overrideAuthor) ? overrideAuthor : user,
-                    !string.IsNullOrEmpty(overrideVersion) ? overrideVersion : "1.0.0"));
-            if (await _overlayService.PopDialogAsync(dialog) && dialog.ConfirmedResult is { } model)
-            {
-                var top = TopLevelHelper.GetTopLevel();
-                var storage = top.StorageProvider;
-                if (storage.CanSave)
-                {
-                    var name = model.Name;
-                    var author = model.Author;
-                    var version = model.Version;
-                    var storageItem = await storage.SaveFilePickerAsync(new()
-                    {
-                        SuggestedStartLocation =
-                            await storage
-                               .TryGetWellKnownFolderAsync(WellKnownFolder
-                                                              .Downloads),
-                        SuggestedFileName = $"{name}.{version}",
-                        DefaultExtension = "zip",
-                        FileTypeChoices =
-                        [
-                            new(LanguageManager.Instance.Shared_ZipArchiveFileTypeText.Current())
-                            {
-                                Patterns = ["*.zip"]
-                            }
-                        ]
-                    });
-                    if (storageItem is not null)
-                    {
-                        profile.SetOverride(Profile.OVERRIDE_MODPACK_NAME, name);
-                        profile.SetOverride(Profile.OVERRIDE_MODPACK_AUTHOR, author);
-                        profile.SetOverride(Profile.OVERRIDE_MODPACK_VERSION, version);
-                        var notification = _notificationService.PopProgress(name,
-                                                                            LanguageManager.Instance.MainWindow_ExportModpackProgressingNotificationMessage.Current(),
-                                                                            thumbnail: ThumbnailHelper
-                                                                               .ForInstance(key));
-                        try
-                        {
-                            var label = model.SelectedExporterLabel;
-                            using var container = await Task.Run(async () => await _exporterAgent.ExportAsync(model.Options,
-                                                                                 label,
-                                                                                 key,
-                                                                                 name,
-                                                                                 author,
-                                                                                 version,
-                                                                                 PurifyRecipeGroups));
-                            notification.Report(50);
-                            await using var stream = await storageItem.OpenWriteAsync();
-                            await Task.Run(async () =>
-                            {
-                                await _exporterAgent.PackCompressedAsync(stream, container);
-                            });
-                            notification.Report(100);
-                            await Task.Delay(TimeSpan.FromSeconds(1));
-                            var path = storageItem.TryGetLocalPath();
-                            _notificationService.PopMessage(path ?? LanguageManager.Instance.Enum_Unknown.Current(),
-                                                            LanguageManager.Instance.MainWindow_ExportModpackSuccessNotificationTitle.Current(),
-                                                            thumbnail: ThumbnailHelper.ForInstance(key));
-                        }
-                        catch (Exception ex)
-                        {
-                            _notificationService.PopMessage(ex,
-                                                            LanguageManager.Instance.MainWindow_ExportModpackDangerNotificationTitle.Current(),
-                                                            thumbnail: ThumbnailHelper.ForInstance(key));
-                        }
-                        finally
-                        {
-                            notification.Dispose();
-                        }
-                    }
-                }
-            }
-
-        }
-    }
-
-    // WARNING: recipe 是宿主本地概念（配方数据不随包分发），导出前统一净化为 collection 分组，
-    //  消费者侧以同名集合呈现而非悬空的 recipe 引用。
-    private void PurifyRecipeGroups(Profile profile)
-    {
-        string Map(string? source)
-        {
-            if (source is null || !RecipeHelper.TryGetId(source, out var id))
-            {
-                return source!;
-            }
-
-            return CollectionHelper.ToUri(_persistenceService.GetRecipe(id)?.Name ?? id);
-        }
-
-        foreach (var entry in profile.Setup.Packages)
-        {
-            entry.Source = Map(entry.Source);
-        }
-
-        var orders = profile.Setup.SourceOrders;
-        for (var i = 0; i < orders.Count; i++)
-        {
-            orders[i] = Map(orders[i]);
         }
     }
 

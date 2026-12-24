@@ -1,8 +1,6 @@
 using System;
 using System.IO;
-using System.Threading;
 using System.Threading.Tasks;
-using Avalonia.Controls;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -10,23 +8,19 @@ using CommunityToolkit.Mvvm.Input;
 using Huskui.Avalonia.Models;
 using Huskui.Avalonia.Mvvm.Activation;
 using Polymerium.Avalonia.Assets;
-using Polymerium.Avalonia.Dialogs;
-using Polymerium.Avalonia.Models;
+using Polymerium.Avalonia.Modals;
 using Polymerium.Avalonia.Pages;
 using Polymerium.Avalonia.Services;
 using Polymerium.Avalonia.Utilities;
 using TridentCore.Abstractions;
 using TridentCore.Abstractions.FileModels;
 using TridentCore.Core.Services;
-using TridentCore.Core.Services.Profiles;
 using TridentCore.Core.Utilities;
 
 namespace Polymerium.Avalonia.PageModels;
 
 public partial class InstancePropertiesPageModel : InstancePageModelBase
 {
-    private ProfileGuard? _owned;
-
     public InstancePropertiesPageModel(
         IViewContext<InstanceContextParameter> context,
         ProfileManager profileManager,
@@ -35,48 +29,17 @@ public partial class InstancePropertiesPageModel : InstancePageModelBase
         OverlayService overlayService,
         NotificationService notificationService,
         NavigationService navigationService,
-        ConfigurationService configurationService,
         PersistenceService persistenceService,
         InstanceService instanceService) : base(context, aggregator, instanceManager, profileManager)
     {
-        _context = context ?? throw new ArgumentNullException(nameof(context));
         _overlayService = overlayService;
         _notificationService = notificationService;
         _navigationService = navigationService;
-        _configurationService = configurationService;
         _persistenceService = persistenceService;
         _instanceService = instanceService;
     }
 
     #region Other
-
-    private string AccessOverrideString(string key)
-    {
-        // ReSharper disable once ConditionIsAlwaysTrueOrFalseAccordingToNullableAPIContract
-        if (_owned != null && _owned.Value.Overrides.TryGetValue(key, out var result) && result != null)
-        {
-            return result.ToString() ?? string.Empty;
-        }
-
-        return string.Empty;
-    }
-
-    private void WriteOverride(string key, object? value)
-    {
-        if (_owned == null)
-        {
-            return;
-        }
-
-        if (value is not null)
-        {
-            _owned.Value.Overrides[key] = value;
-        }
-        else
-        {
-            _owned.Value.Overrides.Remove(key);
-        }
-    }
 
     private async Task WriteIconAsync()
     {
@@ -102,8 +65,12 @@ public partial class InstancePropertiesPageModel : InstancePageModelBase
             var extension = FileHelper.GuessBitmapExtension(stream);
             stream.Position = 0;
             var iconPath = PathDef.Default.FileOfIcon(Basic.Key, extension);
-            await using var writer = new FileStream(iconPath, FileMode.Create, FileAccess.Write);
-            await stream.CopyToAsync(writer);
+            await using (var writer = new FileStream(iconPath, FileMode.Create, FileAccess.Write))
+            {
+                await stream.CopyToAsync(writer);
+            }
+
+            ProfileManager.NotifyAttachmentsChanged(Basic.Key);
         }
         catch (Exception ex)
         {
@@ -125,59 +92,13 @@ public partial class InstancePropertiesPageModel : InstancePageModelBase
         ThumbnailOverwrite = Basic.Thumbnail;
     }
 
-    protected override Task OnInitializeAsync(CancellationToken token)
-    {
-        if (ProfileManager.TryGetMutable(Basic.Key, out var guard))
-        {
-            _owned = guard;
-        }
-
-        #region Update Overrides & Perferences
-
-        JavaHomeOverride = AccessOverrideString(Profile.OVERRIDE_JAVA_HOME);
-        JavaHomeWatermark = LanguageManager.Instance.InstancePropertiesPage_JavaHomePlaceholder.Current();
-        JavaMaxMemoryOverride = AccessOverrideString(Profile.OVERRIDE_JAVA_MAX_MEMORY);
-        JavaMaxMemoryWatermark = _configurationService.Value.GameJavaMaxMemory.ToString();
-        JavaAdditionalArgumentsOverride = AccessOverrideString(Profile.OVERRIDE_JAVA_ADDITIONAL_ARGUMENTS);
-        JavaAdditionalArgumentsWatermark =
-            !string.IsNullOrEmpty(_configurationService.Value.GameJavaAdditionalArguments)
-                ? _configurationService.Value.GameJavaAdditionalArguments
-                : LanguageManager.Instance.InstancePropertiesPage_JavaAdditionalArgumentsPlaceholder.Current();
-        CommandWrapperOverride = AccessOverrideString(Profile.OVERRIDE_BEHAVIOR_COMMAND_WRAPPER);
-        CommandWrapperWatermark = !string.IsNullOrEmpty(_configurationService.Value.GameCommandWrapper)
-                                      ? _configurationService.Value.GameCommandWrapper
-                                      : "prime-run {command}";
-        WindowInitialHeightOverride = AccessOverrideString(Profile.OVERRIDE_WINDOW_HEIGHT);
-        WindowInitialHeightWatermark = _configurationService.Value.GameWindowInitialHeight.ToString();
-        WindowInitialWidthOverride = AccessOverrideString(Profile.OVERRIDE_WINDOW_WIDTH);
-        WindowInitialWidthWatermark = _configurationService.Value.GameWindowInitialWidth.ToString();
-        QuickConnectAddressOverride = AccessOverrideString(Profile.OVERRIDE_BEHAVIOR_CONNECT_SERVER);
-        QuickConnectAddressWatermark = LanguageManager.Instance.InstancePropertiesPage_QuickConnectPlaceholder.Current();
-
-        #endregion
-
-        return base.OnInitializeAsync(token);
-    }
-
-    protected override async Task OnDeinitializeAsync()
-    {
-        if (_owned != null)
-        {
-            await _owned.DisposeAsync();
-        }
-
-        await Task.CompletedTask;
-    }
-
     #endregion
 
     #region Injected
 
-    private readonly IViewContext<InstanceContextParameter> _context;
     private readonly OverlayService _overlayService;
     private readonly NotificationService _notificationService;
     private readonly NavigationService _navigationService;
-    private readonly ConfigurationService _configurationService;
     private readonly PersistenceService _persistenceService;
     private readonly InstanceService _instanceService;
 
@@ -186,32 +107,7 @@ public partial class InstancePropertiesPageModel : InstancePageModelBase
     #region Commands
 
     [RelayCommand]
-    private async Task PickFile(TextBox? box)
-    {
-        if (box != null)
-        {
-            var path = await _overlayService.RequestFileAsync(LanguageManager.Instance.InstancePropertiesPage_RequestJavaPrompt.Current(),
-                                                              LanguageManager.Instance.InstancePropertiesPage_RequestJavaTitle.Current());
-            if (path != null && File.Exists(path))
-            {
-                var dir = Path.GetDirectoryName(Path.GetDirectoryName(path));
-                if (dir != null)
-                {
-                    box.Text = dir;
-                }
-            }
-        }
-    }
-
-    [RelayCommand]
-    private async Task PickRuntime()
-    {
-        var dialog = _overlayService.CreateDialog<RuntimePickerDialog>();
-        if (await _overlayService.PopDialogAsync(dialog) && dialog.Result is RuntimePickerDialogCandidateModel runtime)
-        {
-            JavaHomeOverride = runtime.Home;
-        }
-    }
+    private void OpenRuntimeSettings() => _overlayService.PopModal<InstanceRuntimeSettingsModal>(Basic.Key);
 
     [RelayCommand]
     private void CheckIntegrity() => _instanceService.Deploy(Basic.Key, true);
@@ -259,10 +155,17 @@ public partial class InstancePropertiesPageModel : InstancePageModelBase
             return;
         }
 
-        _owned?.Value.Setup.Source = null;
+        if (!ProfileManager.TryGetMutable(Basic.Key, out var guard))
+        {
+            return;
+        }
 
-        var oldSource = Basic.Source;
-        Basic.Source = null;
+        var oldSource = guard.Value.Setup.Source;
+        await using (guard)
+        {
+            guard.Value.Setup.Source = null;
+        }
+
         _persistenceService.AppendAction(new()
         {
             Key = Basic.Key,
@@ -310,11 +213,14 @@ public partial class InstancePropertiesPageModel : InstancePageModelBase
         var name = await _overlayService.RequestInputAsync(LanguageManager.Instance.InstancePropertiesPage_RequestNamePrompt.Current(),
                                                            LanguageManager.Instance.InstancePropertiesPage_RequestNameTitle.Current(),
                                                            Basic.Name);
-        if (name != null && _owned != null && !string.Equals(name, Basic.Name))
+        if (name != null && !string.Equals(name, Basic.Name) && ProfileManager.TryGetMutable(Basic.Key, out var guard))
         {
-            var oldName = NameOverwrite;
-            NameOverwrite = name;
-            _owned.Value.Name = name;
+            var oldName = guard.Value.Name;
+            await using (guard)
+            {
+                guard.Value.Name = name;
+            }
+
             _persistenceService.AppendAction(new()
             {
                 Key = Basic.Key,
@@ -337,75 +243,6 @@ public partial class InstancePropertiesPageModel : InstancePageModelBase
 
     [ObservableProperty]
     public required partial string NameOverwrite { get; set; }
-
-    #endregion
-
-    #region Properties
-
-    [ObservableProperty]
-    public partial string JavaHomeOverride { get; set; } = string.Empty;
-
-    [ObservableProperty]
-    public partial string JavaHomeWatermark { get; set; } = string.Empty;
-
-    partial void OnJavaHomeOverrideChanged(string value) => WriteOverride(Profile.OVERRIDE_JAVA_HOME, value);
-
-    [ObservableProperty]
-    public partial string JavaMaxMemoryOverride { get; set; } = string.Empty;
-
-    [ObservableProperty]
-    public partial string JavaMaxMemoryWatermark { get; set; } = string.Empty;
-
-    partial void OnJavaMaxMemoryOverrideChanged(string value) =>
-        WriteOverride(Profile.OVERRIDE_JAVA_MAX_MEMORY,
-                      !string.IsNullOrEmpty(value) && uint.TryParse(value, out var ui) ? ui : null);
-
-    [ObservableProperty]
-    public partial string JavaAdditionalArgumentsOverride { get; set; } = string.Empty;
-
-    [ObservableProperty]
-    public partial string JavaAdditionalArgumentsWatermark { get; set; } = string.Empty;
-
-    partial void OnJavaAdditionalArgumentsOverrideChanged(string value) =>
-        WriteOverride(Profile.OVERRIDE_JAVA_ADDITIONAL_ARGUMENTS, !string.IsNullOrEmpty(value) ? value : null);
-
-    [ObservableProperty]
-    public partial string CommandWrapperOverride { get; set; } = string.Empty;
-
-    [ObservableProperty]
-    public partial string CommandWrapperWatermark { get; set; } = string.Empty;
-
-    partial void OnCommandWrapperOverrideChanged(string value) =>
-        WriteOverride(Profile.OVERRIDE_BEHAVIOR_COMMAND_WRAPPER, !string.IsNullOrEmpty(value) ? value : null);
-
-    [ObservableProperty]
-    public partial string WindowInitialHeightOverride { get; set; } = string.Empty;
-
-    [ObservableProperty]
-    public partial string WindowInitialHeightWatermark { get; set; } = string.Empty;
-
-    partial void OnWindowInitialHeightOverrideChanged(string value) =>
-        WriteOverride(Profile.OVERRIDE_WINDOW_HEIGHT,
-                      !string.IsNullOrEmpty(value) && uint.TryParse(value, out var ui) ? ui : null);
-
-    [ObservableProperty]
-    public partial string WindowInitialWidthOverride { get; set; } = string.Empty;
-
-    [ObservableProperty]
-    public partial string WindowInitialWidthWatermark { get; set; } = string.Empty;
-
-    partial void OnWindowInitialWidthOverrideChanged(string value) =>
-        WriteOverride(Profile.OVERRIDE_WINDOW_WIDTH,
-                      !string.IsNullOrEmpty(value) && uint.TryParse(value, out var ui) ? ui : null);
-
-    [ObservableProperty]
-    public partial string QuickConnectAddressOverride { get; set; } = string.Empty;
-
-    [ObservableProperty]
-    public partial string QuickConnectAddressWatermark { get; set; } = string.Empty;
-
-    partial void OnQuickConnectAddressOverrideChanged(string value) =>
-        WriteOverride(Profile.OVERRIDE_BEHAVIOR_CONNECT_SERVER, !string.IsNullOrEmpty(value) ? value : null);
 
     #endregion
 }

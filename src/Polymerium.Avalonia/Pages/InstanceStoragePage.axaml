@@ -62,8 +62,8 @@
                 <Button
                     Classes="Small"
                     VerticalAlignment="Center"
-                    Command="{Binding $parent[app:InstancePage].NavigateCommand}"
-                    CommandParameter="{x:Type app:InstanceFilesPage}"
+                    Command="{Binding $parent[app:PlayPage].NavigateCommand}"
+                    CommandParameter="{x:Type app:PlayFilesPage}"
                     Theme="{StaticResource OutlineButtonTheme}">
                     <husk:IconLabel
                         Icon="Library"

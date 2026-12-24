@@ -1,0 +1,464 @@
+<app:Subpage
+    x:Class="Polymerium.Avalonia.Pages.StudioBuildPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:app="https://github.com/d3ara1n/Polymerium"
+    xmlns:export="clr-namespace:TridentCore.Abstractions.Exporters;assembly=TridentCore.Abstractions"
+    xmlns:husk="https://github.com/d3ara1n/Huskui.Avalonia"
+    x:DataType="app:StudioBuildPageModel"
+    Padding="16">
+    <app:Subpage.Resources>
+        <DataTemplate x:Key="ChangeReviewTemplate" x:DataType="app:InstanceStateService+ChangeState+Change">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                <StackPanel VerticalAlignment="Center" Spacing="2">
+                    <TextBlock
+                        Text="{Binding RelativePath}"
+                        TextTrimming="CharacterEllipsis"
+                        ToolTip.Tip="{Binding RelativePath}" />
+                    <TextBlock
+                        Classes="BuildNote"
+                        FontSize="{StaticResource SmallFontSize}"
+                        Text="{app:LocalizedEnum {Binding Kind}}" />
+                </StackPanel>
+                <Button
+                    Grid.Column="1"
+                    VerticalAlignment="Center"
+                    Classes="Small"
+                    Command="{Binding $parent[app:StudioPage].ReviewChangeCommand}"
+                    CommandParameter="{Binding RelativePath}"
+                    Content="{Translate {x:Static app:LanguageManager+Keys.StudioBuildPage_ReviewFile}}" />
+            </Grid>
+        </DataTemplate>
+    </app:Subpage.Resources>
+    <app:Subpage.Styles>
+        <Style Selector="Border.BuildSection">
+            <Setter Property="Padding" Value="12" />
+            <Setter Property="Background" Value="{StaticResource LayerBackgroundBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource ControlBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="{StaticResource MediumCornerRadius}" />
+        </Style>
+        <Style Selector="TextBlock.BuildHeading">
+            <Setter Property="FontSize" Value="{StaticResource LargeFontSize}" />
+            <Setter Property="FontWeight" Value="{StaticResource ControlStrongFontWeight}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style Selector="TextBlock.BuildNote">
+            <Setter Property="Foreground" Value="{StaticResource ControlSecondaryForegroundBrush}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+    </app:Subpage.Styles>
+    <StackPanel MaxWidth="760" Spacing="14">
+        <Border Classes="BuildSection">
+            <StackPanel Spacing="10">
+                <StackPanel Spacing="4">
+                    <TextBlock
+                        Classes="BuildHeading"
+                        Text="{Translate {x:Static app:LanguageManager+Keys.StudioBuildPage_Title}}" />
+                    <TextBlock
+                        Classes="BuildNote"
+                        Text="{Translate {x:Static app:LanguageManager+Keys.StudioBuildPage_Summary}}" />
+                </StackPanel>
+                <WrapPanel ItemSpacing="8" LineSpacing="8">
+                    <Button
+                        Classes="Primary"
+                        IsEnabled="{Binding Session.LastBuild?.Stage, Converter={x:Static ObjectConverters.IsNull}, FallbackValue=True}"
+                        Command="{Binding ExportInstanceCommand}"
+                        Content="{Translate {x:Static app:LanguageManager+Keys.InstancePage_ExportModpackLabelText}}" />
+                    <Button
+                        Command="{Binding $parent[app:StudioPage].NavigateCommand}"
+                        CommandParameter="{x:Type app:StudioWorkspacePage}"
+                        Content="{Translate {x:Static app:LanguageManager+Keys.StudioBuildPage_OpenWorkspaceButtonText}}"
+                        Theme="{StaticResource OutlineButtonTheme}" />
+                    <Button
+                        Command="{Binding RefreshPreparationCommand}"
+                        Content="{Translate {x:Static app:LanguageManager+Keys.InstanceWorkspacePage_RefreshButtonText}}"
+                        Theme="{StaticResource GhostButtonTheme}" />
+                </WrapPanel>
+                <TextBlock
+                    Classes="BuildNote"
+                    IsVisible="{Binding IsExportBlocked}"
+                    Text="{Translate {x:Static app:LanguageManager+Keys.StudioBuildPage_ExportBlockedText}}" />
+            </StackPanel>
+        </Border>
+
+        <ContentControl
+            Content="{Binding Session.LastBuild}"
+            HorizontalContentAlignment="Stretch"
+            IsVisible="{Binding Session.LastBuild, Converter={x:Static ObjectConverters.IsNotNull}}">
+            <ContentControl.ContentTemplate>
+                <DataTemplate x:DataType="app:StudioBuildModel">
+                    <Border Classes="BuildSection">
+                        <StackPanel Spacing="8">
+                            <TextBlock
+                                Classes="BuildHeading"
+                                Text="{Translate {x:Static app:LanguageManager+Keys.StudioBuildPage_LastBuild}}" />
+                            <WrapPanel ItemSpacing="10" LineSpacing="4">
+                                <TextBlock Text="{Binding Receipt.Manifest.Name}" TextWrapping="Wrap" />
+                                <TextBlock Text="{Binding Receipt.Manifest.Version}" />
+                                <TextBlock Text="{Binding Receipt.Manifest.Format}" />
+                                <TextBlock Text="{Binding Receipt.ArchiveSize, Converter={x:Static app:HumanizerConverters.ByteSize}}" />
+                                <TextBlock Text="{Binding Receipt.BuiltAt, StringFormat={}{0:u}}" />
+                            </WrapPanel>
+                            <SelectableTextBlock
+                                FontFamily="{DynamicResource CodeFontFamily}"
+                                Text="{Binding Receipt.ArchiveSha256, StringFormat='SHA-256  {0}'}"
+                                TextWrapping="Wrap" />
+                            <TextBlock
+                                Classes="BuildNote"
+                                Text="{Translate {x:Static app:LanguageManager+Keys.StudioBuildPage_ReceiptHint}}" />
+                            <husk:Divider />
+                            <TextBlock
+                                FontWeight="{StaticResource ControlStrongFontWeight}"
+                                Text="{Translate {x:Static app:LanguageManager+Keys.StudioValidation_Title}}" />
+                            <TextBlock
+                                Classes="BuildNote"
+                                Text="{Translate {x:Static app:LanguageManager+Keys.StudioValidation_Hint}}" />
+                            <husk:PlaceholderContainer Source="{Binding Stage}">
+                                <husk:PlaceholderContainer.Placeholder>
+                                    <StackPanel Spacing="8">
+                                        <WrapPanel
+                                            IsEnabled="{Binding !$parent[app:StudioBuildPage].((app:StudioBuildPageModel)DataContext).Session.IsExporting}"
+                                            ItemSpacing="8"
+                                            LineSpacing="8">
+                                            <Button
+                                                Classes="Small"
+                                                Command="{Binding $parent[app:StudioBuildPage].((app:StudioBuildPageModel)DataContext).ValidateArchiveCommand}"
+                                                CommandParameter="{x:Static export:ExportValidation+ValidationLevel.Import}"
+                                                Content="{Translate {x:Static app:LanguageManager+Keys.ValidationLevel_Import}}" />
+                                            <Button
+                                                Classes="Small"
+                                                Command="{Binding $parent[app:StudioBuildPage].((app:StudioBuildPageModel)DataContext).ValidateArchiveCommand}"
+                                                CommandParameter="{x:Static export:ExportValidation+ValidationLevel.Deploy}"
+                                                Content="{Translate {x:Static app:LanguageManager+Keys.ValidationLevel_Deploy}}" />
+                                            <Button
+                                                Classes="Small"
+                                                Command="{Binding $parent[app:StudioBuildPage].((app:StudioBuildPageModel)DataContext).ValidateArchiveCommand}"
+                                                CommandParameter="{x:Static export:ExportValidation+ValidationLevel.Launch}"
+                                                Content="{Translate {x:Static app:LanguageManager+Keys.ValidationLevel_Launch}}" />
+                                        </WrapPanel>
+                                        <Button
+                                            HorizontalAlignment="Left"
+                                            Classes="Small"
+                                            Command="{Binding $parent[app:StudioBuildPage].((app:StudioBuildPageModel)DataContext).SaveReceiptCommand}"
+                                            Content="{Translate {x:Static app:LanguageManager+Keys.StudioBuildPage_SaveReceipt}}" />
+                                    </StackPanel>
+                                </husk:PlaceholderContainer.Placeholder>
+                                <husk:PlaceholderContainer.SourceTemplate>
+                                    <DataTemplate x:DataType="export:ExportValidation+ValidationStage">
+                                        <StackPanel Spacing="8">
+                                            <DockPanel HorizontalSpacing="8">
+                                                <Button
+                                                    DockPanel.Dock="Right"
+                                                    Classes="Small"
+                                                    Command="{Binding $parent[app:StudioBuildPage].((app:StudioBuildPageModel)DataContext).CancelValidationCommand}"
+                                                    Content="{Translate {x:Static app:LanguageManager+Keys.StudioValidation_Abort}}" />
+                                                <TextBlock VerticalAlignment="Center" Text="{app:LocalizedEnum {Binding}}" />
+                                            </DockPanel>
+                                            <ProgressBar IsIndeterminate="True" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </husk:PlaceholderContainer.SourceTemplate>
+                            </husk:PlaceholderContainer>
+                            <ContentControl
+                                Content="{Binding Receipt.Validation}"
+                                IsVisible="{Binding Receipt.Validation, Converter={x:Static ObjectConverters.IsNotNull}}">
+                                <ContentControl.ContentTemplate>
+                                    <DataTemplate x:DataType="export:ExportValidation">
+                                        <StackPanel Spacing="4">
+                                            <WrapPanel ItemSpacing="8" LineSpacing="4">
+                                                <TextBlock Text="{Translate {x:Static app:LanguageManager+Keys.StudioValidation_LastAttempt}}" />
+                                                <TextBlock Text="{app:LocalizedEnum {Binding Level}}" />
+                                                <TextBlock Text="{Binding CompletedAt, StringFormat={}{0:u}}" />
+                                            </WrapPanel>
+                                            <TextBlock
+                                                FontWeight="{StaticResource ControlStrongFontWeight}"
+                                                Text="{app:LocalizedEnum {Binding Outcome}}"
+                                                TextWrapping="Wrap" />
+                                            <WrapPanel ItemSpacing="8" LineSpacing="4">
+                                                <TextBlock Classes="BuildNote" Text="{Translate {x:Static app:LanguageManager+Keys.StudioValidation_LastStage}}" />
+                                                <TextBlock Classes="BuildNote" Text="{app:LocalizedEnum {Binding Stage}}" />
+                                                <StackPanel
+                                                    IsVisible="{Binding ExitCode, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                                    Orientation="Horizontal"
+                                                    Spacing="6">
+                                                    <TextBlock Classes="BuildNote" Text="{Translate {x:Static app:LanguageManager+Keys.StudioValidation_ExitCode}}" />
+                                                    <TextBlock Text="{Binding ExitCode}" />
+                                                </StackPanel>
+                                            </WrapPanel>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ContentControl.ContentTemplate>
+                            </ContentControl>
+                            <SelectableTextBlock
+                                IsVisible="{Binding Failure, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                Text="{Binding Failure}"
+                                TextWrapping="Wrap" />
+                            <husk:InfoBar Classes="Warning" IsVisible="{Binding RetainedDirectory, Converter={x:Static ObjectConverters.IsNotNull}}">
+                                <StackPanel Spacing="4">
+                                    <TextBlock
+                                        Text="{Translate {x:Static app:LanguageManager+Keys.StudioValidation_Retained}}"
+                                        TextWrapping="Wrap" />
+                                    <SelectableTextBlock Text="{Binding RetainedDirectory}" TextWrapping="Wrap" />
+                                </StackPanel>
+                            </husk:InfoBar>
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </ContentControl.ContentTemplate>
+        </ContentControl>
+
+        <Border Classes="BuildSection">
+            <StackPanel Spacing="8">
+                <TextBlock
+                    Classes="BuildHeading"
+                    Text="{Translate {x:Static app:LanguageManager+Keys.StudioBuildPage_InstanceDetailsTitle}}" />
+                <WrapPanel ItemSpacing="24" LineSpacing="8">
+                    <StackPanel Spacing="2">
+                        <TextBlock
+                            Classes="BuildNote"
+                            Text="{Translate {x:Static app:LanguageManager+Keys.InstanceSetupPage_VersionLabelText}}" />
+                        <TextBlock Text="{Binding Basic.Version}" />
+                    </StackPanel>
+                    <StackPanel Spacing="2">
+                        <TextBlock
+                            Classes="BuildNote"
+                            Text="{Translate {x:Static app:LanguageManager+Keys.InstanceSetupPage_LoaderLabelText}}" />
+                        <TextBlock Text="{app:LocalizedKey {Binding Basic.LoaderLabel}}" />
+                    </StackPanel>
+                </WrapPanel>
+                <StackPanel Spacing="2">
+                    <TextBlock
+                        Classes="BuildNote"
+                        Text="{Translate {x:Static app:LanguageManager+Keys.StudioBuildPage_SourceLabel}}" />
+                    <husk:PlaceholderContainer Source="{Binding SourceReference}">
+                        <husk:PlaceholderContainer.Placeholder>
+                            <TextBlock
+                                Text="{Translate {x:Static app:LanguageManager+Keys.StudioBuildPage_NoSourceText}}"
+                                TextWrapping="Wrap" />
+                        </husk:PlaceholderContainer.Placeholder>
+                        <husk:PlaceholderContainer.SourceTemplate>
+                            <DataTemplate x:DataType="x:String">
+                                <TextBlock Text="{Binding}" TextWrapping="Wrap" />
+                            </DataTemplate>
+                        </husk:PlaceholderContainer.SourceTemplate>
+                    </husk:PlaceholderContainer>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <Border Classes="BuildSection">
+            <StackPanel Spacing="10">
+                <TextBlock
+                    Classes="BuildHeading"
+                    Text="{Translate {x:Static app:LanguageManager+Keys.StudioBuildPage_ReleaseTitle}}" />
+                <WrapPanel ItemSpacing="24" LineSpacing="8">
+                    <StackPanel Spacing="2">
+                        <TextBlock
+                            Classes="BuildNote"
+                            Text="{Translate {x:Static app:LanguageManager+Keys.ModpackExporterDialog_NameLabelText}}" />
+                        <TextBlock Text="{Binding ModpackName}" TextWrapping="Wrap" />
+                    </StackPanel>
+                    <StackPanel Spacing="2">
+                        <TextBlock
+                            Classes="BuildNote"
+                            Text="{Translate {x:Static app:LanguageManager+Keys.ModpackExporterDialog_AuthorLabelText}}" />
+                        <TextBlock Text="{Binding ModpackAuthor}" TextWrapping="Wrap" />
+                    </StackPanel>
+                    <StackPanel Spacing="2">
+                        <TextBlock
+                            Classes="BuildNote"
+                            Text="{Translate {x:Static app:LanguageManager+Keys.StudioBuildPage_ModpackVersionLabel}}" />
+                        <TextBlock Text="{Binding ModpackVersion}" TextWrapping="Wrap" />
+                    </StackPanel>
+                </WrapPanel>
+                <TextBlock
+                    Classes="BuildNote"
+                    Text="{Translate {x:Static app:LanguageManager+Keys.StudioBuildPage_ReleaseDescription}}" />
+                <husk:PlaceholderContainer Source="{Binding Session.ReleaseDraft}">
+                    <husk:PlaceholderContainer.Placeholder>
+                        <Button
+                            HorizontalAlignment="Left"
+                            Command="{Binding $parent[app:StudioBuildPage].((app:StudioBuildPageModel)DataContext).EditReleaseCommand}"
+                            Content="{Translate {x:Static app:LanguageManager+Keys.StudioBuildPage_EditRelease}}" />
+                    </husk:PlaceholderContainer.Placeholder>
+                    <husk:PlaceholderContainer.SourceTemplate>
+                        <DataTemplate x:DataType="app:ModpackReleaseDraft">
+                            <StackPanel Spacing="10">
+                                <husk:Divider />
+                                <TextBlock
+                                    Classes="BuildNote"
+                                    Text="{Translate {x:Static app:LanguageManager+Keys.StudioBuildPage_ReleaseDraft}}" />
+                                <app:SettingsEntryItem
+                                    Orientation="Vertical"
+                                    Header="{Translate {x:Static app:LanguageManager+Keys.ModpackExporterDialog_NameLabelText}}">
+                                    <TextBox Text="{Binding Name, Mode=TwoWay}" />
+                                </app:SettingsEntryItem>
+                                <app:SettingsEntryItem
+                                    Orientation="Vertical"
+                                    Header="{Translate {x:Static app:LanguageManager+Keys.ModpackExporterDialog_AuthorLabelText}}">
+                                    <TextBox Text="{Binding Author, Mode=TwoWay}" />
+                                </app:SettingsEntryItem>
+                                <app:SettingsEntryItem
+                                    Orientation="Vertical"
+                                    Header="{Translate {x:Static app:LanguageManager+Keys.StudioBuildPage_ModpackVersionLabel}}">
+                                    <TextBox Text="{Binding Version, Mode=TwoWay}" />
+                                </app:SettingsEntryItem>
+                                <WrapPanel ItemSpacing="8" LineSpacing="8">
+                                    <Button
+                                        Classes="Primary"
+                                        IsEnabled="{Binding $parent[app:StudioBuildPage].((app:StudioBuildPageModel)DataContext).State, Converter={x:Static husk:ObjectConverters.Match}, ConverterParameter=Idle}"
+                                        Command="{Binding $parent[app:StudioBuildPage].((app:StudioBuildPageModel)DataContext).SaveReleaseCommand}"
+                                        Content="{Translate {x:Static app:LanguageManager+Keys.StudioBuildPage_SaveRelease}}" />
+                                    <Button
+                                        Command="{Binding $parent[app:StudioBuildPage].((app:StudioBuildPageModel)DataContext).DiscardReleaseCommand}"
+                                        Content="{Translate {x:Static app:LanguageManager+Keys.StudioBuildPage_DiscardRelease}}" />
+                                </WrapPanel>
+                            </StackPanel>
+                        </DataTemplate>
+                    </husk:PlaceholderContainer.SourceTemplate>
+                </husk:PlaceholderContainer>
+            </StackPanel>
+        </Border>
+
+        <husk:LazyContainer Source="{Binding LazyPreparation}">
+            <husk:LazyContainer.SourceTemplate>
+                <DataTemplate x:DataType="app:StudioBuildPageModel+ExportPreparation">
+                    <StackPanel Spacing="14">
+                        <Border Classes="BuildSection">
+                            <StackPanel Spacing="8">
+                                <TextBlock
+                                    Classes="BuildHeading"
+                                    Text="{Translate {x:Static app:LanguageManager+Keys.DevelopmentOverviewWidget_PackSourceLabel}}" />
+                                <TextBlock
+                                    Classes="BuildNote"
+                                    Text="{Translate {x:Static app:LanguageManager+Keys.StudioBuildPage_PackSourceBoundaryText}}" />
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                    <TextBlock Text="{Translate {x:Static app:LanguageManager+Keys.StudioBuildPage_PackSourceFileCountLabel}}" />
+                                    <TextBlock Grid.Column="1" Text="{Binding SourcePaths.Count}" />
+                                </Grid>
+                                <Expander
+                                    Header="{Translate {x:Static app:LanguageManager+Keys.StudioBuildPage_SourcePaths}}"
+                                    IsVisible="{Binding SourcePaths.Count, Converter={x:Static husk:NumberConverters.IsNonZero}}">
+                                    <ScrollViewer MaxHeight="200">
+                                        <ItemsControl ItemsSource="{Binding SourcePaths}">
+                                            <ItemsControl.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <VirtualizingStackPanel />
+                                                </ItemsPanelTemplate>
+                                            </ItemsControl.ItemsPanel>
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate x:DataType="x:String">
+                                                    <TextBlock Text="{Binding}" TextWrapping="Wrap" />
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </ScrollViewer>
+                                </Expander>
+                                <husk:Divider />
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                    <TextBlock Text="{Translate {x:Static app:LanguageManager+Keys.StudioBuildPage_ReviewChanges}}" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Changes.Entries.Count}" />
+                                </Grid>
+                                <ScrollViewer MaxHeight="210">
+                                    <ItemsControl ItemsSource="{Binding Changes.Entries}" ItemTemplate="{StaticResource ChangeReviewTemplate}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <VirtualizingStackPanel />
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                    </ItemsControl>
+                                </ScrollViewer>
+                                <Expander IsVisible="{Binding Changes.IgnoredEntries.Count, Converter={x:Static husk:NumberConverters.IsNonZero}}">
+                                    <Expander.Header>
+                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                            <TextBlock Text="{Translate {x:Static app:LanguageManager+Keys.InstanceWorkspacePage_IgnoredSectionTitle}}" />
+                                            <TextBlock Text="{Binding Changes.IgnoredEntries.Count}" />
+                                        </StackPanel>
+                                    </Expander.Header>
+                                    <StackPanel Spacing="8">
+                                        <TextBlock
+                                            Classes="BuildNote"
+                                            Text="{Translate {x:Static app:LanguageManager+Keys.StudioBuildPage_IgnoredBoundary}}" />
+                                        <ScrollViewer MaxHeight="210">
+                                            <ItemsControl ItemsSource="{Binding Changes.IgnoredEntries}" ItemTemplate="{StaticResource ChangeReviewTemplate}">
+                                                <ItemsControl.ItemsPanel>
+                                                    <ItemsPanelTemplate>
+                                                        <VirtualizingStackPanel />
+                                                    </ItemsPanelTemplate>
+                                                </ItemsControl.ItemsPanel>
+                                            </ItemsControl>
+                                        </ScrollViewer>
+                                    </StackPanel>
+                                </Expander>
+                                <TextBlock
+                                    Classes="BuildNote"
+                                    Text="{Translate {x:Static app:LanguageManager+Keys.StudioBuildPage_UntrackedBoundary}}" />
+                                <Button
+                                    HorizontalAlignment="Left"
+                                    Classes="Small"
+                                    Command="{Binding $parent[app:StudioPage].ReviewUntrackedCommand}"
+                                    Content="{Translate {x:Static app:LanguageManager+Keys.InstanceWorkspacePage_UntrackedTabText}}" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Classes="BuildSection">
+                            <StackPanel Spacing="8">
+                                <TextBlock
+                                    Classes="BuildHeading"
+                                    Text="{Translate {x:Static app:LanguageManager+Keys.DevelopmentOverviewWidget_PatchLabel}}" />
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" RowDefinitions="Auto,Auto" RowSpacing="4">
+                                    <TextBlock
+                                        Classes="BuildNote"
+                                        Text="{Translate {x:Static app:LanguageManager+Keys.StudioBuildPage_ImportPatchCountLabel}}" />
+                                    <TextBlock Grid.Column="1" Text="{Binding ImportPatchCount}" />
+                                    <TextBlock
+                                        Grid.Row="1"
+                                        Classes="BuildNote"
+                                        Text="{Translate {x:Static app:LanguageManager+Keys.StudioBuildPage_UserPatchCountLabel}}" />
+                                    <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding UserPatchCount}" />
+                                </Grid>
+                                <TextBlock
+                                    Classes="BuildNote"
+                                    Text="{Translate {x:Static app:LanguageManager+Keys.StudioBuildPage_PatchBoundaryText}}" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Classes="BuildSection">
+                            <StackPanel Spacing="8">
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                    <TextBlock
+                                        Classes="BuildHeading"
+                                        Text="{Translate {x:Static app:LanguageManager+Keys.ModpackExporterDialog_ReleaseFilesLabelText}}" />
+                                    <TextBlock Grid.Column="1" Text="{Binding AttachmentNames.Length}" />
+                                </Grid>
+                                <ItemsControl ItemsSource="{Binding AttachmentNames}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <WrapPanel ItemSpacing="6" LineSpacing="6" />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="x:String">
+                                            <husk:Tag Content="{Binding}" />
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <TextBlock
+                                    Classes="BuildNote"
+                                    Text="{Translate {x:Static app:LanguageManager+Keys.StudioBuildPage_AttachmentBoundaryText}}" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </DataTemplate>
+            </husk:LazyContainer.SourceTemplate>
+            <husk:LazyContainer.FaultContent>
+                <Border Classes="BuildSection">
+                    <TextBlock
+                        Classes="BuildNote"
+                        Text="{Translate {x:Static app:LanguageManager+Keys.StudioBuildPage_PreparationUnavailableText}}" />
+                </Border>
+            </husk:LazyContainer.FaultContent>
+        </husk:LazyContainer>
+    </StackPanel>
+</app:Subpage>

@@ -1,5 +1,5 @@
 ﻿<app:Subpage
-    x:Class="Polymerium.Avalonia.Pages.InstanceFilesPage"
+    x:Class="Polymerium.Avalonia.Pages.PlayFilesPage"
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:app="https://github.com/d3ara1n/Polymerium"
@@ -12,7 +12,7 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     d:DesignHeight="450"
     d:DesignWidth="800"
-    x:DataType="app:InstanceFilesPageModel"
+    x:DataType="app:PlayFilesPageModel"
     ScrollViewer.VerticalScrollBarVisibility="Disabled"
     mc:Ignorable="d">
     <TabControl Padding="0">
@@ -29,7 +29,7 @@
                                     <TextBlock Text="(" />
                                     <TextBlock Text="{Binding Count, FallbackValue=(0)}" />
                                     <TextBlock
-                                        IsVisible="{Binding $parent[app:InstanceFilesPage].((app:InstanceFilesPageModel)DataContext).PackageCount, Converter={x:Static husk:NumberConverters.IsNonZero}, FallbackValue=False}"
+                                        IsVisible="{Binding $parent[app:PlayFilesPage].((app:PlayFilesPageModel)DataContext).PackageCount, Converter={x:Static husk:NumberConverters.IsNonZero}, FallbackValue=False}"
                                         Text="+" />
                                     <TextBlock Text=")" />
                                 </StackPanel>
@@ -74,7 +74,7 @@
                             Classes="Primary"
                             Padding="12,6"
                             VerticalAlignment="Center"
-                            Command="{Binding $parent[app:InstancePage].NavigateCommand}"
+                            Command="{Binding $parent[app:PlayPage].NavigateCommand}"
                             CommandParameter="{x:Type app:InstanceSetupPage}">
                             <husk:IconLabel
                                 FontSize="{StaticResource MediumFontSize}"
@@ -410,7 +410,7 @@
                                         <!--  操作按钮  -->
                                         <husk:ButtonGroup>
                                             <Button
-                                                Command="{Binding $parent[app:InstanceFilesPage].((app:InstanceFilesPageModel)DataContext).ToggleModCommand, FallbackValue={x:Null}}"
+                                                Command="{Binding $parent[app:PlayFilesPage].((app:PlayFilesPageModel)DataContext).ToggleModCommand, FallbackValue={x:Null}}"
                                                 CommandParameter="{Binding}">
                                                 <husk:SwitchContainer
                                                     TargetType="x:Boolean"
@@ -428,14 +428,14 @@
                                                 </husk:SwitchContainer>
                                             </Button>
                                             <Button
-                                                Command="{Binding $parent[app:InstanceFilesPage].((app:InstanceFilesPageModel)DataContext).OpenFolderCommand, FallbackValue={x:Null}}"
+                                                Command="{Binding $parent[app:PlayFilesPage].((app:PlayFilesPageModel)DataContext).OpenFolderCommand, FallbackValue={x:Null}}"
                                                 CommandParameter="{Binding FilePath}">
                                                 <fi:SymbolIcon
                                                     FontSize="{StaticResource MediumFontSize}"
                                                     Symbol="FolderOpen" />
                                             </Button>
                                             <Button
-                                                Command="{Binding $parent[app:InstanceFilesPage].((app:InstanceFilesPageModel)DataContext).DeleteModCommand, FallbackValue={x:Null}}"
+                                                Command="{Binding $parent[app:PlayFilesPage].((app:PlayFilesPageModel)DataContext).DeleteModCommand, FallbackValue={x:Null}}"
                                                 CommandParameter="{Binding}">
                                                 <fi:SymbolIcon
                                                     FontSize="{StaticResource MediumFontSize}"
@@ -996,7 +996,7 @@
                                     <!--  操作按钮  -->
                                     <husk:ButtonGroup>
                                         <Button
-                                            Command="{Binding $parent[app:InstanceFilesPage].((app:InstanceFilesPageModel)DataContext).ToggleResourcePackCommand, FallbackValue={x:Null}}"
+                                            Command="{Binding $parent[app:PlayFilesPage].((app:PlayFilesPageModel)DataContext).ToggleResourcePackCommand, FallbackValue={x:Null}}"
                                             CommandParameter="{Binding}">
                                             <husk:SwitchContainer
                                                 TargetType="x:Boolean"
@@ -1014,14 +1014,14 @@
                                             </husk:SwitchContainer>
                                         </Button>
                                         <Button
-                                            Command="{Binding $parent[app:InstanceFilesPage].((app:InstanceFilesPageModel)DataContext).OpenFolderCommand, FallbackValue={x:Null}}"
+                                            Command="{Binding $parent[app:PlayFilesPage].((app:PlayFilesPageModel)DataContext).OpenFolderCommand, FallbackValue={x:Null}}"
                                             CommandParameter="{Binding FilePath}">
                                             <fi:SymbolIcon
                                                 FontSize="{StaticResource MediumFontSize}"
                                                 Symbol="FolderOpen" />
                                         </Button>
                                         <Button
-                                            Command="{Binding $parent[app:InstanceFilesPage].((app:InstanceFilesPageModel)DataContext).DeleteResourcePackCommand, FallbackValue={x:Null}}"
+                                            Command="{Binding $parent[app:PlayFilesPage].((app:PlayFilesPageModel)DataContext).DeleteResourcePackCommand, FallbackValue={x:Null}}"
                                             CommandParameter="{Binding}">
                                             <fi:SymbolIcon
                                                 FontSize="{StaticResource MediumFontSize}"
@@ -1358,7 +1358,7 @@
                                     <!--  操作按钮  -->
                                     <husk:ButtonGroup>
                                         <Button
-                                            Command="{Binding $parent[app:InstanceFilesPage].((app:InstanceFilesPageModel)DataContext).ToggleDataPackCommand, FallbackValue={x:Null}}"
+                                            Command="{Binding $parent[app:PlayFilesPage].((app:PlayFilesPageModel)DataContext).ToggleDataPackCommand, FallbackValue={x:Null}}"
                                             CommandParameter="{Binding}">
                                             <husk:SwitchContainer
                                                 TargetType="x:Boolean"
@@ -1376,14 +1376,14 @@
                                             </husk:SwitchContainer>
                                         </Button>
                                         <Button
-                                            Command="{Binding $parent[app:InstanceFilesPage].((app:InstanceFilesPageModel)DataContext).OpenFolderCommand, FallbackValue={x:Null}}"
+                                            Command="{Binding $parent[app:PlayFilesPage].((app:PlayFilesPageModel)DataContext).OpenFolderCommand, FallbackValue={x:Null}}"
                                             CommandParameter="{Binding FilePath}">
                                             <fi:SymbolIcon
                                                 FontSize="{StaticResource MediumFontSize}"
                                                 Symbol="FolderOpen" />
                                         </Button>
                                         <Button
-                                            Command="{Binding $parent[app:InstanceFilesPage].((app:InstanceFilesPageModel)DataContext).DeleteDataPackCommand, FallbackValue={x:Null}}"
+                                            Command="{Binding $parent[app:PlayFilesPage].((app:PlayFilesPageModel)DataContext).DeleteDataPackCommand, FallbackValue={x:Null}}"
                                             CommandParameter="{Binding}">
                                             <fi:SymbolIcon
                                                 FontSize="{StaticResource MediumFontSize}"
@@ -1595,7 +1595,7 @@
                                                                 RowSpacing="8">
                                                                 <Button
                                                                     Grid.Row="0"
-                                                                    Command="{Binding $parent[app:InstanceFilesPage].((app:InstanceFilesPageModel)DataContext).ViewImageCommand, FallbackValue={x:Null}}"
+                                                                    Command="{Binding $parent[app:PlayFilesPage].((app:PlayFilesPageModel)DataContext).ViewImageCommand, FallbackValue={x:Null}}"
                                                                     CommandParameter="{Binding}"
                                                                     RenderOptions.BitmapInterpolationMode="LowQuality">
                                                                     <Button.Theme>
@@ -1646,21 +1646,21 @@
                                                                 <DockPanel Grid.Row="1">
                                                                     <husk:ButtonGroup DockPanel.Dock="Right">
                                                                         <Button
-                                                                            Command="{Binding $parent[app:InstanceFilesPage].((app:InstanceFilesPageModel)DataContext).OpenScreenshotFileCommand, FallbackValue={x:Null}}"
+                                                                            Command="{Binding $parent[app:PlayFilesPage].((app:PlayFilesPageModel)DataContext).OpenScreenshotFileCommand, FallbackValue={x:Null}}"
                                                                             CommandParameter="{Binding}">
                                                                             <fi:SymbolIcon
                                                                                 FontSize="{StaticResource SmallFontSize}"
                                                                                 Symbol="DocumentImage" />
                                                                         </Button>
                                                                         <Button
-                                                                            Command="{Binding $parent[app:InstanceFilesPage].((app:InstanceFilesPageModel)DataContext).OpenFolderCommand, FallbackValue={x:Null}}"
+                                                                            Command="{Binding $parent[app:PlayFilesPage].((app:PlayFilesPageModel)DataContext).OpenFolderCommand, FallbackValue={x:Null}}"
                                                                             CommandParameter="{Binding Image.LocalPath}">
                                                                             <fi:SymbolIcon
                                                                                 FontSize="{StaticResource SmallFontSize}"
                                                                                 Symbol="FolderOpen" />
                                                                         </Button>
                                                                         <Button
-                                                                            Command="{Binding $parent[app:InstanceFilesPage].((app:InstanceFilesPageModel)DataContext).DeleteScreenshotCommand, FallbackValue={x:Null}}"
+                                                                            Command="{Binding $parent[app:PlayFilesPage].((app:PlayFilesPageModel)DataContext).DeleteScreenshotCommand, FallbackValue={x:Null}}"
                                                                             CommandParameter="{Binding}">
                                                                             <fi:SymbolIcon
                                                                                 FontSize="{StaticResource SmallFontSize}"
@@ -1821,19 +1821,19 @@
                                     <!--  操作按钮  -->
                                     <husk:ButtonGroup>
                                         <!--  <Button  -->
-                                        <!--  Command="{Binding $parent[v:InstanceFilesPage].((vm:InstanceFilesPageModel)DataContext).OpenFolderCommand,FallbackValue={x:Null}}"  -->
+                                        <!--  Command="{Binding $parent[v:PlayFilesPage].((vm:PlayFilesPageModel)DataContext).OpenFolderCommand,FallbackValue={x:Null}}"  -->
                                         <!--  CommandParameter="{Binding WorldPath}">  -->
                                         <!--     <husk:IconLabel Icon="Archive" Text="Export" /> -->
                                         <!-- </Button> -->
                                         <Button
-                                            Command="{Binding $parent[app:InstanceFilesPage].((app:InstanceFilesPageModel)DataContext).OpenFolderCommand, FallbackValue={x:Null}}"
+                                            Command="{Binding $parent[app:PlayFilesPage].((app:PlayFilesPageModel)DataContext).OpenFolderCommand, FallbackValue={x:Null}}"
                                             CommandParameter="{Binding WorldPath}">
                                             <fi:SymbolIcon
                                                 FontSize="{StaticResource MediumFontSize}"
                                                 Symbol="FolderOpen" />
                                         </Button>
                                         <!--  <Button  -->
-                                        <!--  Command="{Binding $parent[v:InstanceFilesPage].((vm:InstanceFilesPageModel)DataContext).OpenFolderCommand,FallbackValue={x:Null}}"  -->
+                                        <!--  Command="{Binding $parent[v:PlayFilesPage].((vm:PlayFilesPageModel)DataContext).OpenFolderCommand,FallbackValue={x:Null}}"  -->
                                         <!--  CommandParameter="{Binding WorldPath}">  -->
                                         <!--  <fi:SymbolIcon Symbol="Delete"  -->
                                         <!--  Foreground="{StaticResource ControlDangerForegroundBrush}"  -->
@@ -1915,11 +1915,11 @@
                                         Padding="0"
                                         Header="{Translate {x:Static app:LanguageManager+Keys.InstanceFilesPage_DataPacksLabelText}}"
                                         IsExpanded="True">
-                                        <app:EmptyContainer IsEmpty="{Binding $parent[app:InstanceFilesPage].((app:InstanceFilesPageModel)DataContext).SelectedWorldDataPacks.Count, Converter={x:Static husk:NumberConverters.IsZero}, FallbackValue={x:False}}">
+                                        <app:EmptyContainer IsEmpty="{Binding $parent[app:PlayFilesPage].((app:PlayFilesPageModel)DataContext).SelectedWorldDataPacks.Count, Converter={x:Static husk:NumberConverters.IsZero}, FallbackValue={x:False}}">
                                             <ScrollViewer MaxHeight="320">
                                                 <ItemsControl
                                                     Margin="{StaticResource ExpanderContentMargin}"
-                                                    ItemsSource="{Binding $parent[app:InstanceFilesPage].((app:InstanceFilesPageModel)DataContext).SelectedWorldDataPacks, FallbackValue={x:Null}}">
+                                                    ItemsSource="{Binding $parent[app:PlayFilesPage].((app:PlayFilesPageModel)DataContext).SelectedWorldDataPacks, FallbackValue={x:Null}}">
                                                     <ItemsControl.ItemsPanel>
                                                         <ItemsPanelTemplate>
                                                             <StackPanel Spacing="8" />
@@ -2017,15 +2017,15 @@
                                     <Expander
                                         Header="{Translate {x:Static app:LanguageManager+Keys.InstanceFilesPage_PlayersLabelText}}"
                                         IsExpanded="True">
-                                        <app:EmptyContainer IsEmpty="{Binding $parent[app:InstanceFilesPage].((app:InstanceFilesPageModel)DataContext).SelectedWorldPlayers.Count, Converter={x:Static husk:NumberConverters.IsZero}, FallbackValue={x:False}}">
+                                        <app:EmptyContainer IsEmpty="{Binding $parent[app:PlayFilesPage].((app:PlayFilesPageModel)DataContext).SelectedWorldPlayers.Count, Converter={x:Static husk:NumberConverters.IsZero}, FallbackValue={x:False}}">
                                             <Grid
                                                 RowDefinitions="Auto,*"
                                                 RowSpacing="12">
                                                 <!--  玩家头像列表  -->
                                                 <TabStrip
                                                     Grid.Row="0"
-                                                    ItemsSource="{Binding $parent[app:InstanceFilesPage].((app:InstanceFilesPageModel)DataContext).SelectedWorldPlayers, FallbackValue={x:Null}}"
-                                                    SelectedItem="{Binding $parent[app:InstanceFilesPage].((app:InstanceFilesPageModel)DataContext).SelectedWorldPlayer, Mode=TwoWay, FallbackValue={x:Null}}">
+                                                    ItemsSource="{Binding $parent[app:PlayFilesPage].((app:PlayFilesPageModel)DataContext).SelectedWorldPlayers, FallbackValue={x:Null}}"
+                                                    SelectedItem="{Binding $parent[app:PlayFilesPage].((app:PlayFilesPageModel)DataContext).SelectedWorldPlayer, Mode=TwoWay, FallbackValue={x:Null}}">
                                                     <TabStrip.ItemTemplate>
                                                         <DataTemplate DataType="app:AssetWorldPlayerModel">
                                                             <StackPanel
@@ -2059,7 +2059,7 @@
                                                             FontSize="{StaticResource MediumFontSize}"
                                                             FontWeight="{StaticResource ControlStrongFontWeight}"
                                                             Text="Statistics" />
-                                                        <ItemsControl ItemsSource="{Binding $parent[app:InstanceFilesPage].((app:InstanceFilesPageModel)DataContext).SelectedPlayerStats, FallbackValue={x:Null}}">
+                                                        <ItemsControl ItemsSource="{Binding $parent[app:PlayFilesPage].((app:PlayFilesPageModel)DataContext).SelectedPlayerStats, FallbackValue={x:Null}}">
                                                             <ItemsControl.ItemsPanel>
                                                                 <ItemsPanelTemplate>
                                                                     <WrapPanel Orientation="Horizontal" />

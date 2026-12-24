@@ -383,7 +383,7 @@ public partial class InstancesPageModel(
     {
         if (key is not null)
         {
-            navigationService.Navigate<InstancePage>(key);
+            navigationService.OpenPlay(key);
         }
     }
 
@@ -403,7 +403,10 @@ public partial class InstancesPageModel(
     private void Deploy(string key) => instanceService.Deploy(key);
 
     [RelayCommand]
-    private Task ExportInstance(string? key) => instanceService.ExportInstanceAsync(key);
+    private void OpenStudio(string key) => navigationService.OpenStudio(key);
+
+    [RelayCommand]
+    private void OpenBuild(string key) => navigationService.OpenStudio(key, typeof(StudioBuildPage));
 
     [RelayCommand]
     private Task DuplicateInstanceAsync(string? key) => instanceService.DuplicateInstanceAsync(key);

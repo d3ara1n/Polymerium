@@ -4,13 +4,13 @@ using Polymerium.Avalonia.PageModels;
 
 namespace Polymerium.Avalonia.Pages;
 
-public partial class InstanceHomePage : Subpage
+public partial class PlayHomePage : Subpage
 {
-    public InstanceHomePage() => InitializeComponent();
+    public PlayHomePage() => InitializeComponent();
 
     private void Timer_OnLoaded(object? sender, RoutedEventArgs e)
     {
-        if (DataContext is InstanceHomePageModel model)
+        if (DataContext is PlayHomePageModel model)
         {
             model.ViewForTimerLaunch();
         }
@@ -18,7 +18,7 @@ public partial class InstanceHomePage : Subpage
 
     private void Timer_OnUnloaded(object? sender, RoutedEventArgs e)
     {
-        if (DataContext is InstanceHomePageModel model)
+        if (DataContext is PlayHomePageModel model)
         {
             model.ViewForTimerDestruct();
         }

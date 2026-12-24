@@ -26,7 +26,7 @@ using TridentCore.Pref;
 
 namespace Polymerium.Avalonia.PageModels;
 
-public partial class InstanceActivitiesPageModel(
+public partial class PlayActivitiesPageModel(
     IViewContext<InstancePageModelBase.InstanceContextParameter> context,
     InstanceStateAggregator aggregator,
     InstanceManager instanceManager,

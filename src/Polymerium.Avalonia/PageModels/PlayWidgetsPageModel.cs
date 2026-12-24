@@ -4,7 +4,7 @@ using TridentCore.Core.Services;
 
 namespace Polymerium.Avalonia.PageModels;
 
-public class InstanceWidgetsPageModel(
+public class PlayWidgetsPageModel(
     IViewContext<InstancePageModelBase.InstanceContextParameter> context,
     InstanceStateAggregator aggregator,
     InstanceManager instanceManager,

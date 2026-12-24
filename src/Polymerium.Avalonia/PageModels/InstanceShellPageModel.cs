@@ -1,5 +1,4 @@
 using System;
-using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
 using System.Threading;
@@ -10,7 +9,6 @@ using CommunityToolkit.Mvvm.Input;
 using FluentIcons.Common;
 using Huskui.Avalonia.Models;
 using Huskui.Avalonia.Mvvm.Activation;
-using Huskui.Avalonia.Mvvm.States;
 using Polymerium.Avalonia.Dialogs;
 using Polymerium.Avalonia.Exceptions;
 using Polymerium.Avalonia.Facilities;
@@ -19,7 +17,6 @@ using Polymerium.Avalonia.Models;
 using Polymerium.Avalonia.Pages;
 using Polymerium.Avalonia.Services;
 using Polymerium.Avalonia.Utilities;
-using Polymerium.Avalonia.Widgets;
 using TridentCore.Abstractions;
 using TridentCore.Abstractions.Utilities;
 using TridentCore.Core.Services;
@@ -27,18 +24,20 @@ using TridentCore.Core.Utilities;
 
 namespace Polymerium.Avalonia.PageModels;
 
-public partial class InstancePageModel : ViewModelBase, IStatefulViewModel<InstancePageModel.SidebarState>
+public partial class InstanceShellPageModel : ViewModelBase
 {
-    public InstancePageModel(
-        IViewContext context,
+    public sealed record Destination(string Key, Type Environment, Type? Subpage);
+
+    public InstanceShellPageModel(
+        IViewContext<Destination> context,
         OverlayService overlayService,
         ProfileManager profileManager,
         InstanceStateAggregator aggregator,
-        WidgetHostService widgetHostService,
         NotificationService notificationService,
         DataService dataService,
         PersistenceService persistenceService,
-        InstanceService instanceService)
+        InstanceService instanceService,
+        InstanceSessionService sessions)
     {
         _profileManager = profileManager;
         _overlayService = overlayService;
@@ -47,54 +46,29 @@ public partial class InstancePageModel : ViewModelBase, IStatefulViewModel<Insta
         _persistenceService = persistenceService;
         _aggregator = aggregator;
         _instanceService = instanceService;
-        SelectedPage = context.Parameter switch
+        Initial = context.GetRequiredParameter();
+        var key = Initial.Key;
+        if (!profileManager.TryGetImmutable(key, out var profile))
         {
-            CompositeParameter it => PageEntries.FirstOrDefault(x => x.Page == it.Subview),
-            _ => null
+            throw new PageNotReachedException(typeof(InstanceShellPage),
+                LanguageManager.Instance.InstancePage_KeyNotFoundExceptionMessage.Current().Replace("{0}", key));
         }
-                    ?? PageEntries.FirstOrDefault();
 
-        var key = context.Parameter switch
-        {
-            CompositeParameter p => p.Key,
-            string s => s,
-            _ => throw new PageNotReachedException(typeof(InstancePage), "Key to the instance is not provided")
-        };
-        if (profileManager.TryGetImmutable(key, out var profile))
-        {
-            Basic = new(key, profile.Name, profile.Setup.Version, profile.Setup.Loader, profile.Setup.Source);
-            Context = new(Basic,
-            [
-                .. widgetHostService.WidgetTypes.Select(type =>
-                {
-                    var widget = (WidgetBase)Activator.CreateInstance(type)!;
-                    widget.Context = widgetHostService.GetOrCreateContext(Basic.Key, type.Name);
-                    return widget;
-                })
-            ]);
-        }
-        else
-        {
-            throw new PageNotReachedException(typeof(InstancePage),
-                                              LanguageManager.Instance.InstancePage_KeyNotFoundExceptionMessage.Current().Replace("{0}", key));
-        }
+        Basic = new(key, profile.Name, profile.Setup.Version, profile.Setup.Loader, profile.Setup.Source);
+        Session = sessions.Open(key, profile);
     }
 
-    #region Nested type: CompositeParameter
+    public Destination Initial { get; }
+    public InstanceBasicModel Basic { get; }
+    public InstanceSession Session { get; }
+    public InstanceSubpageEntryModel[] Environments { get; } =
+    [
+        new(typeof(PlayPage), Symbol.Games, "Play"),
+        new(typeof(StudioPage), Symbol.Wrench, "Studio")
+    ];
 
-    public record CompositeParameter(string Key, Type Subview);
-
-    #endregion
-
-    #region Nested type: SidebarState
-
-    public partial class SidebarState : ModelBase
-    {
-        [ObservableProperty]
-        public partial bool IsSidebarExpanded { get; set; } = true;
-    }
-
-    #endregion
+    [ObservableProperty]
+    public partial InstanceState State { get; set; } = InstanceState.Idle;
 
     #region Commands
 
@@ -102,16 +76,14 @@ public partial class InstancePageModel : ViewModelBase, IStatefulViewModel<Insta
     private Task OpenFolder() => _instanceService.OpenFolder(Basic.Key);
 
     [RelayCommand]
-    private Task ExportInstance() => _instanceService.ExportInstanceAsync(Basic.Key);
+    private void OpenRuntimeSettings() => _overlayService.PopModal<InstanceRuntimeSettingsModal>(Basic.Key);
 
     [RelayCommand]
-    private void ManageSnapshotsAsync() => _overlayService.PopModal<SnapshotsModal>(Basic);
+    private void ManageSnapshots() => _overlayService.PopModal<SnapshotsModal>(Basic);
 
     [RelayCommand]
     public async Task ImportFromFileAsync(string? initialPath)
     {
-        // TODO: 这里应为 AssetImportDialog（返回 AssetIdentificationPackageModel / AssetIdentificationPersistModel），
-        //  目前暂用 AssetImporterDialog。
         var dialog = new AssetImporterDialog
         {
             PathAccepted = initialPath,
@@ -210,14 +182,6 @@ public partial class InstancePageModel : ViewModelBase, IStatefulViewModel<Insta
 
     #endregion
 
-    #region Direct
-
-    public InstanceBasicModel Basic { get; }
-    public InstancePageModelBase.InstanceContextParameter Context { get; }
-
-    #endregion
-
-
     #region Injected
 
     private readonly ProfileManager _profileManager;
@@ -234,7 +198,7 @@ public partial class InstancePageModel : ViewModelBase, IStatefulViewModel<Insta
 
     private IDisposable? _aggregatorSubscription;
 
-    protected override async Task OnInitializeAsync(CancellationToken token)
+    protected override Task OnInitializeAsync(CancellationToken token)
     {
         _aggregatorSubscription = _aggregator
                                  .Watch(Basic.Key)
@@ -249,22 +213,14 @@ public partial class InstancePageModel : ViewModelBase, IStatefulViewModel<Insta
                                   });
 
         _profileManager.ProfileUpdated += OnProfileUpdated;
-
-        foreach (var widget in Context.Widgets)
-        {
-            await widget.InitializeAsync();
-        }
+        return Task.CompletedTask;
     }
 
-    protected override async Task OnDeinitializeAsync()
+    protected override Task OnDeinitializeAsync()
     {
         _aggregatorSubscription?.Dispose();
         _profileManager.ProfileUpdated -= OnProfileUpdated;
-
-        foreach (var widget in Context.Widgets)
-        {
-            await widget.DeinitializeAsync();
-        }
+        return Task.CompletedTask;
     }
 
     private void OnProfileUpdated(object? sender, ProfileManager.ProfileChangedEventArgs e)
@@ -280,35 +236,6 @@ public partial class InstancePageModel : ViewModelBase, IStatefulViewModel<Insta
         Basic.Source = e.Value.Setup.Source;
         Basic.UpdateIcon();
     }
-
-    #endregion
-
-    #region Reactive
-
-    public ObservableCollection<InstanceSubpageEntryModel> PageEntries { get; } =
-    [
-        new(typeof(InstanceHomePage), Symbol.Home, "InstancePage_HomePageText"),
-        new(typeof(InstanceDashboardPage), Symbol.PulseSquare, "InstancePage_DashboardPageText"),
-        new(typeof(InstanceSetupPage), Symbol.Apps, "InstancePage_SetupPageText"),
-        new(typeof(InstanceFilesPage), Symbol.DocumentFolder, "InstancePage_FilesPageText"),
-        new(typeof(InstanceWorkspacePage), Symbol.ArrowSyncCircle, "InstancePage_WorkspacePageText"),
-        new(typeof(InstanceWidgetsPage), Symbol.AppFolder, "InstancePage_WidgetsPageText"),
-        new(typeof(InstanceActivitiesPage), Symbol.DataArea, "InstancePage_StatisticsPageText"),
-        new(typeof(InstanceStoragePage), Symbol.ChartMultiple, "InstancePage_StoragePageText"),
-        new(typeof(InstancePropertiesPage), Symbol.Wrench, "InstancePage_PropertiesPageText")
-    ];
-
-    [ObservableProperty]
-    public partial InstanceSubpageEntryModel? SelectedPage { get; set; }
-
-    [ObservableProperty]
-    public partial InstanceState State { get; set; } = InstanceState.Idle;
-
-    [ObservableProperty]
-    public partial SidebarState? ViewState { get; set; }
-
-    [RelayCommand]
-    private void ToggleSidebar() => ViewState?.IsSidebarExpanded = !ViewState.IsSidebarExpanded;
 
     #endregion
 }

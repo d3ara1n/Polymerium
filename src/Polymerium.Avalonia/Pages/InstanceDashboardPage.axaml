@@ -115,6 +115,7 @@
         <!--  顶部统计卡片区域  -->
         <Grid
             Grid.Row="0"
+            IsVisible="{Binding !LogsOnly}"
             HorizontalAlignment="Stretch"
             ColumnDefinitions="*,1.4*,1.4*,*"
             ColumnSpacing="12">
@@ -521,6 +522,7 @@
                                     <!--  Information 过滤  -->
                                     <ToggleButton
                                         Classes="Small"
+                                        ToolTip.Tip="{Translate {x:Static app:LanguageManager+Keys.InstanceDashboardPage_FilterInformationText}}"
                                         IsChecked="{Binding IsFilterInformation, Mode=TwoWay}">
                                         <ToggleButton.Styles>
                                             <Style Selector="ToggleButton:checked">
@@ -536,12 +538,13 @@
                                                 Height="{StaticResource MediumFontSize}"
                                                 Background="{StaticResource ControlBackgroundBrush}"
                                                 CornerRadius="{StaticResource FullCornerRadius}" />
-                                            <TextBlock Text="{Translate {x:Static app:LanguageManager+Keys.InstanceDashboardPage_FilterInformationText}}" />
+                                            <TextBlock IsVisible="{Binding !LogsOnly}" Text="{Translate {x:Static app:LanguageManager+Keys.InstanceDashboardPage_FilterInformationText}}" />
                                         </StackPanel>
                                     </ToggleButton>
                                     <!--  Warning 过滤  -->
                                     <ToggleButton
                                         Classes="Small"
+                                        ToolTip.Tip="{Translate {x:Static app:LanguageManager+Keys.InstanceDashboardPage_FilterWarningText}}"
                                         IsChecked="{Binding IsFilterWarning, Mode=TwoWay}">
                                         <ToggleButton.Styles>
                                             <Style Selector="ToggleButton:checked">
@@ -557,12 +560,13 @@
                                                 Height="{StaticResource MediumFontSize}"
                                                 Background="{StaticResource ControlWarningBackgroundBrush}"
                                                 CornerRadius="{StaticResource FullCornerRadius}" />
-                                            <TextBlock Text="{Translate {x:Static app:LanguageManager+Keys.InstanceDashboardPage_FilterWarningText}}" />
+                                            <TextBlock IsVisible="{Binding !LogsOnly}" Text="{Translate {x:Static app:LanguageManager+Keys.InstanceDashboardPage_FilterWarningText}}" />
                                         </StackPanel>
                                     </ToggleButton>
                                     <!--  Error 过滤  -->
                                     <ToggleButton
                                         Classes="Small"
+                                        ToolTip.Tip="{Translate {x:Static app:LanguageManager+Keys.InstanceDashboardPage_FilterErrorText}}"
                                         IsChecked="{Binding IsFilterError, Mode=TwoWay}">
                                         <ToggleButton.Styles>
                                             <Style Selector="ToggleButton:checked">
@@ -578,7 +582,7 @@
                                                 Height="{StaticResource MediumFontSize}"
                                                 Background="{StaticResource ControlDangerBackgroundBrush}"
                                                 CornerRadius="{StaticResource FullCornerRadius}" />
-                                            <TextBlock Text="{Translate {x:Static app:LanguageManager+Keys.InstanceDashboardPage_FilterErrorText}}" />
+                                            <TextBlock IsVisible="{Binding !LogsOnly}" Text="{Translate {x:Static app:LanguageManager+Keys.InstanceDashboardPage_FilterErrorText}}" />
                                         </StackPanel>
                                     </ToggleButton>
                                 </StackPanel>

@@ -369,8 +369,8 @@
                 <Button
                     HorizontalAlignment="Left"
                     Classes="Small"
-                    Command="{Binding $parent[app:InstancePage].NavigateCommand}"
-                    CommandParameter="{x:Type app:InstanceWorkspacePage}"
+                    Command="{Binding $parent[app:StudioPage].NavigateCommand}"
+                    CommandParameter="{x:Type app:StudioWorkspacePage}"
                     Theme="{StaticResource OutlineButtonTheme}">
                     <husk:IconLabel
                         Icon="ArrowRight"

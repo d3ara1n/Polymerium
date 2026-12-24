@@ -107,7 +107,7 @@ public partial class DevelopmentOverviewWidget : WidgetBase
                     ChangedCount = git.ChangedCount
                 },
                 new DevelopmentStatusModel.Unsynced { Count = changes.Entries.Count },
-                new DevelopmentStatusModel.PackSource { FileCount = packSource.FileCount },
+                new DevelopmentStatusModel.PackSource { FileCount = packSource.Paths.Count },
                 new DevelopmentStatusModel.Patches
                 {
                     ImportCount = patches.ImportCount,

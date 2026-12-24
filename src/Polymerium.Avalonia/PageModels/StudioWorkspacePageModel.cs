@@ -27,9 +27,14 @@ using TridentCore.Core.Utilities;
 
 namespace Polymerium.Avalonia.PageModels;
 
-public partial class InstanceWorkspacePageModel : InstancePageModelBase
+public partial class StudioWorkspacePageModel : InstancePageModelBase
 {
-    public InstanceWorkspacePageModel(
+    public sealed record ReviewContext(InstanceContextParameter Context, WorkspaceViewMode Mode, string? RelativePath)
+        : InstanceContextParameter(Context.Basic, Context.Widgets, Context.Session);
+
+    public ReviewContext? Review { get; }
+
+    public StudioWorkspacePageModel(
         IViewContext<InstanceContextParameter> context,
         InstanceStateAggregator aggregator,
         InstanceManager instanceManager,
@@ -43,6 +48,7 @@ public partial class InstanceWorkspacePageModel : InstancePageModelBase
         _overlayService = overlayService;
         _stateService = stateService;
         _workspaceService = workspaceService;
+        Review = context.Parameter as ReviewContext;
 
         var changeFilter = this
                           .WhenValueChanged(x => x.FilterText)
@@ -341,16 +347,15 @@ public partial class InstanceWorkspacePageModel : InstancePageModelBase
 
     protected override async Task OnInitializeAsync(CancellationToken token)
     {
+        ActiveViewMode = Review?.Mode ?? WorkspaceViewMode.Changes;
         _initToken = token;
-
-        var gitTask = LoadGitStatusAsync();
-        var changesTask = LoadChangeListAsync(token);
-        await Task.WhenAll(gitTask, changesTask);
-        await LoadLayerBrowserAsync();
+        await Task.WhenAll(LoadGitStatusAsync(), LoadChangeListAsync(token, Review?.RelativePath),
+                           ActiveViewMode == WorkspaceViewMode.Untracked ? LoadUntrackedListAsync(token) : Task.CompletedTask);
     }
 
     protected override Task OnDeinitializeAsync()
     {
+        _initToken = null;
         CancelAndDisposePreview();
         SelectedChangePreview?.Dispose();
         SelectedUntrackedPreview?.Dispose();
@@ -365,14 +370,27 @@ public partial class InstanceWorkspacePageModel : InstancePageModelBase
 
     partial void OnActiveViewModeChanged(WorkspaceViewMode value)
     {
-        if (value == WorkspaceViewMode.Untracked && !_untrackedLoaded)
+        if (_initToken is not { } token)
         {
-            _ = LoadUntrackedListAsync(_initToken ?? CancellationToken.None);
+            return;
         }
-        else if (value is WorkspaceViewMode.Import or WorkspaceViewMode.Persist)
+
+        CancelAndDisposePreview();
+        switch (value)
         {
-            CurrentLayerRelativePath = value == WorkspaceViewMode.Import ? _importRelativePath : _persistRelativePath;
-            _ = LoadLayerBrowserAsync();
+            case WorkspaceViewMode.Changes:
+                _ = LoadSelectedChangePreviewAsync(SelectedChange, false);
+                break;
+            case WorkspaceViewMode.Untracked:
+                _ = _untrackedLoaded
+                    ? LoadSelectedUntrackedPreviewAsync(SelectedUntracked, false)
+                    : LoadUntrackedListAsync(token);
+                break;
+            case WorkspaceViewMode.Import:
+            case WorkspaceViewMode.Persist:
+                CurrentLayerRelativePath = value == WorkspaceViewMode.Import ? _importRelativePath : _persistRelativePath;
+                _ = LoadLayerBrowserAsync();
+                break;
         }
     }
 
@@ -441,7 +459,7 @@ public partial class InstanceWorkspacePageModel : InstancePageModelBase
 
     #region Data Loading
 
-    private async Task LoadChangeListAsync(CancellationToken token)
+    private async Task LoadChangeListAsync(CancellationToken token, string? reviewPath = null)
     {
         IsScanningChanges = true;
         try
@@ -459,6 +477,11 @@ public partial class InstanceWorkspacePageModel : InstancePageModelBase
 
             await Dispatcher.UIThread.InvokeAsync(() =>
             {
+                if (_initToken is null || token.IsCancellationRequested)
+                {
+                    return;
+                }
+
                 _modifiedImportStoredPaths.Clear();
                 foreach (var entry in state.Entries.Concat(state.IgnoredEntries))
                 {
@@ -486,19 +509,23 @@ public partial class InstanceWorkspacePageModel : InstancePageModelBase
                 RecomputeChangeAggregates();
                 RebuildChangeListItems();
 
-                if (previouslySelectedPath is not null)
+                var target = reviewPath ?? previouslySelectedPath;
+                var match = target is null ? null : activeModels.Concat(ignoredModels)
+                    .FirstOrDefault(x => FileHelper.PathComparer.Equals(x.RelativePath, target));
+                if (reviewPath is not null)
                 {
-                    SelectedChange = activeModels.FirstOrDefault(x => string.Equals(x.RelativePath,
-                                                                                    previouslySelectedPath,
-                                                                                    StringComparison.OrdinalIgnoreCase))
-                                  ?? ignoredModels.FirstOrDefault(x => string.Equals(x.RelativePath,
-                                                                                     previouslySelectedPath,
-                                                                                     StringComparison.OrdinalIgnoreCase))
-                                  ?? ChangesView.FirstOrDefault();
+                    IsIgnoredExpanded = match?.IsIgnored == true;
+                    FilterText = match is { IsIgnored: false } ? match.RelativePath : string.Empty;
+                    SelectedChange = match;
+                    if (match is null)
+                    {
+                        _notificationService.PopMessage(reviewPath,
+                            LanguageManager.Instance.StudioBuildPage_ChangeNoLongerListed.Current());
+                    }
                 }
                 else
                 {
-                    SelectedChange = ChangesView.FirstOrDefault();
+                    SelectedChange = match ?? ChangesView.FirstOrDefault();
                 }
             });
         }
@@ -536,6 +563,11 @@ public partial class InstanceWorkspacePageModel : InstancePageModelBase
 
             await Dispatcher.UIThread.InvokeAsync(() =>
             {
+                if (_initToken is null || token.IsCancellationRequested)
+                {
+                    return;
+                }
+
                 _untrackedLoaded = true;
                 _untrackedSource.Edit(cache =>
                 {
@@ -575,13 +607,16 @@ public partial class InstanceWorkspacePageModel : InstancePageModelBase
 
     private async Task LoadLayerBrowserAsync()
     {
+        if (ActiveViewMode is not (WorkspaceViewMode.Import or WorkspaceViewMode.Persist))
+        {
+            return;
+        }
+
         var layer = CurrentLayerKind;
         var relative = NormalizeRelativePath(CurrentLayerRelativePath);
 
-        var raw = await Task.Run(() => _workspaceService.ListLayerEntries(Basic.Key,
-                                                                          layer,
-                                                                          relative,
-                                                                          _modifiedImportStoredPaths));
+        var modified = _modifiedImportStoredPaths.ToHashSet(FileHelper.PathComparer);
+        var raw = await Task.Run(() => _workspaceService.ListLayerEntries(Basic.Key, layer, relative, modified));
         var entries = raw.Select(entry => new ImportBrowserEntryModel
         {
             Name = entry.Name,
@@ -605,6 +640,12 @@ public partial class InstanceWorkspacePageModel : InstancePageModelBase
 
         await Dispatcher.UIThread.InvokeAsync(() =>
         {
+            if (_initToken is null || ActiveViewMode is not (WorkspaceViewMode.Import or WorkspaceViewMode.Persist)
+                || layer != CurrentLayerKind || relative != NormalizeRelativePath(CurrentLayerRelativePath))
+            {
+                return;
+            }
+
             if (layer == WorkspaceService.LayerKind.Import)
             {
                 _importRelativePath = relative;
@@ -687,6 +728,11 @@ public partial class InstanceWorkspacePageModel : InstancePageModelBase
 
     private async Task LoadSelectedChangePreviewAsync(WorkspaceChangeModel? model, bool forceLarge)
     {
+        if (_initToken is null || ActiveViewMode != WorkspaceViewMode.Changes)
+        {
+            return;
+        }
+
         var token = ResetPreviewToken();
         if (model is null)
         {
@@ -726,6 +772,11 @@ public partial class InstanceWorkspacePageModel : InstancePageModelBase
 
     private async Task LoadSelectedUntrackedPreviewAsync(WorkspaceUntrackedModel? model, bool forceLarge)
     {
+        if (_initToken is null || ActiveViewMode != WorkspaceViewMode.Untracked)
+        {
+            return;
+        }
+
         var token = ResetPreviewToken();
         if (model is null)
         {
@@ -765,6 +816,11 @@ public partial class InstanceWorkspacePageModel : InstancePageModelBase
 
     private async Task LoadSelectedLayerPreviewAsync(ImportBrowserEntryModel? model, bool forceLarge)
     {
+        if (_initToken is null || ActiveViewMode is not (WorkspaceViewMode.Import or WorkspaceViewMode.Persist))
+        {
+            return;
+        }
+
         var token = ResetPreviewToken();
         if (model is null || model.IsDirectory)
         {

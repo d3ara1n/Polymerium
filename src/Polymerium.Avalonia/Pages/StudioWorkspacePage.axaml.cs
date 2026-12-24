@@ -14,11 +14,11 @@ using Polymerium.Avalonia.PageModels;
 
 namespace Polymerium.Avalonia.Pages;
 
-public partial class InstanceWorkspacePage : Subpage
+public partial class StudioWorkspacePage : Subpage
 {
     private bool _isShiftHeld;
 
-    public InstanceWorkspacePage()
+    public StudioWorkspacePage()
     {
         InitializeComponent();
         AddHandler(PointerPressedEvent, OnTunnelPointerPressed, RoutingStrategies.Tunnel, true);
@@ -47,7 +47,7 @@ public partial class InstanceWorkspacePage : Subpage
         if (e.GetCurrentPoint(this).Properties.IsLeftButtonPressed
          && sender is Control { DataContext: WorkspaceChangeListItem.FolderGroup folder } control
          && !IsClickInsideCheckBox(e.Source, control)
-         && DataContext is InstanceWorkspacePageModel vm)
+         && DataContext is StudioWorkspacePageModel vm)
         {
             vm.ToggleFolderExpandCommand.Execute(folder);
         }
@@ -56,7 +56,7 @@ public partial class InstanceWorkspacePage : Subpage
     private void FolderCheckBox_OnClick(object? sender, RoutedEventArgs e)
     {
         if (sender is CheckBox { DataContext: WorkspaceChangeListItem.FolderGroup folder }
-         && DataContext is InstanceWorkspacePageModel vm)
+         && DataContext is StudioWorkspacePageModel vm)
         {
             vm.ToggleFolderCheckCommand.Execute(folder);
         }
@@ -66,7 +66,7 @@ public partial class InstanceWorkspacePage : Subpage
     {
         if (sender is Control { DataContext: WorkspaceChangeModel change } control
          && !IsClickInsideCheckBox(e.Source, control)
-         && DataContext is InstanceWorkspacePageModel vm)
+         && DataContext is StudioWorkspacePageModel vm)
         {
             vm.SelectedChange = change;
         }
@@ -75,7 +75,7 @@ public partial class InstanceWorkspacePage : Subpage
     private void ChangeCheckBox_OnClick(object? sender, RoutedEventArgs e)
     {
         if (sender is CheckBox { DataContext: WorkspaceChangeModel change }
-         && DataContext is InstanceWorkspacePageModel vm)
+         && DataContext is StudioWorkspacePageModel vm)
         {
             vm.ToggleChangeCheck(change, _isShiftHeld);
         }
@@ -85,7 +85,7 @@ public partial class InstanceWorkspacePage : Subpage
     {
         if (sender is Control { DataContext: WorkspaceUntrackedModel model } control
          && !IsClickInsideCheckBox(e.Source, control)
-         && DataContext is InstanceWorkspacePageModel vm)
+         && DataContext is StudioWorkspacePageModel vm)
         {
             vm.SelectedUntracked = model;
         }
@@ -94,7 +94,7 @@ public partial class InstanceWorkspacePage : Subpage
     private void UntrackedCheckBox_OnClick(object? sender, RoutedEventArgs e)
     {
         if (sender is CheckBox { DataContext: WorkspaceUntrackedModel model }
-         && DataContext is InstanceWorkspacePageModel vm)
+         && DataContext is StudioWorkspacePageModel vm)
         {
             vm.ToggleUntrackedCheck(model, _isShiftHeld);
         }
@@ -103,7 +103,7 @@ public partial class InstanceWorkspacePage : Subpage
     private void LayerEntry_OnDoubleTapped(object? sender, TappedEventArgs e)
     {
         if (sender is Control { DataContext: ImportBrowserEntryModel { IsDirectory: true } entry }
-         && DataContext is InstanceWorkspacePageModel vm
+         && DataContext is StudioWorkspacePageModel vm
          && vm.EnterLayerDirectoryCommand.CanExecute(entry))
         {
             vm.EnterLayerDirectoryCommand.Execute(entry);
@@ -112,7 +112,7 @@ public partial class InstanceWorkspacePage : Subpage
 
     private void LayerDropContainer_OnDragOver(object? sender, DropContainer.DragOverEventArgs e)
     {
-        if (DataContext is not InstanceWorkspacePageModel { CanModifyCurrentLayer: true })
+        if (DataContext is not StudioWorkspacePageModel { CanModifyCurrentLayer: true })
         {
             return;
         }
@@ -126,7 +126,7 @@ public partial class InstanceWorkspacePage : Subpage
 
     private async void LayerDropContainer_OnDrop(object? sender, DropContainer.DropEventArgs e)
     {
-        if (DataContext is not InstanceWorkspacePageModel { CanModifyCurrentLayer: true } vm)
+        if (DataContext is not StudioWorkspacePageModel { CanModifyCurrentLayer: true } vm)
         {
             return;
         }

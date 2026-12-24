@@ -207,7 +207,7 @@ public partial class LandingPageModel(
     {
         if (key != null)
         {
-            navigationService.Navigate<InstancePage>(key);
+            navigationService.OpenPlay(key);
         }
     }
 
@@ -221,7 +221,7 @@ public partial class LandingPageModel(
         if (keys.Length > 0)
         {
             var key = keys.ElementAt(Random.Shared.Next(keys.Length));
-            navigationService.Navigate<InstancePage>(key);
+            navigationService.OpenPlay(key);
         }
     }
 

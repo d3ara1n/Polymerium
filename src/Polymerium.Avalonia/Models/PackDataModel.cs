@@ -65,12 +65,14 @@ public partial class PackDataModel : ModelBase
 
     private void SetEntry(string key, bool value)
     {
-        var found = Options.IncludedOverrides.FirstOrDefault(x => x.Key == key);
-        if (found != null)
+        var found = false;
+        foreach (var entry in Options.IncludedOverrides.Where(x => x.Key == key))
         {
-            found.Enabled = value;
+            entry.Enabled = value;
+            found = true;
         }
-        else if (value)
+
+        if (value && !found)
         {
             Options.IncludedOverrides.Add(new() { Key = key, Enabled = value });
         }

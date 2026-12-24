@@ -1,5 +1,5 @@
 using System;
-using System.Collections.Generic;
+using System.Linq;
 using Polymerium.Avalonia.Widgets;
 
 namespace Polymerium.Avalonia.Services;
@@ -13,27 +13,13 @@ public class WidgetHostService(PersistenceService persistenceService, IServicePr
 
     #endregion
 
-    #region Private
-
-    private readonly IDictionary<string, WidgetContext> _cachedContexts = new Dictionary<string, WidgetContext>();
-
-    #endregion
-
-    public Type[] WidgetTypes =>
-        [typeof(NoteWidget), typeof(NetworkCheckerWidget), typeof(DeveloperToolboxWidget), typeof(DevelopmentOverviewWidget)];
-
-    public WidgetContext GetOrCreateContext(string key, string widgetId)
-    {
-        if (_cachedContexts.TryGetValue(widgetId, out var context))
+    public WidgetBase[] CreateWidgets(string key, params Type[] widgetTypes) =>
+        [.. widgetTypes.Select(type =>
         {
-            context.Key = key;
-            return context;
-        }
-
-        context = new(widgetId, provider, this) { Key = key };
-        _cachedContexts.Add(widgetId, context);
-        return context;
-    }
+            var widget = (WidgetBase)Activator.CreateInstance(type)!;
+            widget.Context = new WidgetContext(type.Name, provider, this) { Key = key };
+            return widget;
+        })];
 
     #region Accessors
 

@@ -300,8 +300,329 @@
     <data name="InstancePage_FilesPageText" xml:space="preserve">
         <value>文件</value>
     </data>
-    <data name="InstancePage_WorkspacePageText" xml:space="preserve">
-        <value>整合包</value>
+    <data name="StudioPage_Title" xml:space="preserve">
+        <value>Studio</value>
+    </data>
+    <data name="StudioPage_OpenMenu" xml:space="preserve">
+        <value>在 Studio 中打开</value>
+    </data>
+    <data name="StudioPage_Overview" xml:space="preserve">
+        <value>项目概览</value>
+    </data>
+    <data name="StudioPage_Packages" xml:space="preserve">
+        <value>包与依赖</value>
+    </data>
+    <data name="StudioPage_Workspace" xml:space="preserve">
+        <value>工作区</value>
+    </data>
+    <data name="StudioPage_Logs" xml:space="preserve">
+        <value>运行日志</value>
+    </data>
+    <data name="StudioPage_Build" xml:space="preserve">
+        <value>构建与导出</value>
+    </data>
+    <data name="StudioRunDialog_Title" xml:space="preserve">
+        <value>单次试运行设置</value>
+    </data>
+    <data name="StudioRunDialog_Description" xml:space="preserve">
+        <value>以下参数仅用于本次启动。清空 Java 附加参数或服务器地址可在本次禁用它们。试运行使用当前实例的运行目录，不修改启动设置或导出预设。</value>
+    </data>
+    <data name="StudioRunDialog_InvalidMemory" xml:space="preserve">
+        <value>请输入大于零的整数，单位为兆字节。</value>
+    </data>
+    <data name="StudioPage_Run" xml:space="preserve">
+        <value>试运行</value>
+    </data>
+    <data name="StudioBuildPage_ReleaseTitle" xml:space="preserve">
+        <value>发布资料</value>
+    </data>
+    <data name="StudioBuildPage_ReleaseDescription" xml:space="preserve">
+        <value>这里显示导出时的默认值。未保存资料时会使用实例名称和默认账号名作为建议，请在分发前核对作者。</value>
+    </data>
+    <data name="StudioBuildPage_EditRelease" xml:space="preserve">
+        <value>编辑发布资料</value>
+    </data>
+    <data name="StudioBuildPage_ReleaseDraft" xml:space="preserve">
+        <value>未保存的草稿 · 切换页面不会丢失本次会话的草稿。请在实例空闲时保存，未保存的内容不参与导出。</value>
+    </data>
+    <data name="StudioBuildPage_SaveRelease" xml:space="preserve">
+        <value>保存发布资料</value>
+    </data>
+    <data name="StudioBuildPage_DiscardRelease" xml:space="preserve">
+        <value>放弃草稿</value>
+    </data>
+    <data name="StudioBuildPage_ReleaseRequired" xml:space="preserve">
+        <value>请填写整合包名称和版本。</value>
+    </data>
+    <data name="StudioBuildPage_ReleaseConflict" xml:space="preserve">
+        <value>发布资料已变化，本次没有写入。请先对照当前值保留需要的内容，再放弃草稿并重新编辑。</value>
+    </data>
+    <data name="ModpackExporterDialog_ReleaseNote" xml:space="preserve">
+        <value>在此处修改名称、作者和版本仅影响本次导出。请在 Studio 构建页保存默认资料。</value>
+    </data>
+    <data name="ModpackExporterDialog_MemoryInMB" xml:space="preserve">
+        <value>Java 最大内存（兆字节）</value>
+    </data>
+    <data name="ModpackExporterDialog_SettingsSource" xml:space="preserve">
+        <value>以下选中值来自实例配置，不包含全局默认值或单次试运行参数。请检查服务器地址和参数中是否有私人信息。</value>
+    </data>
+    <data name="ModpackExporterDialog_NoInstanceValue" xml:space="preserve">
+        <value>实例未设置，不随包导出</value>
+    </data>
+    <data name="ExportReviewDialog_Prepare" xml:space="preserve">
+        <value>生成构建清单</value>
+    </data>
+    <data name="ExportReviewDialog_Preparing" xml:space="preserve">
+        <value>正在处理包并核对构建输入…</value>
+    </data>
+    <data name="ExportReviewDialog_Title" xml:space="preserve">
+        <value>核对构建清单</value>
+    </data>
+    <data name="ExportReviewDialog_Confirm" xml:space="preserve">
+        <value>确认并选择保存位置</value>
+    </data>
+    <data name="ExportReviewDialog_Description" xml:space="preserve">
+        <value>只写入清单中的文件。输入发生变化时需要重新审阅。在线包引用在安装时仍可能解析到不同版本。搜索只筛选列表，不改变导出内容。</value>
+    </data>
+    <data name="ExportReviewDialog_Warning" xml:space="preserve">
+        <value>部分包文件被整合包源中的同名文件替代，或包引用无法由目标格式可靠表达。请核对下方的包明细。</value>
+    </data>
+    <data name="ExportReviewDialog_Changed" xml:space="preserve">
+        <value>构建输入已变化，请重新审阅</value>
+    </data>
+    <data name="ExportReviewDialog_Search" xml:space="preserve">
+        <value>筛选文件路径或包引用</value>
+    </data>
+    <data name="ExportReviewDialog_Entries" xml:space="preserve">
+        <value>归档文件</value>
+    </data>
+    <data name="ExportReviewDialog_Uncompressed" xml:space="preserve">
+        <value>压缩前合计</value>
+    </data>
+    <data name="ExportReviewDialog_Packages" xml:space="preserve">
+        <value>包明细</value>
+    </data>
+    <data name="ExportEntryKind_Generated" xml:space="preserve">
+        <value>格式元数据</value>
+    </data>
+    <data name="ExportEntryKind_PackSource" xml:space="preserve">
+        <value>整合包源</value>
+    </data>
+    <data name="ExportEntryKind_Attachment" xml:space="preserve">
+        <value>实例附件</value>
+    </data>
+    <data name="ExportEntryKind_Patch" xml:space="preserve">
+        <value>导入层原生 Patch</value>
+    </data>
+    <data name="ExportEntryKind_Package" xml:space="preserve">
+        <value>包文件</value>
+    </data>
+    <data name="ExportPackageKind_Reference" xml:space="preserve">
+        <value>保留在线引用</value>
+    </data>
+    <data name="ExportPackageKind_Disabled" xml:space="preserve">
+        <value>保留为禁用的包引用</value>
+    </data>
+    <data name="ExportPackageKind_Download" xml:space="preserve">
+        <value>已解析，写入在线下载清单</value>
+    </data>
+    <data name="ExportPackageKind_Bundled" xml:space="preserve">
+        <value>已解析，文件随归档分发</value>
+    </data>
+    <data name="ExportPackageKind_Excluded" xml:space="preserve">
+        <value>按标签排除</value>
+    </data>
+    <data name="ExportPackageKind_Skipped" xml:space="preserve">
+        <value>部署规则跳过</value>
+    </data>
+    <data name="ExportPackageKind_Shadowed" xml:space="preserve">
+        <value>被整合包源中的同名文件替代</value>
+    </data>
+    <data name="ExportPackageKind_Omitted" xml:space="preserve">
+        <value>未启用，不随包导出</value>
+    </data>
+    <data name="ExportPackageKind_MissingIds" xml:space="preserve">
+        <value>缺少数字项目 ID 或文件 ID，未写入在线清单</value>
+    </data>
+    <data name="ExportPackageKind_ForeignIds" xml:space="preserve">
+        <value>其他仓库的 ID 可能指向错误文件</value>
+    </data>
+    <data name="StudioValidation_Title" xml:space="preserve">
+        <value>验证导出产物</value>
+    </data>
+    <data name="StudioValidation_Hint" xml:space="preserve">
+        <value>每次验证从上方归档重新导入，使用独立目录并更新最近一次结果。不复制存档、个人启动设置或用户层 Patch。验证共享下载缓存，不是安全沙箱。</value>
+    </data>
+    <data name="StudioValidation_ImportPrompt" xml:space="preserve">
+        <value>核对归档 SHA-256 并将内容导入临时目录？部分格式可能需要访问包仓库。不会部署或启动游戏。</value>
+    </data>
+    <data name="StudioValidation_DeployPrompt" xml:space="preserve">
+        <value>在临时目录中导入并部署归档？这可能下载游戏资源并执行加载器安装代码。请只验证可信整合包。不会启动 Minecraft。</value>
+    </data>
+    <data name="StudioValidation_LaunchPrompt" xml:space="preserve">
+        <value>确定导入、部署并试运行这份可信整合包？这可能下载资源并执行代码，没有系统级沙箱。使用临时体验账号和托管 Java，不使用启动器的自动连接设置。中止会结束游戏，退出后临时存档将被清理。</value>
+    </data>
+    <data name="StudioValidation_PickArchive" xml:space="preserve">
+        <value>选择与构建记录匹配的归档</value>
+    </data>
+    <data name="StudioValidation_OpenFailed" xml:space="preserve">
+        <value>无法开始归档验证</value>
+    </data>
+    <data name="StudioValidation_Abort" xml:space="preserve">
+        <value>中止验证</value>
+    </data>
+    <data name="StudioValidation_LastAttempt" xml:space="preserve">
+        <value>上次验证</value>
+    </data>
+    <data name="StudioValidation_LastStage" xml:space="preserve">
+        <value>最后阶段</value>
+    </data>
+    <data name="StudioValidation_ExitCode" xml:space="preserve">
+        <value>退出码</value>
+    </data>
+    <data name="StudioValidation_Retained" xml:space="preserve">
+        <value>临时目录已保留。请确认游戏进程全部退出后再手动清理此目录。</value>
+    </data>
+    <data name="ValidationLevel_Import" xml:space="preserve">
+        <value>校验并导入</value>
+    </data>
+    <data name="ValidationLevel_Deploy" xml:space="preserve">
+        <value>验证部署</value>
+    </data>
+    <data name="ValidationLevel_Launch" xml:space="preserve">
+        <value>部署并试运行</value>
+    </data>
+    <data name="ValidationStage_Checking" xml:space="preserve">
+        <value>归档摘要核对</value>
+    </data>
+    <data name="ValidationStage_Importing" xml:space="preserve">
+        <value>导入与文件核对</value>
+    </data>
+    <data name="ValidationStage_Deploying" xml:space="preserve">
+        <value>部署</value>
+    </data>
+    <data name="ValidationStage_Launching" xml:space="preserve">
+        <value>启动游戏</value>
+    </data>
+    <data name="ValidationStage_Running" xml:space="preserve">
+        <value>游戏运行</value>
+    </data>
+    <data name="ValidationOutcome_Imported" xml:space="preserve">
+        <value>导入与文件核对完成，未验证部署。</value>
+    </data>
+    <data name="ValidationOutcome_Deployed" xml:space="preserve">
+        <value>部署完成，未启动游戏。</value>
+    </data>
+    <data name="ValidationOutcome_Exited" xml:space="preserve">
+        <value>游戏进程正常退出，游戏内行为仍需人工核对。</value>
+    </data>
+    <data name="ValidationOutcome_Mismatch" xml:space="preserve">
+        <value>归档与构建记录不符，未执行导入。</value>
+    </data>
+    <data name="ValidationOutcome_Cancelled" xml:space="preserve">
+        <value>验证已中止</value>
+    </data>
+    <data name="ValidationOutcome_Failed" xml:space="preserve">
+        <value>验证失败</value>
+    </data>
+    <data name="ValidationOutcome_Detached" xml:space="preserve">
+        <value>游戏进程已分离，退出结果未知。</value>
+    </data>
+    <data name="StudioBuildPage_LastBuild" xml:space="preserve">
+        <value>本次会话最近一次成功构建</value>
+    </data>
+    <data name="StudioBuildPage_ReceiptHint" xml:space="preserve">
+        <value>JSON 记录包含文件摘要、包明细和最近一次验证结果（如有）。完成验证后请重新另存。</value>
+    </data>
+    <data name="StudioBuildPage_SaveReceipt" xml:space="preserve">
+        <value>另存构建记录</value>
+    </data>
+    <data name="StudioBuildPage_ReceiptExtension" xml:space="preserve">
+        <value>请将构建记录保存为 .json 文件。</value>
+    </data>
+    <data name="StudioBuildPage_SaveReceiptFailed" xml:space="preserve">
+        <value>无法保存构建记录</value>
+    </data>
+    <data name="StudioBuildPage_ReviewFile" xml:space="preserve">
+        <value>审阅</value>
+    </data>
+    <data name="StudioBuildPage_SourcePaths" xml:space="preserve">
+        <value>查看整合包源文件路径</value>
+    </data>
+    <data name="StudioBuildPage_ReviewChanges" xml:space="preserve">
+        <value>工作副本差异</value>
+    </data>
+    <data name="StudioBuildPage_IgnoredBoundary" xml:space="preserve">
+        <value>忽略差异只会将其移出主列表。整合包源中的文件仍参与导出。</value>
+    </data>
+    <data name="StudioBuildPage_UntrackedBoundary" xml:space="preserve">
+        <value>运行目录中的新文件不在上述比较范围内。可以单独审阅，再决定是否收入整合包源。</value>
+    </data>
+    <data name="StudioBuildPage_ReviewHint" xml:space="preserve">
+        <value>请核对整份文件。只有写入整合包源的修改才会参与导出。</value>
+    </data>
+    <data name="StudioBuildPage_ReturnToBuild" xml:space="preserve">
+        <value>返回构建</value>
+    </data>
+    <data name="StudioBuildPage_ChangeNoLongerListed" xml:space="preserve">
+        <value>重新扫描后未找到这项差异</value>
+    </data>
+    <data name="WorkspaceChangeKind_Updated" xml:space="preserve">
+        <value>工作副本不同 · 导出采用整合包源</value>
+    </data>
+    <data name="WorkspaceChangeKind_Outdated" xml:space="preserve">
+        <value>整合包源的修改时间较晚 · 导出采用整合包源</value>
+    </data>
+    <data name="WorkspaceChangeKind_Deleted" xml:space="preserve">
+        <value>整合包源中已不存在 · 不导出工作副本</value>
+    </data>
+    <data name="WorkspaceChangeKind_Same" xml:space="preserve">
+        <value>没有差异</value>
+    </data>
+    <data name="StudioBuildPage_Title" xml:space="preserve">
+        <value>导出准备</value>
+    </data>
+    <data name="StudioBuildPage_Summary" xml:space="preserve">
+        <value>选择导出格式后生成构建清单，处理包时可能需要下载文件。核对清单后再保存归档。</value>
+    </data>
+    <data name="StudioBuildPage_OpenWorkspaceButtonText" xml:space="preserve">
+        <value>打开工作区</value>
+    </data>
+    <data name="StudioBuildPage_ExportBlockedText" xml:space="preserve">
+        <value>请等部署或整合包更新完成后再导出。</value>
+    </data>
+    <data name="StudioBuildPage_InstanceDetailsTitle" xml:space="preserve">
+        <value>实例信息</value>
+    </data>
+    <data name="StudioBuildPage_ModpackVersionLabel" xml:space="preserve">
+        <value>整合包版本</value>
+    </data>
+    <data name="StudioBuildPage_SourceLabel" xml:space="preserve">
+        <value>整合包来源</value>
+    </data>
+    <data name="StudioBuildPage_NoSourceText" xml:space="preserve">
+        <value>未关联整合包</value>
+    </data>
+    <data name="StudioBuildPage_PackSourceFileCountLabel" xml:space="preserve">
+        <value>整合包源文件数</value>
+    </data>
+    <data name="StudioBuildPage_PackSourceBoundaryText" xml:space="preserve">
+        <value>导出读取整合包源（import/），不直接读取工作副本或本地保留（persist/）。下方是扫描结果，不是最终归档清单。外部修改后请刷新。</value>
+    </data>
+    <data name="StudioBuildPage_ImportPatchCountLabel" xml:space="preserve">
+        <value>导入层条目</value>
+    </data>
+    <data name="StudioBuildPage_UserPatchCountLabel" xml:space="preserve">
+        <value>用户层条目</value>
+    </data>
+    <data name="StudioBuildPage_PatchBoundaryText" xml:space="preserve">
+        <value>只有 Trident 格式携带导入层 Patch 及其资产。用户层 Patch 不随包分发。</value>
+    </data>
+    <data name="StudioBuildPage_AttachmentBoundaryText" xml:space="preserve">
+        <value>导出 Trident 整合包时会携带这些实例附件。</value>
+    </data>
+    <data name="StudioBuildPage_PreparationUnavailableText" xml:space="preserve">
+        <value>无法读取当前实例的导出准备信息。</value>
     </data>
     <data name="InstancePage_WidgetsPageText" xml:space="preserve">
         <value>微件</value>
@@ -334,27 +655,45 @@
         <value>移除</value>
     </data>
     <data name="InstancePropertiesPage_OverridesTitle" xml:space="preserve">
-        <value>游戏覆盖设置</value>
+        <value>启动设置</value>
     </data>
     <data name="InstancePropertiesPage_OverridesSubtitle" xml:space="preserve">
-        <value>在此处对实例的设置会覆盖全局中对应设置，若干为空，则遵循全局设置</value>
+        <value>为当前实例调整 Java、内存、窗口大小和服务器连接。</value>
     </data>
     <data name="InstancePropertiesPage_NavigateToGlobalButtonTitle" xml:space="preserve">
         <value>跳转到全局游戏设置</value>
     </data>
     <data name="InstancePropertiesPage_NavigateToGlobalButtonSubtitle" xml:space="preserve">
-        <value>此处的项目会覆盖全局游戏设置</value>
+        <value>管理各实例共用的默认值。</value>
     </data>
-    <data name="InstancePropertiesPage_JavaHomeLabelText" xml:space="preserve">
+    <data name="InstanceRuntimeSettingsModal_Title" xml:space="preserve">
+        <value>实例启动设置</value>
+    </data>
+    <data name="InstanceRuntimeSettingsModal_Description" xml:space="preserve">
+        <value>保存后下次启动生效。有对应全局设置的选项留空时沿用全局值。导出 Trident 整合包时，可选择携带内存上限、Java 附加参数和服务器地址。</value>
+    </data>
+    <data name="InstanceRuntimeSettingsModal_SaveButtonText" xml:space="preserve">
+        <value>保存</value>
+    </data>
+    <data name="InstanceRuntimeSettingsModal_Conflict" xml:space="preserve">
+        <value>实例已移除，或你编辑的设置已在其他地方更改。请关闭并重新打开启动设置，核对最新值。</value>
+    </data>
+    <data name="InstanceRuntimeSettingsModal_SaveFailed" xml:space="preserve">
+        <value>无法保存实例启动设置</value>
+    </data>
+    <data name="InstanceRuntimeSettingsModal_InvalidNumber" xml:space="preserve">
+        <value>请检查内存上限和窗口大小。请输入非负整数，或留空。</value>
+    </data>
+    <data name="InstanceRuntimeSettingsModal_JavaHomeLabelText" xml:space="preserve">
         <value>Java 主目录</value>
     </data>
-    <data name="InstancePropertiesPage_JavaMaxMemoryLabelText" xml:space="preserve">
+    <data name="InstanceRuntimeSettingsModal_JavaMaxMemoryLabelText" xml:space="preserve">
         <value>Java 最大内存</value>
     </data>
-    <data name="InstancePropertiesPage_JavaMaxMemoryUnitText" xml:space="preserve">
+    <data name="InstanceRuntimeSettingsModal_JavaMaxMemoryUnitText" xml:space="preserve">
         <value>兆字节</value>
     </data>
-    <data name="InstancePropertiesPage_JavaAdditionalArgumentsLabelText" xml:space="preserve">
+    <data name="InstanceRuntimeSettingsModal_JavaAdditionalArgumentsLabelText" xml:space="preserve">
         <value>Java 附加命令行参数</value>
     </data>
     <data name="InstanceService_JavaUnavailableNotificationTitle" xml:space="preserve">
@@ -363,19 +702,19 @@
     <data name="InstanceService_ConfigureJavaActionText" xml:space="preserve">
         <value>配置 Java 预设</value>
     </data>
-    <data name="InstancePropertiesPage_CommandWrapperLabelText" xml:space="preserve">
+    <data name="InstanceRuntimeSettingsModal_CommandWrapperLabelText" xml:space="preserve">
         <value>包装命令</value>
     </data>
-    <data name="InstancePropertiesPage_CommandWrapperDescriptionText" xml:space="preserve">
+    <data name="InstanceRuntimeSettingsModal_CommandWrapperDescriptionText" xml:space="preserve">
         <value>使用 {command} 作为启动命令占位符。留空则使用全局设置。</value>
     </data>
-    <data name="InstancePropertiesPage_WindowInitialSizeLabelText" xml:space="preserve">
+    <data name="InstanceRuntimeSettingsModal_WindowInitialSizeLabelText" xml:space="preserve">
         <value>窗口初始大小</value>
     </data>
-    <data name="InstancePropertiesPage_WindowHeightLabelText" xml:space="preserve">
+    <data name="InstanceRuntimeSettingsModal_WindowHeightLabelText" xml:space="preserve">
         <value>高度</value>
     </data>
-    <data name="InstancePropertiesPage_WindowWidthLabelText" xml:space="preserve">
+    <data name="InstanceRuntimeSettingsModal_WindowWidthLabelText" xml:space="preserve">
         <value>宽度</value>
     </data>
     <data name="InstancePropertiesPage_DangerZoneTitle" xml:space="preserve">
@@ -1524,10 +1863,10 @@
     <data name="InstancePropertiesPage_ThumbnailSavingDangerNotificationTitle" xml:space="preserve">
         <value>保存图标失败</value>
     </data>
-    <data name="InstancePropertiesPage_RequestJavaPrompt" xml:space="preserve">
+    <data name="InstanceRuntimeSettingsModal_RequestJavaPrompt" xml:space="preserve">
         <value>请选择 Java Home 中的可执行文件，例如 /bin/java 或 /bin/java.exe</value>
     </data>
-    <data name="InstancePropertiesPage_RequestJavaTitle" xml:space="preserve">
+    <data name="InstanceRuntimeSettingsModal_RequestJavaTitle" xml:space="preserve">
         <value>选择 Java 可执行文件</value>
     </data>
     <data name="InstancePropertiesPage_UnlockingSuccessNotificationMessage" xml:space="preserve">
@@ -2134,7 +2473,7 @@
     <data name="AssetImporterDialog_IdentifyingLabelText" xml:space="preserve">
         <value>识别文件类型...</value>
     </data>
-    <data name="InstancePropertiesPage_QuickConnectLabelText" xml:space="preserve">
+    <data name="InstanceRuntimeSettingsModal_QuickConnectLabelText" xml:space="preserve">
         <value>自动连接到服务器</value>
     </data>
     <data name="AssetKind_Mod" xml:space="preserve">
@@ -2169,9 +2508,6 @@
     </data>
     <data name="InstanceDuplicate_InUseMessage" xml:space="preserve">
         <value>请退出游戏或等待当前实例操作完成后再复制。</value>
-    </data>
-    <data name="MainWindow_ExportModpackMenuText" xml:space="preserve">
-        <value>导出整合包</value>
     </data>
     <data name="InstanceActionCard_AddText" xml:space="preserve">
         <value>添加</value>
@@ -2323,6 +2659,33 @@
     <data name="ModpackExporterDialog_PresetUnavailableTitle" xml:space="preserve">
         <value>此预设使用的导出格式不可用</value>
     </data>
+    <data name="ModpackExporterDialog_InputReview" xml:space="preserve">
+        <value>本次导出的包声明</value>
+    </data>
+    <data name="ModpackExporterDialog_InputBoundary" xml:space="preserve">
+        <value>这里按包声明计数，不代表归档文件数。按标签排除包不会移除整合包源中已有的文件。离线打包还要解析包并应用部署规则。</value>
+    </data>
+    <data name="ModpackExporterDialog_CheckOnlinePackages" xml:space="preserve">
+        <value>需要核对的在线引用</value>
+    </data>
+    <data name="ModpackExporterDialog_CheckOnlinePackagesHint" xml:space="preserve">
+        <value>CurseForge 在线导出需要来自 CurseForge 的数字项目 ID 和文件 ID。以下引用可能缺失或指向错误的文件，请核对版本与来源，或选择离线模式。</value>
+    </data>
+    <data name="ModpackExporterDialog_BundledInputs" xml:space="preserve">
+        <value>用于离线打包的已启用包</value>
+    </data>
+    <data name="ModpackExporterDialog_EnabledReferences" xml:space="preserve">
+        <value>保留的已启用包引用</value>
+    </data>
+    <data name="ModpackExporterDialog_OnlineInputs" xml:space="preserve">
+        <value>在线清单的输入包</value>
+    </data>
+    <data name="ModpackExporterDialog_RetainedDisabled" xml:space="preserve">
+        <value>保留引用但不启用</value>
+    </data>
+    <data name="ModpackExporterDialog_OmittedDisabled" xml:space="preserve">
+        <value>因未启用而省略</value>
+    </data>
     <data name="ModpackExporterDialog_ExcludedPackagesText" xml:space="preserve">
         <value>按标签排除的包</value>
     </data>
@@ -2360,13 +2723,13 @@
         <value>离线模式</value>
     </data>
     <data name="ModpackExporterDialog_OfflineModeToolTip" xml:space="preserve">
-        <value>启用后，Mod 文件会被直接打包进压缩包中，而不是使用下载链接。这会显著增加压缩包体积，但允许离线安装。</value>
+        <value>打包解析后的包文件，而不是分发包引用。这会增大归档体积，不表示会包含 Minecraft 或 Java。</value>
     </data>
     <data name="ModpackExporterDialog_NativeLabelText" xml:space="preserve">
         <value>原生（Trident）</value>
     </data>
     <data name="ModpackExporterDialog_NativeSummaryText" xml:space="preserve">
-        <value>完整项目元数据与打包控制</value>
+        <value>保留发布资料、实例附件和导入层原生 Patch。在线导出保留包引用，离线导出用文件替代包引用。</value>
     </data>
     <data name="ModpackExporterDialog_ExternalLabelText" xml:space="preserve">
         <value>外部格式</value>
@@ -2384,13 +2747,13 @@
         <value>携带设置</value>
     </data>
     <data name="ModpackExporterDialog_CapabilityModrinthText" xml:space="preserve">
-        <value>此格式不保留作者信息、实例附件、原生 Patch 和包标签。在线导出使用包的下载链接。</value>
+        <value>Modrinth 保留名称和版本，不保留作者、实例设置、实例附件、原生 Patch 和包标签。在线导出使用包的下载链接。</value>
     </data>
     <data name="ModpackExporterDialog_CapabilityCurseForgeText" xml:space="preserve">
-        <value>此格式不保留实例附件、原生 Patch 和包标签。在线导出要求包托管于 CurseForge。</value>
+        <value>CurseForge 保留名称、版本和作者，不保留实例设置、实例附件、原生 Patch 和包标签。在线导出需要 CurseForge 项目 ID 和文件 ID。</value>
     </data>
     <data name="ModpackExporterDialog_CapabilityMultiMcText" xml:space="preserve">
-        <value>此格式不保留整合包版本和作者信息、实例附件、原生 Patch 和包标签。包文件始终随压缩包一起打包。</value>
+        <value>MultiMC 保留名称，不保留整合包版本、作者、实例设置、实例附件、原生 Patch 和包标签。包文件始终随归档分发。</value>
     </data>
     <data name="ModpackExporterDialog_FileIncludedText" xml:space="preserve">
         <value>将会携带</value>
@@ -2981,14 +3344,11 @@
     <data name="MaintenanceStoragePage_InstancesTitle" xml:space="preserve">
         <value>实例</value>
     </data>
-    <data name="InstancePropertiesPage_QuickConnectPlaceholder" xml:space="preserve">
+    <data name="InstanceRuntimeSettingsModal_QuickConnectPlaceholder" xml:space="preserve">
         <value>（未设置则禁用）</value>
     </data>
-    <data name="InstancePropertiesPage_JavaHomePlaceholder" xml:space="preserve">
-        <value>（未设置则自动选择）</value>
-    </data>
-    <data name="InstancePropertiesPage_JavaAdditionalArgumentsPlaceholder" xml:space="preserve">
-        <value>（空）</value>
+    <data name="InstanceRuntimeSettingsModal_JavaHomePlaceholder" xml:space="preserve">
+        <value>沿用全局 Java 配置或自动选择</value>
     </data>
     <data name="GameCrashReportModal_InstalledMemoryLabelText" xml:space="preserve">
         <value>安装内存：</value>
@@ -3396,49 +3756,25 @@
     <value>已过时</value>
   </data>
     <data name="InstanceWorkspacePage_OutdatedTagToolTip" xml:space="preserve">
-    <value>该文件的初始版本发生变更，通常是由整合包更新引起。</value>
+    <value>整合包源文件的修改时间晚于工作副本。</value>
   </data>
     <data name="InstanceWorkspacePage_UpdatedTagText" xml:space="preserve">
     <value>已更新</value>
   </data>
     <data name="InstanceWorkspacePage_UpdatedTagToolTip" xml:space="preserve">
-    <value>该文件被客户端所修改。</value>
+    <value>工作副本与整合包源不同，工作副本的修改时间相同或更晚。</value>
   </data>
     <data name="InstanceWorkspacePage_DeletedTagText" xml:space="preserve">
     <value>已删除</value>
   </data>
     <data name="InstanceWorkspacePage_DeletedTagToolTip" xml:space="preserve">
-    <value>该文件的初始版本被移除，通常是由整合包更新引起。</value>
-  </data>
-    <data name="InstanceWorkspacePage_QuickInfoTitle" xml:space="preserve">
-    <value>快速信息</value>
-  </data>
-    <data name="InstanceWorkspacePage_FileTypeLabelText" xml:space="preserve">
-    <value>类型</value>
-  </data>
-    <data name="InstanceWorkspacePage_LastModifiedLabelText" xml:space="preserve">
-    <value>最后修改</value>
-  </data>
-    <data name="InstanceWorkspacePage_FileSizeLabelText" xml:space="preserve">
-    <value>文件大小</value>
-  </data>
-    <data name="InstanceWorkspacePage_SuggestedActionsTitle" xml:space="preserve">
-    <value>建议操作</value>
-  </data>
-    <data name="InstanceWorkspacePage_ViewDiffButtonText" xml:space="preserve">
-    <value>查看差异</value>
+    <value>工作副本仍在，整合包源中已没有对应文件。</value>
   </data>
     <data name="InstanceWorkspacePage_ApplyButtonText" xml:space="preserve">
     <value>应用</value>
   </data>
     <data name="InstanceWorkspacePage_DiscardButtonText" xml:space="preserve">
     <value>放弃</value>
-  </data>
-    <data name="InstanceWorkspacePage_OverwriteButtonText" xml:space="preserve">
-    <value>覆盖</value>
-  </data>
-    <data name="InstanceWorkspacePage_UpdateButtonText" xml:space="preserve">
-    <value>更新</value>
   </data>
     <data name="InstanceWorkspacePage_OpenLocationButtonText" xml:space="preserve">
     <value>打开位置</value>
@@ -3448,30 +3784,6 @@
   </data>
     <data name="InstanceWorkspacePage_SelectFileTitle" xml:space="preserve">
     <value>选择一个文件</value>
-  </data>
-    <data name="InstanceWorkspacePage_SelectFilePrompt" xml:space="preserve">
-    <value>右侧会显示文件信息和可用操作。</value>
-  </data>
-    <data name="InstanceWorkspacePage_GitBarTitleText" xml:space="preserve">
-    <value>仓库</value>
-  </data>
-    <data name="InstanceWorkspacePage_GitBarSubtitleText" xml:space="preserve">
-        <value>Git</value>
-    </data>
-    <data name="InstanceWorkspacePage_GitCommitSectionText" xml:space="preserve">
-    <value>提交</value>
-  </data>
-    <data name="InstanceWorkspacePage_GitWorkingTreeSectionText" xml:space="preserve">
-    <value>工作区</value>
-  </data>
-    <data name="InstanceWorkspacePage_GitStagedCountLabelText" xml:space="preserve">
-    <value>暂存 </value>
-  </data>
-    <data name="InstanceWorkspacePage_GitUnstagedCountLabelText" xml:space="preserve">
-    <value>未暂存 </value>
-  </data>
-    <data name="InstanceWorkspacePage_GitSyncSectionText" xml:space="preserve">
-    <value>同步</value>
   </data>
     <data name="InstanceWorkspacePage_GitCommitButtonText" xml:space="preserve">
     <value>提交</value>
@@ -3597,15 +3909,6 @@
 - 已跟踪文件将还原到 HEAD
 - 未跟踪文件和目录将被删除
 - 提交历史和远程仓库不会被修改</value>
-  </data>
-    <data name="InstanceWorkspacePage_LargeDiffConfirmationMessage" xml:space="preserve">
-    <value>文件过大，计算和渲染差异可能需要一些时间。</value>
-  </data>
-    <data name="InstanceWorkspacePage_StageConfirmationMessage" xml:space="preserve">
-    <value>这将使用当前文件覆盖整合包中的文件。</value>
-  </data>
-    <data name="InstanceWorkspacePage_RestoreConfirmationMessage" xml:space="preserve">
-    <value>这将丢弃游戏运行期间产生的更改。</value>
   </data>
     <data name="InstanceWorkspacePage_FileStagingDangerNotificationTitle" xml:space="preserve">
     <value>暂存文件失败</value>
@@ -3739,9 +4042,6 @@
     <data name="InstanceWorkspacePage_ChangesTabToolTip" xml:space="preserve">
         <value>查看运行目录与整合包源之间的文件差异。</value>
     </data>
-    <data name="InstanceWorkspacePage_FilesTabText" xml:space="preserve">
-        <value>包含的文件</value>
-    </data>
     <data name="InstanceWorkspacePage_FilesTabToolTip" xml:space="preserve">
         <value>展示游戏文件的虚拟结构并管理。</value>
     </data>
@@ -3756,21 +4056,6 @@
     </data>
     <data name="InstanceWorkspacePage_AddImportFileTitle" xml:space="preserve">
         <value>添加文件</value>
-    </data>
-    <data name="InstanceWorkspacePage_AddImportFileAlreadyExistsWarningNotificationMessage" xml:space="preserve">
-        <value>该文件已经位于当前目录。</value>
-    </data>
-    <data name="InstanceWorkspacePage_AddImportFileAlreadyExistsWarningNotificationTitle" xml:space="preserve">
-        <value>添加文件</value>
-    </data>
-    <data name="InstanceWorkspacePage_AddImportFileOverwriteConfirmationMessage" xml:space="preserve">
-        <value>当前目录已存在 {0}，继续会覆盖原文件。</value>
-    </data>
-    <data name="InstanceWorkspacePage_AddImportFileOverwriteConfirmationTitle" xml:space="preserve">
-        <value>文件已存在</value>
-    </data>
-    <data name="InstanceWorkspacePage_AddImportFileSuccessNotificationMessage" xml:space="preserve">
-        <value>已添加 {0}</value>
     </data>
     <data name="InstanceWorkspacePage_AddImportFileSuccessNotificationTitle" xml:space="preserve">
         <value>Import 文件</value>
@@ -4095,18 +4380,6 @@
     </data>
     <data name="InstanceDashboardPage_AutoScrollToolTipText" xml:space="preserve">
         <value>自动滚动到最新日志</value>
-    </data>
-    <data name="InstancePage_ImportAssetToolTipText" xml:space="preserve">
-        <value>从文件导入资源</value>
-    </data>
-    <data name="InstancePage_ExportModpackToolTipText" xml:space="preserve">
-        <value>导出整合包到文件</value>
-    </data>
-    <data name="InstancePage_ManageSnapshotsToolTipText" xml:space="preserve">
-        <value>管理快照</value>
-    </data>
-    <data name="InstancePage_OpenFolderToolTipText" xml:space="preserve">
-        <value>打开实例文件夹</value>
     </data>
     <data name="InstancePage_ImportAssetLabelText" xml:space="preserve">
         <value>导入文件</value>
@@ -4875,9 +5148,6 @@
     </data>
     <data name="InstanceWorkspacePage_OpenExternallyButtonText" xml:space="preserve">
         <value>用外部程序打开</value>
-    </data>
-    <data name="InstanceWorkspacePage_OpenFolderToolTip" xml:space="preserve">
-        <value>进入文件夹</value>
     </data>
     <data name="InstanceWorkspacePage_OverwriteOutdatedConfirmationMessage" xml:space="preserve">
         <value>{0} 的工作副本比整合包源更旧，确定仍要用工作副本覆盖整合包源？</value>

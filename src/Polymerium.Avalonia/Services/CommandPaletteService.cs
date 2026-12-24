@@ -110,7 +110,7 @@ public class CommandPaletteService(
         var groups = new List<CommandPaletteGroupModel>();
         foreach (var category in _sources.Select(s => s.Category).Distinct())
         {
-            var items = all.Where(x => x.Category == category);
+            var items = all.Where(x => x.Category == category && !x.SearchOnly);
             items = category switch
             {
                 CommandPaletteCategory.Instances => items.Take(DefaultInstanceLimit),

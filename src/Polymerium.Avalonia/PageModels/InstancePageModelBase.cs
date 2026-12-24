@@ -31,6 +31,7 @@ public abstract partial class InstancePageModelBase : ViewModelBase
         {
             Basic = context.Parameter.Basic;
             Widgets = context.Parameter.Widgets;
+            Session = context.Parameter.Session;
         }
         else
         {
@@ -47,7 +48,7 @@ public abstract partial class InstancePageModelBase : ViewModelBase
 
     #region Nested type: InstanceContextParameter
 
-    public record InstanceContextParameter(InstanceBasicModel Basic, WidgetBase[] Widgets);
+    public record InstanceContextParameter(InstanceBasicModel Basic, WidgetBase[] Widgets, InstanceSession Session);
 
     #endregion
 
@@ -146,6 +147,8 @@ public abstract partial class InstancePageModelBase : ViewModelBase
     public InstanceBasicModel Basic { get; }
 
     public WidgetBase[] Widgets { get; }
+
+    public InstanceSession Session { get; }
 
     #endregion
 }

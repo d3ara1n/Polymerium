@@ -4,6 +4,8 @@ using Huskui.Avalonia.Controls;
 using Huskui.Avalonia.Transitions;
 using Microsoft.Extensions.Logging;
 using Polymerium.Avalonia.Controls;
+using Polymerium.Avalonia.PageModels;
+using Polymerium.Avalonia.Pages;
 
 namespace Polymerium.Avalonia.Services;
 
@@ -49,6 +51,12 @@ public class NavigationService
         Navigate(typeof(T), parameter, transition);
         _logger.LogInformation("Navigating to {page} with {arg}", typeof(T).Name, parameter ?? "(null)");
     }
+
+    public void OpenPlay(string key, Type? subpage = null) =>
+        Navigate<InstanceShellPage>(new InstanceShellPageModel.Destination(key, typeof(PlayPage), subpage));
+
+    public void OpenStudio(string key, Type? subpage = null) =>
+        Navigate<InstanceShellPage>(new InstanceShellPageModel.Destination(key, typeof(StudioPage), subpage));
 
     public void GoBack() => _goBackHandler?.Invoke();
 

@@ -1,0 +1,156 @@
+<husk:Modal
+    x:Class="Polymerium.Avalonia.Modals.InstanceRuntimeSettingsModal"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:app="https://github.com/d3ara1n/Polymerium"
+    xmlns:fi="using:FluentIcons.Avalonia"
+    xmlns:husk="https://github.com/d3ara1n/Huskui.Avalonia"
+    MaxWidth="600"
+    MaxHeight="700"
+    Margin="24"
+    HorizontalAlignment="Stretch"
+    VerticalAlignment="Stretch"
+    x:DataType="app:InstanceRuntimeSettingsModalModel">
+    <Grid RowDefinitions="Auto,*,Auto" RowSpacing="16">
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+            <fi:SymbolIcon
+                VerticalAlignment="Center"
+                FontSize="{StaticResource ExtraLargeFontSize}"
+                Symbol="Settings" />
+            <StackPanel Grid.Column="1" Spacing="2">
+                <TextBlock
+                    FontSize="{StaticResource LargeFontSize}"
+                    FontWeight="{StaticResource ControlStrongFontWeight}"
+                    Text="{Translate {x:Static app:LanguageManager+Keys.InstanceRuntimeSettingsModal_Title}}" />
+                <TextBlock
+                    Foreground="{StaticResource ControlSecondaryForegroundBrush}"
+                    Text="{Binding InstanceName}"
+                    TextTrimming="CharacterEllipsis" />
+            </StackPanel>
+        </Grid>
+        <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Spacing="14">
+                <TextBlock
+                    Foreground="{StaticResource ControlSecondaryForegroundBrush}"
+                    Text="{Translate {x:Static app:LanguageManager+Keys.InstanceRuntimeSettingsModal_Description}}"
+                    TextWrapping="Wrap" />
+                <app:SettingsEntryItem Orientation="Vertical" Header="{Translate {x:Static app:LanguageManager+Keys.InstanceRuntimeSettingsModal_JavaHomeLabelText}}">
+                    <TextBox
+                        PlaceholderText="{Translate {x:Static app:LanguageManager+Keys.InstanceRuntimeSettingsModal_JavaHomePlaceholder}}"
+                        Text="{Binding JavaHome, Mode=TwoWay}">
+                        <TextBox.InnerRightContent>
+                            <StackPanel Orientation="Horizontal">
+                                <Button
+                                    IsVisible="{Binding $parent[TextBox].Text, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                                    Command="{Binding $parent[TextBox].Clear}">
+                                    <fi:SymbolIcon
+                                        FontSize="{StaticResource SmallFontSize}"
+                                        Symbol="Dismiss" />
+                                </Button>
+                                <Button
+                                    Command="{Binding PickRuntimeCommand}"
+                                    ToolTip.Tip="{Translate {x:Static app:LanguageManager+Keys.JavaHomeContainer_DetectButtonText}}">
+                                    <fi:SymbolIcon
+                                        FontSize="{StaticResource MediumFontSize}"
+                                        Symbol="FolderSearch" />
+                                </Button>
+                                <Button
+                                    Command="{Binding PickFileCommand}"
+                                    ToolTip.Tip="{Translate {x:Static app:LanguageManager+Keys.JavaHomeContainer_BrowseButtonText}}">
+                                    <fi:SymbolIcon
+                                        FontSize="{StaticResource MediumFontSize}"
+                                        Symbol="DocumentSearch" />
+                                </Button>
+                            </StackPanel>
+                        </TextBox.InnerRightContent>
+                    </TextBox>
+                </app:SettingsEntryItem>
+                <app:SettingsEntryItem Orientation="Vertical" Header="{Translate {x:Static app:LanguageManager+Keys.InstanceRuntimeSettingsModal_JavaMaxMemoryLabelText}}">
+                    <NumericUpDown
+                        Increment="512"
+                        Minimum="0"
+                        PlaceholderText="{Binding DefaultMemory}"
+                        Value="{Binding MaxMemory, Mode=TwoWay}">
+                        <NumericUpDown.InnerRightContent>
+                            <StackPanel Orientation="Horizontal">
+                                <husk:Divider Orientation="Vertical" />
+                                <TextBlock
+                                    Margin="8,0"
+                                    VerticalAlignment="Center"
+                                    Foreground="{StaticResource ControlSecondaryForegroundBrush}"
+                                    Text="{Translate {x:Static app:LanguageManager+Keys.InstanceRuntimeSettingsModal_JavaMaxMemoryUnitText}}" />
+                            </StackPanel>
+                        </NumericUpDown.InnerRightContent>
+                    </NumericUpDown>
+                </app:SettingsEntryItem>
+                <app:SettingsEntryItem Orientation="Vertical" Header="{Translate {x:Static app:LanguageManager+Keys.InstanceRuntimeSettingsModal_JavaAdditionalArgumentsLabelText}}">
+                    <TextBox
+                        PlaceholderText="{Binding DefaultArguments}"
+                        Text="{Binding JavaArguments, Mode=TwoWay}" />
+                </app:SettingsEntryItem>
+                <app:SettingsEntryItem
+                    Orientation="Vertical"
+                    Description="{Translate {x:Static app:LanguageManager+Keys.InstanceRuntimeSettingsModal_CommandWrapperDescriptionText}}"
+                    Header="{Translate {x:Static app:LanguageManager+Keys.InstanceRuntimeSettingsModal_CommandWrapperLabelText}}">
+                    <TextBox
+                        PlaceholderText="{Binding DefaultWrapper}"
+                        Text="{Binding CommandWrapper, Mode=TwoWay}" />
+                </app:SettingsEntryItem>
+                <app:SettingsEntryItem Orientation="Vertical" Header="{Translate {x:Static app:LanguageManager+Keys.InstanceRuntimeSettingsModal_WindowInitialSizeLabelText}}">
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                        <TextBox
+                            Grid.Column="0"
+                            PlaceholderText="{Binding DefaultWidth}"
+                            Text="{Binding WindowWidth, Mode=TwoWay}">
+                            <TextBox.InnerLeftContent>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock
+                                        Margin="8,0"
+                                        VerticalAlignment="Center"
+                                        Foreground="{StaticResource ControlSecondaryForegroundBrush}"
+                                        Text="{Translate {x:Static app:LanguageManager+Keys.InstanceRuntimeSettingsModal_WindowWidthLabelText}}" />
+                                    <husk:Divider Orientation="Vertical" />
+                                </StackPanel>
+                            </TextBox.InnerLeftContent>
+                        </TextBox>
+                        <TextBox
+                            Grid.Column="1"
+                            PlaceholderText="{Binding DefaultHeight}"
+                            Text="{Binding WindowHeight, Mode=TwoWay}">
+                            <TextBox.InnerLeftContent>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock
+                                        Margin="8,0"
+                                        VerticalAlignment="Center"
+                                        Foreground="{StaticResource ControlSecondaryForegroundBrush}"
+                                        Text="{Translate {x:Static app:LanguageManager+Keys.InstanceRuntimeSettingsModal_WindowHeightLabelText}}" />
+                                    <husk:Divider Orientation="Vertical" />
+                                </StackPanel>
+                            </TextBox.InnerLeftContent>
+                        </TextBox>
+                    </Grid>
+                </app:SettingsEntryItem>
+                <app:SettingsEntryItem Orientation="Vertical" Header="{Translate {x:Static app:LanguageManager+Keys.InstanceRuntimeSettingsModal_QuickConnectLabelText}}">
+                    <TextBox
+                        PlaceholderText="{Translate {x:Static app:LanguageManager+Keys.InstanceRuntimeSettingsModal_QuickConnectPlaceholder}}"
+                        Text="{Binding QuickConnect, Mode=TwoWay}" />
+                </app:SettingsEntryItem>
+            </StackPanel>
+        </ScrollViewer>
+        <StackPanel
+            Grid.Row="2"
+            HorizontalAlignment="Right"
+            Orientation="Horizontal"
+            Spacing="8">
+            <Button
+                Command="{Binding $parent[app:InstanceRuntimeSettingsModal].Dismiss}"
+                Content="{Translate {x:Static app:LanguageManager+Keys.Dialog_CancelButtonText}}"
+                IsCancel="True" />
+            <Button
+                Classes="Primary"
+                Command="{Binding SaveCommand}"
+                CommandParameter="{Binding $parent[app:InstanceRuntimeSettingsModal]}"
+                Content="{Translate {x:Static app:LanguageManager+Keys.InstanceRuntimeSettingsModal_SaveButtonText}}" />
+        </StackPanel>
+    </Grid>
+</husk:Modal>

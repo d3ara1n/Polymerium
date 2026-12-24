@@ -5,7 +5,7 @@ namespace Polymerium.Avalonia.Widgets;
 
 public class WidgetContext(string id, IServiceProvider provider, WidgetHostService service)
 {
-    public required string Key { get; set; }
+    public required string Key { get; init; }
     public string Id => id;
     public IServiceProvider Provider => provider;
 

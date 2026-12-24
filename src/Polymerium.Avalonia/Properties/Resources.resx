@@ -309,8 +309,329 @@
     <data name="InstancePage_FilesPageText" xml:space="preserve">
         <value>Files</value>
     </data>
-    <data name="InstancePage_WorkspacePageText" xml:space="preserve">
-        <value>Modpack</value>
+    <data name="StudioPage_Title" xml:space="preserve">
+        <value>Studio</value>
+    </data>
+    <data name="StudioPage_OpenMenu" xml:space="preserve">
+        <value>Open in Studio</value>
+    </data>
+    <data name="StudioPage_Overview" xml:space="preserve">
+        <value>Overview</value>
+    </data>
+    <data name="StudioPage_Packages" xml:space="preserve">
+        <value>Packages</value>
+    </data>
+    <data name="StudioPage_Workspace" xml:space="preserve">
+        <value>Workspace</value>
+    </data>
+    <data name="StudioPage_Logs" xml:space="preserve">
+        <value>Game logs</value>
+    </data>
+    <data name="StudioPage_Build" xml:space="preserve">
+        <value>Build and export</value>
+    </data>
+    <data name="StudioRunDialog_Title" xml:space="preserve">
+        <value>Test run options</value>
+    </data>
+    <data name="StudioRunDialog_Description" xml:space="preserve">
+        <value>These values apply to one run in the current instance. Clear the Java arguments or server address to omit them for this run. This does not change launch settings or export presets.</value>
+    </data>
+    <data name="StudioRunDialog_InvalidMemory" xml:space="preserve">
+        <value>Enter a positive whole number of megabytes.</value>
+    </data>
+    <data name="StudioPage_Run" xml:space="preserve">
+        <value>Test run</value>
+    </data>
+    <data name="StudioBuildPage_ReleaseTitle" xml:space="preserve">
+        <value>Release defaults</value>
+    </data>
+    <data name="StudioBuildPage_ReleaseDescription" xml:space="preserve">
+        <value>These are the defaults for export. Check the author before sharing. Without saved details, the instance name and default account name are suggested.</value>
+    </data>
+    <data name="StudioBuildPage_EditRelease" xml:space="preserve">
+        <value>Edit release details</value>
+    </data>
+    <data name="StudioBuildPage_ReleaseDraft" xml:space="preserve">
+        <value>Unsaved draft · Switching pages keeps this draft for this session. Save it while the instance is idle to use it for export.</value>
+    </data>
+    <data name="StudioBuildPage_SaveRelease" xml:space="preserve">
+        <value>Save release details</value>
+    </data>
+    <data name="StudioBuildPage_DiscardRelease" xml:space="preserve">
+        <value>Discard draft</value>
+    </data>
+    <data name="StudioBuildPage_ReleaseRequired" xml:space="preserve">
+        <value>Enter a modpack name and version.</value>
+    </data>
+    <data name="StudioBuildPage_ReleaseConflict" xml:space="preserve">
+        <value>Release details changed. Your draft was kept. Compare it with the current values before starting a new edit.</value>
+    </data>
+    <data name="ModpackExporterDialog_ReleaseNote" xml:space="preserve">
+        <value>Edits here apply to this export only. Save defaults on the Studio build page.</value>
+    </data>
+    <data name="ModpackExporterDialog_MemoryInMB" xml:space="preserve">
+        <value>Maximum Java memory (MB)</value>
+    </data>
+    <data name="ModpackExporterDialog_SettingsSource" xml:space="preserve">
+        <value>Selected values come from this instance, not global defaults or test run options. Check addresses and arguments for private information.</value>
+    </data>
+    <data name="ModpackExporterDialog_NoInstanceValue" xml:space="preserve">
+        <value>No instance value · not included</value>
+    </data>
+    <data name="ExportReviewDialog_Prepare" xml:space="preserve">
+        <value>Prepare build for review</value>
+    </data>
+    <data name="ExportReviewDialog_Preparing" xml:space="preserve">
+        <value>Resolving packages and checking build inputs…</value>
+    </data>
+    <data name="ExportReviewDialog_Title" xml:space="preserve">
+        <value>Review build inputs</value>
+    </data>
+    <data name="ExportReviewDialog_Confirm" xml:space="preserve">
+        <value>Confirm and choose destination</value>
+    </data>
+    <data name="ExportReviewDialog_Description" xml:space="preserve">
+        <value>Only the listed files will be written. If an input changes, review the build again. Online references may resolve to different versions when installed. Filtering this list does not change the archive.</value>
+    </data>
+    <data name="ExportReviewDialog_Warning" xml:space="preserve">
+        <value>Some package files are replaced by Pack Source or cannot be represented reliably in the selected format. Check package details before saving.</value>
+    </data>
+    <data name="ExportReviewDialog_Changed" xml:space="preserve">
+        <value>Build inputs changed. Review the build again.</value>
+    </data>
+    <data name="ExportReviewDialog_Search" xml:space="preserve">
+        <value>Filter paths and package references</value>
+    </data>
+    <data name="ExportReviewDialog_Entries" xml:space="preserve">
+        <value>Archive files</value>
+    </data>
+    <data name="ExportReviewDialog_Uncompressed" xml:space="preserve">
+        <value>Total before compression</value>
+    </data>
+    <data name="ExportReviewDialog_Packages" xml:space="preserve">
+        <value>Package details</value>
+    </data>
+    <data name="ExportEntryKind_Generated" xml:space="preserve">
+        <value>Format metadata</value>
+    </data>
+    <data name="ExportEntryKind_PackSource" xml:space="preserve">
+        <value>Pack Source</value>
+    </data>
+    <data name="ExportEntryKind_Attachment" xml:space="preserve">
+        <value>Instance attachment</value>
+    </data>
+    <data name="ExportEntryKind_Patch" xml:space="preserve">
+        <value>Import-layer patch</value>
+    </data>
+    <data name="ExportEntryKind_Package" xml:space="preserve">
+        <value>Package file</value>
+    </data>
+    <data name="ExportPackageKind_Reference" xml:space="preserve">
+        <value>Reference in manifest</value>
+    </data>
+    <data name="ExportPackageKind_Disabled" xml:space="preserve">
+        <value>Retained as a disabled reference</value>
+    </data>
+    <data name="ExportPackageKind_Download" xml:space="preserve">
+        <value>Resolved download in online manifest</value>
+    </data>
+    <data name="ExportPackageKind_Bundled" xml:space="preserve">
+        <value>Resolved file in archive</value>
+    </data>
+    <data name="ExportPackageKind_Excluded" xml:space="preserve">
+        <value>Excluded by tag</value>
+    </data>
+    <data name="ExportPackageKind_Skipped" xml:space="preserve">
+        <value>Skipped by a deployment rule</value>
+    </data>
+    <data name="ExportPackageKind_Shadowed" xml:space="preserve">
+        <value>Replaced by a file from Pack Source</value>
+    </data>
+    <data name="ExportPackageKind_Omitted" xml:space="preserve">
+        <value>Disabled and omitted</value>
+    </data>
+    <data name="ExportPackageKind_MissingIds" xml:space="preserve">
+        <value>Omitted because numeric project or file ID is missing</value>
+    </data>
+    <data name="ExportPackageKind_ForeignIds" xml:space="preserve">
+        <value>IDs from another repository may point to the wrong file</value>
+    </data>
+    <data name="StudioValidation_Title" xml:space="preserve">
+        <value>Verify the exported archive</value>
+    </data>
+    <data name="StudioValidation_Hint" xml:space="preserve">
+        <value>Each check starts with the archive above in a fresh directory and replaces the last result. No saves, personal launch settings or user patches are copied. The download cache is shared. This is not a security sandbox.</value>
+    </data>
+    <data name="StudioValidation_ImportPrompt" xml:space="preserve">
+        <value>Check the archive SHA-256 and import its contents into a temporary directory? Some formats may contact package repositories. This will not deploy or launch the game.</value>
+    </data>
+    <data name="StudioValidation_DeployPrompt" xml:space="preserve">
+        <value>Import and deploy the archive in a temporary directory? This may download game resources and run loader setup code. Only proceed with a trusted modpack. Minecraft will not be started.</value>
+    </data>
+    <data name="StudioValidation_LaunchPrompt" xml:space="preserve">
+        <value>Import, deploy and run this trusted modpack? This can download resources and run code outside a sandbox. A temporary trial account and bundled Java are used without an automatic server connection. Aborting stops the game. Temporary saves are removed after exit.</value>
+    </data>
+    <data name="StudioValidation_PickArchive" xml:space="preserve">
+        <value>Select the archive matching this build record</value>
+    </data>
+    <data name="StudioValidation_OpenFailed" xml:space="preserve">
+        <value>Could not start archive verification</value>
+    </data>
+    <data name="StudioValidation_Abort" xml:space="preserve">
+        <value>Abort verification</value>
+    </data>
+    <data name="StudioValidation_LastAttempt" xml:space="preserve">
+        <value>Last check</value>
+    </data>
+    <data name="StudioValidation_LastStage" xml:space="preserve">
+        <value>Last stage</value>
+    </data>
+    <data name="StudioValidation_ExitCode" xml:space="preserve">
+        <value>Exit code</value>
+    </data>
+    <data name="StudioValidation_Retained" xml:space="preserve">
+        <value>Temporary files were kept. Only remove this directory after all game processes have exited.</value>
+    </data>
+    <data name="ValidationLevel_Import" xml:space="preserve">
+        <value>Check import</value>
+    </data>
+    <data name="ValidationLevel_Deploy" xml:space="preserve">
+        <value>Verify deployment</value>
+    </data>
+    <data name="ValidationLevel_Launch" xml:space="preserve">
+        <value>Deploy and test run</value>
+    </data>
+    <data name="ValidationStage_Checking" xml:space="preserve">
+        <value>Archive checksum</value>
+    </data>
+    <data name="ValidationStage_Importing" xml:space="preserve">
+        <value>Import and file checks</value>
+    </data>
+    <data name="ValidationStage_Deploying" xml:space="preserve">
+        <value>Deployment</value>
+    </data>
+    <data name="ValidationStage_Launching" xml:space="preserve">
+        <value>Game startup</value>
+    </data>
+    <data name="ValidationStage_Running" xml:space="preserve">
+        <value>Game process</value>
+    </data>
+    <data name="ValidationOutcome_Imported" xml:space="preserve">
+        <value>Import and file checks completed. Deployment not tested.</value>
+    </data>
+    <data name="ValidationOutcome_Deployed" xml:space="preserve">
+        <value>Deployment completed. The game was not launched.</value>
+    </data>
+    <data name="ValidationOutcome_Exited" xml:space="preserve">
+        <value>Game process exited normally. In-game behavior still needs manual review.</value>
+    </data>
+    <data name="ValidationOutcome_Mismatch" xml:space="preserve">
+        <value>The archive does not match this build. Nothing was imported.</value>
+    </data>
+    <data name="ValidationOutcome_Cancelled" xml:space="preserve">
+        <value>Verification cancelled</value>
+    </data>
+    <data name="ValidationOutcome_Failed" xml:space="preserve">
+        <value>Verification failed</value>
+    </data>
+    <data name="ValidationOutcome_Detached" xml:space="preserve">
+        <value>Game process detached. Exit status unknown.</value>
+    </data>
+    <data name="StudioBuildPage_LastBuild" xml:space="preserve">
+        <value>Last successful build in this session</value>
+    </data>
+    <data name="StudioBuildPage_ReceiptHint" xml:space="preserve">
+        <value>The JSON record includes file hashes, package details and the latest verification result, if any. Save it again after verifying.</value>
+    </data>
+    <data name="StudioBuildPage_SaveReceipt" xml:space="preserve">
+        <value>Save build record</value>
+    </data>
+    <data name="StudioBuildPage_ReceiptExtension" xml:space="preserve">
+        <value>Choose a .json file for the build record.</value>
+    </data>
+    <data name="StudioBuildPage_SaveReceiptFailed" xml:space="preserve">
+        <value>Could not save the build record</value>
+    </data>
+    <data name="StudioBuildPage_ReviewFile" xml:space="preserve">
+        <value>Review</value>
+    </data>
+    <data name="StudioBuildPage_SourcePaths" xml:space="preserve">
+        <value>Browse Pack Source paths</value>
+    </data>
+    <data name="StudioBuildPage_ReviewChanges" xml:space="preserve">
+        <value>Working copy differences</value>
+    </data>
+    <data name="StudioBuildPage_IgnoredBoundary" xml:space="preserve">
+        <value>Ignoring a difference only hides it from the main list. The file in Pack Source is still an export input.</value>
+    </data>
+    <data name="StudioBuildPage_UntrackedBoundary" xml:space="preserve">
+        <value>New files in the run directory are not part of this comparison. Review them separately before adding any to Pack Source.</value>
+    </data>
+    <data name="StudioBuildPage_ReviewHint" xml:space="preserve">
+        <value>Review the entire file. Only changes saved to Pack Source affect export.</value>
+    </data>
+    <data name="StudioBuildPage_ReturnToBuild" xml:space="preserve">
+        <value>Back to build</value>
+    </data>
+    <data name="StudioBuildPage_ChangeNoLongerListed" xml:space="preserve">
+        <value>This difference is no longer listed</value>
+    </data>
+    <data name="WorkspaceChangeKind_Updated" xml:space="preserve">
+        <value>Working copy differs · export uses Pack Source</value>
+    </data>
+    <data name="WorkspaceChangeKind_Outdated" xml:space="preserve">
+        <value>Pack Source has a later timestamp · export uses Pack Source</value>
+    </data>
+    <data name="WorkspaceChangeKind_Deleted" xml:space="preserve">
+        <value>Missing from Pack Source · the working copy is not exported</value>
+    </data>
+    <data name="WorkspaceChangeKind_Same" xml:space="preserve">
+        <value>No difference</value>
+    </data>
+    <data name="StudioBuildPage_Title" xml:space="preserve">
+        <value>Prepare to export</value>
+    </data>
+    <data name="StudioBuildPage_Summary" xml:space="preserve">
+        <value>Choose an export format to prepare a file list. Resolving packages may require downloads. Review the list before saving the archive.</value>
+    </data>
+    <data name="StudioBuildPage_OpenWorkspaceButtonText" xml:space="preserve">
+        <value>Open workspace</value>
+    </data>
+    <data name="StudioBuildPage_ExportBlockedText" xml:space="preserve">
+        <value>Wait for deployment or the modpack update to finish before exporting.</value>
+    </data>
+    <data name="StudioBuildPage_InstanceDetailsTitle" xml:space="preserve">
+        <value>Instance details</value>
+    </data>
+    <data name="StudioBuildPage_ModpackVersionLabel" xml:space="preserve">
+        <value>Modpack version</value>
+    </data>
+    <data name="StudioBuildPage_SourceLabel" xml:space="preserve">
+        <value>Modpack source</value>
+    </data>
+    <data name="StudioBuildPage_NoSourceText" xml:space="preserve">
+        <value>No linked modpack</value>
+    </data>
+    <data name="StudioBuildPage_PackSourceFileCountLabel" xml:space="preserve">
+        <value>Files in the Pack Source</value>
+    </data>
+    <data name="StudioBuildPage_PackSourceBoundaryText" xml:space="preserve">
+        <value>Export reads Pack Source (import/), not the working copy or Local Data (persist/). This scan is not a final archive listing. Refresh after editing files externally.</value>
+    </data>
+    <data name="StudioBuildPage_ImportPatchCountLabel" xml:space="preserve">
+        <value>Import-layer entries</value>
+    </data>
+    <data name="StudioBuildPage_UserPatchCountLabel" xml:space="preserve">
+        <value>User-layer entries</value>
+    </data>
+    <data name="StudioBuildPage_PatchBoundaryText" xml:space="preserve">
+        <value>Only Trident carries import-layer patches and their assets. User-layer patches are never distributed.</value>
+    </data>
+    <data name="StudioBuildPage_AttachmentBoundaryText" xml:space="preserve">
+        <value>These instance attachments are included in Trident exports.</value>
+    </data>
+    <data name="StudioBuildPage_PreparationUnavailableText" xml:space="preserve">
+        <value>Could not read the export details for this instance.</value>
     </data>
     <data name="InstancePage_WidgetsPageText" xml:space="preserve">
         <value>Widgets</value>
@@ -343,27 +664,45 @@
         <value>Remove</value>
     </data>
     <data name="InstancePropertiesPage_OverridesTitle" xml:space="preserve">
-        <value>Game Overrides</value>
+        <value>Launch settings</value>
     </data>
     <data name="InstancePropertiesPage_OverridesSubtitle" xml:space="preserve">
-        <value>Configuration specified to the instance; leaving blank to refer to the global settings</value>
+        <value>Adjust Java, memory, window size and server connection for this instance.</value>
     </data>
     <data name="InstancePropertiesPage_NavigateToGlobalButtonTitle" xml:space="preserve">
         <value>Navigate to the global settings page</value>
     </data>
     <data name="InstancePropertiesPage_NavigateToGlobalButtonSubtitle" xml:space="preserve">
-        <value>Entries here will overwrite the global settings</value>
+        <value>Manage the defaults used across instances.</value>
     </data>
-    <data name="InstancePropertiesPage_JavaHomeLabelText" xml:space="preserve">
+    <data name="InstanceRuntimeSettingsModal_Title" xml:space="preserve">
+        <value>Instance launch settings</value>
+    </data>
+    <data name="InstanceRuntimeSettingsModal_Description" xml:space="preserve">
+        <value>Changes apply on the next launch. Clear a field to use the global setting where available. Trident exports can include the memory limit, Java arguments and server address if selected.</value>
+    </data>
+    <data name="InstanceRuntimeSettingsModal_SaveButtonText" xml:space="preserve">
+        <value>Save</value>
+    </data>
+    <data name="InstanceRuntimeSettingsModal_Conflict" xml:space="preserve">
+        <value>The instance was removed or a setting you edited changed elsewhere. Close and reopen launch settings to review the latest values.</value>
+    </data>
+    <data name="InstanceRuntimeSettingsModal_SaveFailed" xml:space="preserve">
+        <value>Could not save instance launch settings</value>
+    </data>
+    <data name="InstanceRuntimeSettingsModal_InvalidNumber" xml:space="preserve">
+        <value>Check the memory limit and window size. Use non-negative whole numbers or leave the fields blank.</value>
+    </data>
+    <data name="InstanceRuntimeSettingsModal_JavaHomeLabelText" xml:space="preserve">
         <value>Java Home</value>
     </data>
-    <data name="InstancePropertiesPage_JavaMaxMemoryLabelText" xml:space="preserve">
+    <data name="InstanceRuntimeSettingsModal_JavaMaxMemoryLabelText" xml:space="preserve">
         <value>Java Max Memory</value>
     </data>
-    <data name="InstancePropertiesPage_JavaMaxMemoryUnitText" xml:space="preserve">
+    <data name="InstanceRuntimeSettingsModal_JavaMaxMemoryUnitText" xml:space="preserve">
         <value>MiB</value>
     </data>
-    <data name="InstancePropertiesPage_JavaAdditionalArgumentsLabelText" xml:space="preserve">
+    <data name="InstanceRuntimeSettingsModal_JavaAdditionalArgumentsLabelText" xml:space="preserve">
         <value>Java Additional Arguments</value>
     </data>
     <data name="InstanceService_JavaUnavailableNotificationTitle" xml:space="preserve">
@@ -372,19 +711,19 @@
     <data name="InstanceService_ConfigureJavaActionText" xml:space="preserve">
         <value>Configure Java presets</value>
     </data>
-    <data name="InstancePropertiesPage_CommandWrapperLabelText" xml:space="preserve">
+    <data name="InstanceRuntimeSettingsModal_CommandWrapperLabelText" xml:space="preserve">
         <value>Command Wrapper</value>
     </data>
-    <data name="InstancePropertiesPage_CommandWrapperDescriptionText" xml:space="preserve">
+    <data name="InstanceRuntimeSettingsModal_CommandWrapperDescriptionText" xml:space="preserve">
         <value>Use {command} as the launch command placeholder. Empty means using the global setting.</value>
     </data>
-    <data name="InstancePropertiesPage_WindowInitialSizeLabelText" xml:space="preserve">
+    <data name="InstanceRuntimeSettingsModal_WindowInitialSizeLabelText" xml:space="preserve">
         <value>Window Initial Size</value>
     </data>
-    <data name="InstancePropertiesPage_WindowWidthLabelText" xml:space="preserve">
+    <data name="InstanceRuntimeSettingsModal_WindowWidthLabelText" xml:space="preserve">
         <value>Width</value>
     </data>
-    <data name="InstancePropertiesPage_WindowHeightLabelText" xml:space="preserve">
+    <data name="InstanceRuntimeSettingsModal_WindowHeightLabelText" xml:space="preserve">
         <value>Height</value>
     </data>
     <data name="InstancePropertiesPage_DangerZoneTitle" xml:space="preserve">
@@ -1533,10 +1872,10 @@
     <data name="InstancePropertiesPage_ThumbnailSavingDangerNotificationTitle" xml:space="preserve">
         <value>Thumbnail saving failed</value>
     </data>
-    <data name="InstancePropertiesPage_RequestJavaTitle" xml:space="preserve">
+    <data name="InstanceRuntimeSettingsModal_RequestJavaTitle" xml:space="preserve">
         <value>Select a Java executable</value>
     </data>
-    <data name="InstancePropertiesPage_RequestJavaPrompt" xml:space="preserve">
+    <data name="InstanceRuntimeSettingsModal_RequestJavaPrompt" xml:space="preserve">
         <value>Pick the Java executable inside your Java home, such as /bin/java or /bin/java.exe</value>
     </data>
     <data name="InstancePropertiesPage_UnlockingSuccessNotificationMessage" xml:space="preserve">
@@ -2143,7 +2482,7 @@
     <data name="AssetImporterDialog_IdentifyingLabelText" xml:space="preserve">
         <value>Identifying file type...</value>
     </data>
-    <data name="InstancePropertiesPage_QuickConnectLabelText" xml:space="preserve">
+    <data name="InstanceRuntimeSettingsModal_QuickConnectLabelText" xml:space="preserve">
         <value>Connect At Startup</value>
     </data>
     <data name="AssetKind_Mod" xml:space="preserve">
@@ -2178,9 +2517,6 @@
     </data>
     <data name="InstanceDuplicate_InUseMessage" xml:space="preserve">
         <value>Stop the game or wait for the current instance operation to finish before duplicating it.</value>
-    </data>
-    <data name="MainWindow_ExportModpackMenuText" xml:space="preserve">
-        <value>Export Modpack</value>
     </data>
     <data name="InstanceActionCard_AddText" xml:space="preserve">
         <value>Add</value>
@@ -2326,6 +2662,33 @@
     <data name="ModpackExporterDialog_PresetUnavailableTitle" xml:space="preserve">
         <value>This preset uses an unavailable export format</value>
     </data>
+    <data name="ModpackExporterDialog_InputReview" xml:space="preserve">
+        <value>Package inputs for this export</value>
+    </data>
+    <data name="ModpackExporterDialog_InputBoundary" xml:space="preserve">
+        <value>Counts refer to package entries, not archive files. Excluding a tag does not remove files already in Pack Source. Resolution and deployment rules can change the files bundled offline.</value>
+    </data>
+    <data name="ModpackExporterDialog_CheckOnlinePackages" xml:space="preserve">
+        <value>Check online references</value>
+    </data>
+    <data name="ModpackExporterDialog_CheckOnlinePackagesHint" xml:space="preserve">
+        <value>CurseForge online export needs numeric project and file IDs from CurseForge. These references may be omitted or point to the wrong file. Check versions and sources or choose offline mode.</value>
+    </data>
+    <data name="ModpackExporterDialog_BundledInputs" xml:space="preserve">
+        <value>Enabled inputs for bundling</value>
+    </data>
+    <data name="ModpackExporterDialog_EnabledReferences" xml:space="preserve">
+        <value>Enabled references retained</value>
+    </data>
+    <data name="ModpackExporterDialog_OnlineInputs" xml:space="preserve">
+        <value>Online manifest inputs</value>
+    </data>
+    <data name="ModpackExporterDialog_RetainedDisabled" xml:space="preserve">
+        <value>Retained as disabled references</value>
+    </data>
+    <data name="ModpackExporterDialog_OmittedDisabled" xml:space="preserve">
+        <value>Omitted because disabled</value>
+    </data>
     <data name="ModpackExporterDialog_ExcludedPackagesText" xml:space="preserve">
         <value>Packages excluded by tags</value>
     </data>
@@ -2369,13 +2732,13 @@
         <value>Offline mode</value>
     </data>
     <data name="ModpackExporterDialog_OfflineModeToolTip" xml:space="preserve">
-        <value>When enabled, mod files will be bundled into the archive instead of using download links. This increases archive size significantly but allows offline installation.</value>
+        <value>Bundle resolved package files instead of distributing package references. This increases the archive size and does not include Minecraft or Java.</value>
     </data>
     <data name="ModpackExporterDialog_NativeLabelText" xml:space="preserve">
         <value>Native (Trident)</value>
     </data>
     <data name="ModpackExporterDialog_NativeSummaryText" xml:space="preserve">
-        <value>Full project metadata and packaging control</value>
+        <value>Keep release details, instance attachments and import-layer native patches. Online export retains package references. Offline export replaces them with files.</value>
     </data>
     <data name="ModpackExporterDialog_ExternalLabelText" xml:space="preserve">
         <value>External</value>
@@ -2393,13 +2756,13 @@
         <value>Included settings</value>
     </data>
     <data name="ModpackExporterDialog_CapabilityModrinthText" xml:space="preserve">
-        <value>This format omits author metadata, instance attachments, native patches and package tags. Online export uses package download links.</value>
+        <value>Modrinth keeps the name and version but omits the author, instance settings, attachments, native patches and package tags. Online export uses download links.</value>
     </data>
     <data name="ModpackExporterDialog_CapabilityCurseForgeText" xml:space="preserve">
-        <value>This format omits instance attachments, native patches and package tags. Online export requires CurseForge-hosted packages.</value>
+        <value>CurseForge keeps the name, version and author but omits instance settings, attachments, native patches and package tags. Online export requires CurseForge project and file IDs.</value>
     </data>
     <data name="ModpackExporterDialog_CapabilityMultiMcText" xml:space="preserve">
-        <value>This format omits version and author metadata, instance attachments, native patches and package tags. Package files are always bundled into the archive.</value>
+        <value>MultiMC keeps the name but omits the version, author, instance settings, attachments, native patches and package tags. Package files are always bundled.</value>
     </data>
     <data name="ModpackExporterDialog_FileIncludedText" xml:space="preserve">
         <value>Included</value>
@@ -2993,14 +3356,11 @@
     <data name="MaintenanceStoragePage_InstancesTitle" xml:space="preserve">
         <value>Instances</value>
     </data>
-    <data name="InstancePropertiesPage_QuickConnectPlaceholder" xml:space="preserve">
+    <data name="InstanceRuntimeSettingsModal_QuickConnectPlaceholder" xml:space="preserve">
         <value>(Disabled if unset)</value>
     </data>
-    <data name="InstancePropertiesPage_JavaHomePlaceholder" xml:space="preserve">
-        <value>(Auto decide if unset)</value>
-    </data>
-    <data name="InstancePropertiesPage_JavaAdditionalArgumentsPlaceholder" xml:space="preserve">
-        <value>(Empty)</value>
+    <data name="InstanceRuntimeSettingsModal_JavaHomePlaceholder" xml:space="preserve">
+        <value>Use the configured Java runtimes or select automatically</value>
     </data>
     <data name="GameCrashReportModal_InstalledMemoryLabelText" xml:space="preserve">
         <value>Installed Memory:</value>
@@ -3405,49 +3765,25 @@
     <value>Outdated</value>
   </data>
     <data name="InstanceWorkspacePage_OutdatedTagToolTip" xml:space="preserve">
-    <value>The original version of this file has changed, usually due to a modpack update.</value>
+    <value>The Pack Source file has a later timestamp than the working copy.</value>
   </data>
     <data name="InstanceWorkspacePage_UpdatedTagText" xml:space="preserve">
     <value>Updated</value>
   </data>
     <data name="InstanceWorkspacePage_UpdatedTagToolTip" xml:space="preserve">
-    <value>This file has been modified by the client.</value>
+    <value>The working copy differs from Pack Source and its timestamp is the same or later.</value>
   </data>
     <data name="InstanceWorkspacePage_DeletedTagText" xml:space="preserve">
     <value>Deleted</value>
   </data>
     <data name="InstanceWorkspacePage_DeletedTagToolTip" xml:space="preserve">
-    <value>The original version of this file was removed, usually due to a modpack update.</value>
-  </data>
-    <data name="InstanceWorkspacePage_QuickInfoTitle" xml:space="preserve">
-    <value>Quick Info</value>
-  </data>
-    <data name="InstanceWorkspacePage_FileTypeLabelText" xml:space="preserve">
-    <value>Type</value>
-  </data>
-    <data name="InstanceWorkspacePage_LastModifiedLabelText" xml:space="preserve">
-    <value>Last Modified</value>
-  </data>
-    <data name="InstanceWorkspacePage_FileSizeLabelText" xml:space="preserve">
-    <value>File Size</value>
-  </data>
-    <data name="InstanceWorkspacePage_SuggestedActionsTitle" xml:space="preserve">
-    <value>Suggested Actions</value>
-  </data>
-    <data name="InstanceWorkspacePage_ViewDiffButtonText" xml:space="preserve">
-    <value>View Diff</value>
+    <value>The working copy exists but the file is no longer in Pack Source.</value>
   </data>
     <data name="InstanceWorkspacePage_ApplyButtonText" xml:space="preserve">
     <value>Apply</value>
   </data>
     <data name="InstanceWorkspacePage_DiscardButtonText" xml:space="preserve">
     <value>Discard</value>
-  </data>
-    <data name="InstanceWorkspacePage_OverwriteButtonText" xml:space="preserve">
-    <value>Overwrite</value>
-  </data>
-    <data name="InstanceWorkspacePage_UpdateButtonText" xml:space="preserve">
-    <value>Update</value>
   </data>
     <data name="InstanceWorkspacePage_OpenLocationButtonText" xml:space="preserve">
     <value>Open Location</value>
@@ -3457,30 +3793,6 @@
   </data>
     <data name="InstanceWorkspacePage_SelectFileTitle" xml:space="preserve">
     <value>Select a File</value>
-  </data>
-    <data name="InstanceWorkspacePage_SelectFilePrompt" xml:space="preserve">
-    <value>File details and available actions will appear on the right.</value>
-  </data>
-    <data name="InstanceWorkspacePage_GitBarTitleText" xml:space="preserve">
-    <value>Repository</value>
-  </data>
-    <data name="InstanceWorkspacePage_GitBarSubtitleText" xml:space="preserve">
-    <value>Git</value>
-  </data>
-    <data name="InstanceWorkspacePage_GitCommitSectionText" xml:space="preserve">
-    <value>Commit</value>
-  </data>
-    <data name="InstanceWorkspacePage_GitWorkingTreeSectionText" xml:space="preserve">
-    <value>Working Tree</value>
-  </data>
-    <data name="InstanceWorkspacePage_GitStagedCountLabelText" xml:space="preserve">
-    <value>Staged </value>
-  </data>
-    <data name="InstanceWorkspacePage_GitUnstagedCountLabelText" xml:space="preserve">
-    <value>Unstaged </value>
-  </data>
-    <data name="InstanceWorkspacePage_GitSyncSectionText" xml:space="preserve">
-    <value>Sync</value>
   </data>
     <data name="InstanceWorkspacePage_GitCommitButtonText" xml:space="preserve">
     <value>Commit</value>
@@ -3606,15 +3918,6 @@ Affected entries: {0}
 - Tracked files will be restored to HEAD
 - Untracked files and directories will be deleted
 - Commit history and remotes will not be modified</value>
-  </data>
-    <data name="InstanceWorkspacePage_LargeDiffConfirmationMessage" xml:space="preserve">
-    <value>File is too large. It may take time to compute and render diff.</value>
-  </data>
-    <data name="InstanceWorkspacePage_StageConfirmationMessage" xml:space="preserve">
-    <value>This will overwrite the file from the modpack</value>
-  </data>
-    <data name="InstanceWorkspacePage_RestoreConfirmationMessage" xml:space="preserve">
-    <value>This will discard the changes from game playing</value>
   </data>
     <data name="InstanceWorkspacePage_FileStagingDangerNotificationTitle" xml:space="preserve">
     <value>Failed to perform file staging</value>
@@ -3748,9 +4051,6 @@ Affected entries: {0}
     <data name="InstanceWorkspacePage_ChangesTabToolTip" xml:space="preserve">
         <value>Shows how the Run Directory differs from the Pack Source.</value>
     </data>
-    <data name="InstanceWorkspacePage_FilesTabText" xml:space="preserve">
-        <value>Packed Files</value>
-    </data>
     <data name="InstanceWorkspacePage_FilesTabToolTip" xml:space="preserve">
     <value>Presenting virtual structure of game files.</value>
   </data>
@@ -3765,21 +4065,6 @@ Affected entries: {0}
   </data>
     <data name="InstanceWorkspacePage_AddImportFileTitle" xml:space="preserve">
     <value>Add File</value>
-  </data>
-    <data name="InstanceWorkspacePage_AddImportFileAlreadyExistsWarningNotificationMessage" xml:space="preserve">
-    <value>This file is already in the current directory.</value>
-  </data>
-    <data name="InstanceWorkspacePage_AddImportFileAlreadyExistsWarningNotificationTitle" xml:space="preserve">
-    <value>Add File</value>
-  </data>
-    <data name="InstanceWorkspacePage_AddImportFileOverwriteConfirmationMessage" xml:space="preserve">
-    <value>A file named {0} already exists in the current directory. Continuing will overwrite it.</value>
-  </data>
-    <data name="InstanceWorkspacePage_AddImportFileOverwriteConfirmationTitle" xml:space="preserve">
-    <value>File Already Exists</value>
-  </data>
-    <data name="InstanceWorkspacePage_AddImportFileSuccessNotificationMessage" xml:space="preserve">
-    <value>Added {0}</value>
   </data>
     <data name="InstanceWorkspacePage_AddImportFileSuccessNotificationTitle" xml:space="preserve">
     <value>Import Files</value>
@@ -4104,18 +4389,6 @@ Affected entries: {0}
     </data>
     <data name="InstanceDashboardPage_AutoScrollToolTipText" xml:space="preserve">
         <value>Auto-scroll to latest log</value>
-    </data>
-    <data name="InstancePage_ImportAssetToolTipText" xml:space="preserve">
-        <value>Import asset from file</value>
-    </data>
-    <data name="InstancePage_ExportModpackToolTipText" xml:space="preserve">
-        <value>Export modpack to file</value>
-    </data>
-    <data name="InstancePage_ManageSnapshotsToolTipText" xml:space="preserve">
-        <value>Manage snapshots</value>
-    </data>
-    <data name="InstancePage_OpenFolderToolTipText" xml:space="preserve">
-        <value>Open instance folder</value>
     </data>
     <data name="InstancePage_ImportAssetLabelText" xml:space="preserve">
         <value>Import File</value>
@@ -4884,9 +5157,6 @@ Affected entries: {0}
     </data>
     <data name="InstanceWorkspacePage_OpenExternallyButtonText" xml:space="preserve">
         <value>Open externally</value>
-    </data>
-    <data name="InstanceWorkspacePage_OpenFolderToolTip" xml:space="preserve">
-        <value>Open folder</value>
     </data>
     <data name="InstanceWorkspacePage_OverwriteOutdatedConfirmationMessage" xml:space="preserve">
         <value>{0} is older in the working copy than in the Pack Source. Overwrite the Pack Source anyway?</value>

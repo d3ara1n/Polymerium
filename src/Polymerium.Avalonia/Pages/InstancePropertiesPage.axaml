@@ -129,6 +129,11 @@
             Title="{Translate {x:Static app:LanguageManager+Keys.InstancePropertiesPage_OverridesTitle}}"
             Icon="Games"
             Summary="{Translate {x:Static app:LanguageManager+Keys.InstancePropertiesPage_OverridesSubtitle}}">
+            <Button Command="{Binding OpenRuntimeSettingsCommand}">
+                <husk:IconLabel
+                    Icon="Settings"
+                    Text="{Translate {x:Static app:LanguageManager+Keys.InstanceRuntimeSettingsModal_Title}}" />
+            </Button>
             <Button Command="{Binding GotoSettingsCommand}">
                 <Grid ColumnDefinitions="Auto,8,*">
                     <fi:SymbolIcon
@@ -145,103 +150,6 @@
                     </StackPanel>
                 </Grid>
             </Button>
-            <app:SettingsEntryItem Header="{Translate {x:Static app:LanguageManager+Keys.InstancePropertiesPage_JavaHomeLabelText}}">
-                <TextBox
-                    PlaceholderText="{Binding JavaHomeWatermark}"
-                    Text="{Binding JavaHomeOverride, Mode=TwoWay, FallbackValue={x:Null}}">
-                    <TextBox.InnerRightContent>
-                        <StackPanel Orientation="Horizontal">
-                            <Button Command="{Binding $parent[TextBox].Clear}">
-                                <fi:SymbolIcon
-                                    IsVisible="{Binding $parent[TextBox].Text, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
-                                    FontSize="{StaticResource SmallFontSize}"
-                                    Symbol="Dismiss" />
-                            </Button>
-                            <Button Command="{Binding PickRuntimeCommand}">
-                                <fi:SymbolIcon
-                                    FontSize="{StaticResource MediumFontSize}"
-                                    Symbol="FolderSearch" />
-                            </Button>
-                            <Button
-                                Command="{Binding PickFileCommand}"
-                                CommandParameter="{Binding $parent[TextBox]}">
-                                <fi:SymbolIcon
-                                    FontSize="{StaticResource MediumFontSize}"
-                                    Symbol="DocumentSearch" />
-                            </Button>
-                        </StackPanel>
-                    </TextBox.InnerRightContent>
-                </TextBox>
-            </app:SettingsEntryItem>
-            <app:SettingsEntryItem Header="{Translate {x:Static app:LanguageManager+Keys.InstancePropertiesPage_JavaMaxMemoryLabelText}}">
-                <NumericUpDown
-                    Increment="512"
-                    Minimum="0"
-                    PlaceholderText="{Binding JavaMaxMemoryWatermark}"
-                    Value="{Binding JavaMaxMemoryOverride, Mode=TwoWay}">
-                    <NumericUpDown.InnerRightContent>
-                        <StackPanel Orientation="Horizontal">
-                            <husk:Divider Orientation="Vertical" />
-                            <TextBlock
-                                Margin="8,0"
-                                VerticalAlignment="Center"
-                                Foreground="{StaticResource ControlSecondaryForegroundBrush}"
-                                Text="{Translate {x:Static app:LanguageManager+Keys.InstancePropertiesPage_JavaMaxMemoryUnitText}}" />
-                        </StackPanel>
-                    </NumericUpDown.InnerRightContent>
-                </NumericUpDown>
-            </app:SettingsEntryItem>
-            <app:SettingsEntryItem Header="{Translate {x:Static app:LanguageManager+Keys.InstancePropertiesPage_JavaAdditionalArgumentsLabelText}}">
-                <TextBox
-                    PlaceholderText="{Binding JavaAdditionalArgumentsWatermark}"
-                    Text="{Binding JavaAdditionalArgumentsOverride, Mode=TwoWay}" />
-            </app:SettingsEntryItem>
-            <app:SettingsEntryItem
-                Description="{Translate {x:Static app:LanguageManager+Keys.InstancePropertiesPage_CommandWrapperDescriptionText}}"
-                Header="{Translate {x:Static app:LanguageManager+Keys.InstancePropertiesPage_CommandWrapperLabelText}}">
-                <TextBox
-                    PlaceholderText="{Binding CommandWrapperWatermark}"
-                    Text="{Binding CommandWrapperOverride, Mode=TwoWay}" />
-            </app:SettingsEntryItem>
-            <app:SettingsEntryItem Header="{Translate {x:Static app:LanguageManager+Keys.InstancePropertiesPage_WindowInitialSizeLabelText}}">
-                <Grid ColumnDefinitions="*,7,*">
-                    <TextBox
-                        Grid.Column="0"
-                        PlaceholderText="{Binding WindowInitialWidthWatermark}"
-                        Text="{Binding WindowInitialWidthOverride, Mode=TwoWay}">
-                        <TextBox.InnerLeftContent>
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock
-                                    Margin="8,0"
-                                    VerticalAlignment="Center"
-                                    Foreground="{StaticResource ControlSecondaryForegroundBrush}"
-                                    Text="{Translate {x:Static app:LanguageManager+Keys.InstancePropertiesPage_WindowWidthLabelText}}" />
-                                <husk:Divider Orientation="Vertical" />
-                            </StackPanel>
-                        </TextBox.InnerLeftContent>
-                    </TextBox>
-                    <TextBox
-                        Grid.Column="2"
-                        PlaceholderText="{Binding WindowInitialHeightWatermark}"
-                        Text="{Binding WindowInitialHeightOverride, Mode=TwoWay}">
-                        <TextBox.InnerLeftContent>
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock
-                                    Margin="8,0"
-                                    VerticalAlignment="Center"
-                                    Foreground="{StaticResource ControlSecondaryForegroundBrush}"
-                                    Text="{Translate {x:Static app:LanguageManager+Keys.InstancePropertiesPage_WindowHeightLabelText}}" />
-                                <husk:Divider Orientation="Vertical" />
-                            </StackPanel>
-                        </TextBox.InnerLeftContent>
-                    </TextBox>
-                </Grid>
-            </app:SettingsEntryItem>
-            <app:SettingsEntryItem Header="{Translate {x:Static app:LanguageManager+Keys.InstancePropertiesPage_QuickConnectLabelText}}">
-                <TextBox
-                    PlaceholderText="{Binding QuickConnectAddressWatermark}"
-                    Text="{Binding QuickConnectAddressOverride, Mode=TwoWay}" />
-            </app:SettingsEntryItem>
         </app:SettingsEntry>
         <!-- <app:SettingsEntry Icon="Camera" Title="Snapshots (WIP)" Summary="Backup, yes, it's called backup"> -->
         <!--     <app:SettingsEntryItem Header="Taken Automatically When"> -->

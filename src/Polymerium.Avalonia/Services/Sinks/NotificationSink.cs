@@ -67,7 +67,7 @@ public class NotificationSink(
                                                ThumbnailHelper.ForInstance(tracker.Key),
                                                new GrowlAction(LanguageManager.Instance.MainWindow_InstanceInstallingSuccessNotificationOpenText.Current(),
                                                                new RelayCommand(() => navigationService
-                                                                                   .Navigate<InstancePage>(tracker
+                                                                                   .OpenPlay(tracker
                                                                                        .Key))));
                 break;
             case ActivityState.Faulted:
@@ -91,7 +91,7 @@ public class NotificationSink(
                                                ThumbnailHelper.ForInstance(tracker.Key),
                                                new GrowlAction(LanguageManager.Instance.MainWindow_InstanceUpdatingSuccessNotificationOpenText.Current(),
                                                                new RelayCommand(() => navigationService
-                                                                                   .Navigate<InstancePage>(tracker
+                                                                                   .OpenPlay(tracker
                                                                                        .Key))));
                 break;
             case ActivityState.Faulted:

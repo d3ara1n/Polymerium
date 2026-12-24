@@ -1,0 +1,57 @@
+<husk:Dialog
+    x:Class="Polymerium.Avalonia.Dialogs.StudioRunDialog"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:app="https://github.com/d3ara1n/Polymerium"
+    xmlns:husk="https://github.com/d3ara1n/Huskui.Avalonia"
+    Width="460"
+    x:DataType="app:StudioRunDialogModel"
+    Title="{Translate {x:Static app:LanguageManager+Keys.StudioRunDialog_Title}}"
+    IsPrimaryButtonVisible="True"
+    PrimaryText="{Translate {x:Static app:LanguageManager+Keys.StudioPage_Run}}"
+    Result="{Binding Result, Mode=OneWay}"
+    ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+    ScrollViewer.VerticalScrollBarVisibility="Auto">
+    <StackPanel Spacing="12">
+        <StackPanel Spacing="4">
+            <TextBlock
+                FontWeight="{StaticResource ControlStrongFontWeight}"
+                Text="{Binding InstanceName}"
+                TextTrimming="CharacterEllipsis" />
+            <TextBlock
+                Foreground="{StaticResource ControlSecondaryForegroundBrush}"
+                Text="{Translate {x:Static app:LanguageManager+Keys.StudioRunDialog_Description}}"
+                TextWrapping="Wrap" />
+        </StackPanel>
+        <app:SettingsEntryItem
+            Header="{Translate {x:Static app:LanguageManager+Keys.InstanceRuntimeSettingsModal_JavaMaxMemoryLabelText}}"
+            Orientation="Vertical">
+            <StackPanel Spacing="4">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                    <TextBox Text="{Binding MaxMemory, Mode=TwoWay}" />
+                    <TextBlock
+                        Grid.Column="1"
+                        VerticalAlignment="Center"
+                        Text="{Translate {x:Static app:LanguageManager+Keys.InstanceRuntimeSettingsModal_JavaMaxMemoryUnitText}}" />
+                </Grid>
+                <TextBlock
+                    Foreground="{StaticResource ControlDangerForegroundBrush}"
+                    IsVisible="{Binding Result, Converter={x:Static ObjectConverters.IsNull}}"
+                    Text="{Translate {x:Static app:LanguageManager+Keys.StudioRunDialog_InvalidMemory}}"
+                    TextWrapping="Wrap" />
+            </StackPanel>
+        </app:SettingsEntryItem>
+        <app:SettingsEntryItem
+            Header="{Translate {x:Static app:LanguageManager+Keys.InstanceRuntimeSettingsModal_JavaAdditionalArgumentsLabelText}}"
+            Orientation="Vertical">
+            <TextBox Text="{Binding JavaArguments, Mode=TwoWay}" TextWrapping="Wrap" />
+        </app:SettingsEntryItem>
+        <app:SettingsEntryItem
+            Header="{Translate {x:Static app:LanguageManager+Keys.InstanceRuntimeSettingsModal_QuickConnectLabelText}}"
+            Orientation="Vertical">
+            <TextBox
+                PlaceholderText="{Translate {x:Static app:LanguageManager+Keys.InstanceRuntimeSettingsModal_QuickConnectPlaceholder}}"
+                Text="{Binding QuickConnect, Mode=TwoWay}" />
+        </app:SettingsEntryItem>
+    </StackPanel>
+</husk:Dialog>

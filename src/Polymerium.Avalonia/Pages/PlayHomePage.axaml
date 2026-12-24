@@ -1,5 +1,5 @@
 ﻿<app:Subpage
-    x:Class="Polymerium.Avalonia.Pages.InstanceHomePage"
+    x:Class="Polymerium.Avalonia.Pages.PlayHomePage"
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:app="https://github.com/d3ara1n/Polymerium"
@@ -11,7 +11,7 @@
     xmlns:trident="using:TridentCore.Abstractions"
     d:DesignHeight="660"
     d:DesignWidth="880"
-    x:DataType="app:InstanceHomePageModel"
+    x:DataType="app:PlayHomePageModel"
     mc:Ignorable="d">
     <app:Subpage.Resources>
         <ControlTheme
@@ -270,7 +270,7 @@
                             Text="{Translate {x:Static app:LanguageManager+Keys.InstanceHomePage_SetupTitle}}" />
                         <Button
                             Grid.Column="2"
-                            Command="{Binding $parent[app:InstancePage].NavigateCommand}"
+                            Command="{Binding $parent[app:PlayPage].NavigateCommand}"
                             CommandParameter="{x:Type app:InstanceSetupPage}"
                             Theme="{StaticResource SectionHeaderButtonTheme}">
                             <StackPanel
@@ -371,8 +371,8 @@
                 <Button
                     Grid.Row="0"
                     Grid.Column="1"
-                    Command="{Binding $parent[app:InstancePage].NavigateCommand}"
-                    CommandParameter="{x:Type app:InstanceActivitiesPage}"
+                    Command="{Binding $parent[app:PlayPage].NavigateCommand}"
+                    CommandParameter="{x:Type app:PlayActivitiesPage}"
                     Theme="{StaticResource SectionHeaderButtonTheme}">
                     <StackPanel
                         Orientation="Horizontal"
@@ -491,8 +491,8 @@
                 <Button
                     Grid.Row="0"
                     Grid.Column="1"
-                    Command="{Binding $parent[app:InstancePage].NavigateCommand}"
-                    CommandParameter="{x:Type app:InstanceWidgetsPage}"
+                    Command="{Binding $parent[app:PlayPage].NavigateCommand}"
+                    CommandParameter="{x:Type app:PlayWidgetsPage}"
                     Theme="{StaticResource SectionHeaderButtonTheme}">
                     <StackPanel
                         Orientation="Horizontal"
@@ -575,8 +575,6 @@
                 RowDefinitions="Auto,*"
                 RowSpacing="12">
                 <TextBlock
-                    Grid.Row="0"
-                    Grid.Column="0"
                     FontSize="{StaticResource LargeFontSize}"
                     FontWeight="{StaticResource ControlStrongFontWeight}"
                     Text="{Translate {x:Static app:LanguageManager+Keys.InstanceHomePage_LaunchPadTitle}}" />
@@ -962,7 +960,7 @@
                                     Padding="12,6"
                                     BorderBrush="{StaticResource ControlBorderBrush}"
                                     BorderThickness="1"
-                                    Command="{Binding $parent[app:InstancePage].NavigateCommand}"
+                                    Command="{Binding $parent[app:PlayPage].NavigateCommand}"
                                     CommandParameter="{x:Type app:InstanceDashboardPage}"
                                     CornerRadius="{StaticResource MediumCornerRadius}"
                                     Theme="{StaticResource GhostButtonTheme}">
