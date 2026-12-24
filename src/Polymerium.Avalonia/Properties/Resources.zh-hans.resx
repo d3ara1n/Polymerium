@@ -582,6 +582,9 @@
     <data name="SettingsPage_SidebarPlacementLeftText" xml:space="preserve">
         <value>左边</value>
     </data>
+    <data name="SettingsPage_ShowMinecraftNewsLabelText" xml:space="preserve">
+        <value>在主页显示 Minecraft 新闻</value>
+    </data>
     <data name="SettingsPage_ThemeVariantLabelText" xml:space="preserve">
         <value>主题样式</value>
     </data>

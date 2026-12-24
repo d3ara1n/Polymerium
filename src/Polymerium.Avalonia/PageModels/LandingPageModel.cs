@@ -26,6 +26,7 @@ namespace Polymerium.Avalonia.PageModels;
 
 public partial class LandingPageModel(
     NavigationService navigationService,
+    ConfigurationService configurationService,
     DataService dataService,
     MojangService mojangServuce,
     PersistenceService persistenceService,
@@ -139,7 +140,14 @@ public partial class LandingPageModel(
     private void OnUpdateStateChanged() =>
         Dispatcher.UIThread.Post(() => CurrentUpdate = updateService.CurrentUpdate);
 
-    private void LoadMinecraftNews() =>
+    private void LoadMinecraftNews()
+    {
+        if (!configurationService.Value.ApplicationInterfaceLandingPageShowMinecraftNews)
+        {
+            MinecraftNews = null;
+            return;
+        }
+
         MinecraftNews = new(async _ =>
         {
             var news = await dataService.GetMinecraftNewsAsync();
@@ -154,6 +162,7 @@ public partial class LandingPageModel(
                         .ToList();
             return models;
         });
+    }
 
     #endregion
 

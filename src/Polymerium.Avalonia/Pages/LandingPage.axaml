@@ -492,6 +492,7 @@
 
         <!--  News Section  -->
         <DockPanel
+            IsVisible="{Binding MinecraftNews, Converter={x:Static ObjectConverters.IsNotNull}}"
             MinHeight="24"
             VerticalSpacing="8">
             <TextBlock

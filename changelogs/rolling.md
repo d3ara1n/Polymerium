@@ -2,7 +2,7 @@
 
 ### ✨ Highlights ✨
 
--
+- Add an option to hide Minecraft news on the home page
 
 ### Fixed
 
@@ -10,7 +10,7 @@
 
 ### Added
 
--
+- Add an option to hide Minecraft news on the home page (#POLYMERIUM-31)
 
 ### Changed
 

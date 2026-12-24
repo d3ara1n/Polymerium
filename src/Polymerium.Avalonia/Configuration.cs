@@ -47,6 +47,7 @@ public partial class Configuration : ObservableObject
     public const string UPDATE_AUTO_CHECK = "Update.AutoCheck";
     public const string UPDATE_SOURCE = "Update.Source";
     public const string UPDATE_MIRRORCHYAN_CDK = "Update.MirrorChyan.Cdk";
+    public const string APPLICATION_INTERFACE_LANDINGPAGE_SHOW_MINECRAFT_NEWS = "Application.Interface.LandingPage.ShowMinecraftNews";
     public const string APPLICATION_INTERFACE_INSTANCESPAGE_GROUP = "Application.Interface.InstancesPage.Group";
     public const string APPLICATION_INTERFACE_INSTANCESPAGE_ORDER = "Application.Interface.InstancesPage.Order";
 
@@ -90,6 +91,7 @@ public partial class Configuration : ObservableObject
         { UPDATE_AUTO_CHECK, !OperatingSystem.IsLinux() },
         { UPDATE_SOURCE, 0 },
         { UPDATE_MIRRORCHYAN_CDK, string.Empty },
+        { APPLICATION_INTERFACE_LANDINGPAGE_SHOW_MINECRAFT_NEWS, true },
         { APPLICATION_INTERFACE_INSTANCESPAGE_GROUP, 0 },
         { APPLICATION_INTERFACE_INSTANCESPAGE_ORDER, 0 },
     };
@@ -135,6 +137,9 @@ public partial class Configuration : ObservableObject
     public bool UpdateAutoCheck { get; set; } = AccessDefault<bool>(UPDATE_AUTO_CHECK);
     public int UpdateSource { get; set; } = AccessDefault<int>(UPDATE_SOURCE);
     public string UpdateMirrorChyanCdk { get; set; } = AccessDefault<string>(UPDATE_MIRRORCHYAN_CDK);
+    public bool ApplicationInterfaceLandingPageShowMinecraftNews { get; set; } =
+        AccessDefault<bool>(APPLICATION_INTERFACE_LANDINGPAGE_SHOW_MINECRAFT_NEWS);
+
     public int ApplicationInterfaceInstancesPageGroup { get; set; } = AccessDefault<int>(APPLICATION_INTERFACE_INSTANCESPAGE_GROUP);
 
     public int ApplicationInterfaceInstancesPageOrder { get; set; } = AccessDefault<int>(APPLICATION_INTERFACE_INSTANCESPAGE_ORDER);

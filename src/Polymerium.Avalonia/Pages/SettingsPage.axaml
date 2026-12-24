@@ -306,6 +306,11 @@
                             </ComboBox.ItemTemplate>
                         </ComboBox>
                     </app:SettingsEntryItem>
+                    <app:SettingsEntryItem
+                        HorizontalContentAlignment="Right"
+                        Header="{Translate {x:Static app:LanguageManager+Keys.SettingsPage_ShowMinecraftNewsLabelText}}">
+                        <ToggleSwitch IsChecked="{Binding ShowMinecraftNews, Mode=TwoWay}" />
+                    </app:SettingsEntryItem>
                 </app:SettingsEntry>
                 <!--  Font  -->
                 <app:SettingsEntry

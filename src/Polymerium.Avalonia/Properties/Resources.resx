@@ -591,6 +591,9 @@
     <data name="SettingsPage_SidebarPlacementRightText" xml:space="preserve">
         <value>Right</value>
     </data>
+    <data name="SettingsPage_ShowMinecraftNewsLabelText" xml:space="preserve">
+        <value>Show Minecraft news on the home page</value>
+    </data>
     <data name="SettingsPage_ThemeVariantLabelText" xml:space="preserve">
         <value>Theme Variant</value>
     </data>

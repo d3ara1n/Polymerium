@@ -50,6 +50,7 @@ public partial class SettingsPageModel : ViewModelBase
         SuperPowerActivated = configurationService.Value.ApplicationSuperPowerActivated;
         TitleBarVisibility = configurationService.Value.ApplicationTitleBarVisibility;
         SidebarPlacement = configurationService.Value.ApplicationLeftPanelMode ? 0 : 1;
+        ShowMinecraftNews = configurationService.Value.ApplicationInterfaceLandingPageShowMinecraftNews;
         AccentColor = configurationService.Value.ApplicationStyleAccent;
         GrayColor = configurationService.Value.ApplicationStyleGray;
         CornerStyle = configurationService.Value.ApplicationStyleCorner;
@@ -398,6 +399,16 @@ public partial class SettingsPageModel : ViewModelBase
         var rv = value == 0;
         _themeService.LeftPanelMode = rv;
     }
+
+    #endregion
+
+    #region ShowMinecraftNews
+
+    [ObservableProperty]
+    public partial bool ShowMinecraftNews { get; set; }
+
+    partial void OnShowMinecraftNewsChanged(bool value) =>
+        _configurationService.Value.ApplicationInterfaceLandingPageShowMinecraftNews = value;
 
     #endregion
 
